@@ -3,6 +3,9 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Исправлено в 1.1.2**
+- Готовая раскладка War Thunder: вертолёт снова управляется клавишами WASD в прицеле. Если вы уже загрузили её в игру, создайте файл управления заново и импортируйте его.
+
 **Исправлено в 1.1.1**
 - Двойной щелчок по Uninstall.exe открывает удаление программы, а не установку.
 
@@ -21,6 +24,9 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Fixed in 1.1.2**
+- Ready-made War Thunder layout: WASD controls the helicopter in the sight again. If you already loaded it into the game, create the controls file again and import it.
 
 **Fixed in 1.1.1**
 - Double-clicking Uninstall.exe opens removal instead of setup.
