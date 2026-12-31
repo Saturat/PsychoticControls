@@ -3,6 +3,9 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.1.3**
+- В готовой раскладке War Thunder выключен инструктор. **Прицеливания мышью в аркадных и реалистичных боях с ней нет:** мышь осматривается, а самолёт и вертолёт управляются гироскопом и клавишами. Защиты от сваливания тоже нет. Чтобы сохранить прицеливание мышью, выберите «Добавить гироскоп» к своему управлению или включите инструктор в настройках игры.
+
 **Исправлено в 1.1.2**
 - Готовая раскладка War Thunder: вертолёт снова управляется клавишами WASD в прицеле. Если вы уже загрузили её в игру, создайте файл управления заново и импортируйте его.
 
@@ -24,6 +27,9 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.1.3**
+- The instructor is off in the ready-made War Thunder layout. **It has no mouse aim in arcade and realistic battles:** the mouse looks around, the gyro and keys fly the plane and helicopter. There is no stall protection either. To keep mouse aim, choose "Add the gyro" for your own controls or turn the instructor on in the game settings.
 
 **Fixed in 1.1.2**
 - Ready-made War Thunder layout: WASD controls the helicopter in the sight again. If you already loaded it into the game, create the controls file again and import it.
