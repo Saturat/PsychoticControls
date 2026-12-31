@@ -1,10 +1,10 @@
 using System;using System.Collections.Generic;using System.Diagnostics;using System.IO;using System.IO.Compression;using System.Linq;using System.Reflection;using System.Runtime.InteropServices;using System.Text;using System.Threading;using System.Threading.Tasks;using System.Windows;using System.Windows.Controls;using System.Windows.Markup;using System.Windows.Media;using Microsoft.Win32;
-[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls Setup")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyVersion("1.1.0.0")][assembly:AssemblyFileVersion("1.1.0.0")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls Setup")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyVersion("1.1.1.0")][assembly:AssemblyFileVersion("1.1.1.0")]
 namespace Psychotic{
 /// Установка для текущего пользователя, без прав администратора. Файлы программы лежат внутри установщика (payload.zip).
 /// Удаление убирает только файлы из этого списка: посторонние файлы в папке остаются
 class Package{
- public const string Exe="PsychoticControls.exe",Un="Uninstall.exe",Version="1.1.0";
+ public const string Exe="PsychoticControls.exe",Un="Uninstall.exe",Version="1.1.1";
  public string Dir,Suffix="";public Action<string> Say=s=>{};public string Lang="ru";
  string T(string r,string e){return Lang=="ru"?r:e;}
  string Title{get{return"Psychotic Controls"+Suffix;}}string Key{get{return@"Software\Microsoft\Windows\CurrentVersion\Uninstall\PsychoticControls"+Suffix;}}
@@ -45,7 +45,9 @@ class Package{
 static class InstallerMain{
  // --silent, --dir папка, --desktop, --uninstall, --remove-settings; --suffix текст отделяет проверочную установку от настоящей
  [STAThread]static int Main(string[] a){Func<string,bool> has=n=>a.Contains(n);Func<string,string> val=n=>{int i=Array.IndexOf(a,n);return i>=0&&i+1<a.Length?a[i+1]:null;};
-  bool un=has("--uninstall"),quiet=has("--silent");var me=Assembly.GetExecutingAssembly().Location;var p=new Package{Suffix=val("--suffix")??"",Dir=Path.GetFullPath(val("--dir")??(un?Path.GetDirectoryName(me):Package.DefaultDir)).TrimEnd('\\')};
+  var me=Assembly.GetExecutingAssembly().Location;
+  // двойной щелчок по Uninstall.exe идёт без параметров: назначение видно по имени файла
+  bool un=has("--uninstall")||string.Equals(Path.GetFileName(me),Package.Un,StringComparison.OrdinalIgnoreCase),quiet=has("--silent");var p=new Package{Suffix=val("--suffix")??"",Dir=Path.GetFullPath(val("--dir")??(un?Path.GetDirectoryName(me):Package.DefaultDir)).TrimEnd('\\')};
   var c=System.Globalization.CultureInfo.CurrentUICulture;p.Lang="ru uk be kk".Split(' ').Contains(c.TwoLetterISOLanguageName)||"ru uk be kk".Split(' ').Contains(System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName)?"ru":"en";
   // программа удаления не может стереть себя: работает её копия из временной папки
   if(un&&string.Equals(Path.GetDirectoryName(me),p.Dir,StringComparison.OrdinalIgnoreCase)){var d=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"PsychoticControls-uninstall")).FullName;var t=Path.Combine(d,Guid.NewGuid().ToString("N")+".exe");File.Copy(me,t,true);
