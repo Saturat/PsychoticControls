@@ -82,6 +82,7 @@ partial class MainWindow:Window{
  void Ask(string title,string val,Action<string> ok){var w=new Window{Title=title,Owner=this,WindowStartupLocation=WindowStartupLocation.CenterOwner,SizeToContent=SizeToContent.WidthAndHeight,ResizeMode=ResizeMode.NoResize,Background=Look.Bg,Foreground=Look.Ink,FontFamily=FontFamily,FontSize=FontSize,ShowInTaskbar=false};w.Resources=Resources;
   var t=new TextBox{Text=val,Width=320,MaxLength=60};var b=new Button{Content=T("Сохранить","Save"),IsDefault=true,Style=(Style)Resources["Primary"]};b.Click+=(x,y)=>{if(t.Text.Trim()!="")w.DialogResult=true;};var c=new Button{Content=T("Отмена","Cancel"),IsCancel=true};Put(c,8);
   w.Content=Put(Col(Put(Txt(title),0,0,0,8),t,Put(Line(b,c),0,14)),20,18,20,18);w.Loaded+=(x,y)=>{t.Focus();t.SelectAll();};if(w.ShowDialog()==true)ok(t.Text.Trim());}
+ int calEnd;
  UIElement Side(){var ring=new StickView{Height=196};var ped=new PedalsView{Height=94,Margin=new Thickness(0,2,0,6)};System.Windows.Automation.AutomationProperties.SetName(ring,T("Ручка","Stick"));System.Windows.Automation.AutomationProperties.SetName(ped,T("Педали","Pedals"));var state=Txt("",13,Look.Soft);state.TextAlignment=TextAlignment.Center;state.MinHeight=36;
   live.Add(()=>{ring.V=ped.V=(double[])eng.Last.Clone();for(int i=0;i<3;i++)ring.Off[i]=ped.Off[i]=P[i].Mode=="off";if(eng.Resets!=lastResets){lastResets=eng.Resets;flash=8;}if(flash>0)flash--;ring.Hit=ped.Hit=flash>0||eng.ResetHeld;ring.Refresh();ped.Refresh();
    int w=eng.WiggleAxis;state.Text=w>=0?(eng.WiggleMs<Engine.WiggleDelay?T("Перейдите в игру и начните назначение оси: ","Switch to the game and start binding the axis: ")+(1+(Engine.WiggleDelay-eng.WiggleMs)/1000):T("Активна только ось: ","Active axis only: ")+AxisName(w).ToLower()):
@@ -90,8 +91,13 @@ partial class MainWindow:Window{
    var dot=new Border{Width=9,Height=9,CornerRadius=new CornerRadius(5),Background=Look.Axis[i],VerticalAlignment=VerticalAlignment.Center};row.Children.Add(Line(dot,Put(Txt(AxisName(i)),9)));row.Children.Add(v);legend.Children.Add(row);
    live.Add(()=>v.Text=P[k].Mode=="off"?T("выкл","off"):Math.Round(eng.Last[k]*100).ToString("+0;-0;0")+" %");}
   var c=Btn(T("Сбросить в центр","Re-center now"),()=>eng.Center(),"Primary");Put(c,0,14,0,0);
+  var rc=Btn("",()=>{calEnd=0;eng.M.Recalibrate();});Put(rc,0,8,0,0);var rh=Txt("",12.5,Look.Soft);Put(rh,0,6,0,0);
+  live.Add(()=>{bool data=Environment.TickCount-eng.LastPacket<1000;int s=eng.M.Cal;if(s>1&&calEnd==0)calEnd=Environment.TickCount|1;bool fresh=s>1&&Environment.TickCount-calEnd<6000;rc.IsEnabled=data&&s!=1;
+   rc.Content=s==1?T("Калибровка… ","Calibrating… ")+Math.Ceiling(eng.M.CalLeft)+T(" с"," s"):T("Рекалибровка гироскопа","Recalibrate gyro");
+   rh.Text=s==1?T("Положите геймпад на стол и не трогайте.","Put the controller on a table and do not touch it."):!fresh?"":s==2?T("Гироскоп откалиброван, центр установлен.","Gyro calibrated and re-centered."):T("Не удалось: геймпад двигался или пропала связь. Положите его на стол и повторите.","Failed: the controller moved or disconnected. Put it on a table and try again.");
+   rh.Foreground=s==1?Look.Ink:s==2?Look.Good:Look.Warn;rh.Visibility=rh.Text==""?Visibility.Collapsed:Visibility.Visible;});
   var d4=Btn("",StartDs4);Put(d4,0,8,0,0);live.Add(()=>{bool off=mon.Last!=null&&!mon.Last.Ds4Running;if(!off)ds4Start=0;bool wait=ds4Start!=0&&Environment.TickCount-ds4Start<15000;d4.Visibility=off&&Ds4Exe!=""?Visibility.Visible:Visibility.Collapsed;d4.IsEnabled=!wait;d4.Content=wait?T("Запуск DS4Windows…","Starting DS4Windows…"):T("Запустить DS4Windows","Start DS4Windows");});
-  return Put(Col(ring,ped,state,legend,c,d4,Put(Status(),0,16)),0,0,6);}
+  return Put(Col(ring,ped,state,legend,c,rc,rh,d4,Put(Status(),0,16)),0,0,6);}
  /// Строка панели состояния. Level: 0 норма, 1 требует внимания, 2 ошибка, -1 справочно
  class Check{public readonly string Name,Value,Hint;public readonly int Level;public readonly bool Setup;public Check(string n,string v,int l,string h=null,bool setup=true){Name=n;Value=v;Level=l;Hint=h;Setup=setup&&h!=null;}}
  string KindName{get{return S.Controller=="x360"?"Xbox 360":"DualShock 4";}}

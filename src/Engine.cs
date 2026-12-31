@@ -5,7 +5,19 @@ public class Motion{
  public readonly double[] Angle=new double[3],Rate=new double[3],Out=new double[3];
  double[] up,neutral;double yaw,still;readonly double[] bias=new double[3],avg=new double[3];
  public bool Calibrating{get{return still>0;}}
- public void Lost(){up=null;for(int i=0;i<3;i++)Out[i]=Rate[i]=0;}
+ /// Рекалибровка по кнопке: 0 не идёт, 1 идёт, 2 готово, 3 геймпад двигался или пропала связь
+ public const double CalTime=2,CalLimit=10;public volatile int Cal;volatile bool calAsk;public double CalLeft{get{return Math.Max(0,CalTime-calFor);}}
+ double calFor,calAll;int calN;readonly double[] calSum=new double[3];
+ public void Recalibrate(){Cal=1;calAsk=true;}
+ /// Покой меряется заново: среднее показание за две секунды без движения. Дрогнул геймпад, отсчёт начинается сначала
+ void Measure(double[] gyro,double dt,Settings S){
+  if(calAsk){calAsk=false;calAll=0;calN=0;}calAll+=dt;double jitter=Math.Max(1.5,S.StillThreshold*2.5);bool moved=false;
+  for(int i=0;i<3;i++)moved|=Math.Abs(gyro[i])>CalMax||calN>0&&Math.Abs(gyro[i]-calSum[i]/calN)>jitter;
+  if(moved||calN==0){calN=0;calFor=0;for(int i=0;i<3;i++)calSum[i]=0;}
+  if(!moved){calN++;calFor+=dt;for(int i=0;i<3;i++)calSum[i]+=gyro[i];}
+  if(calFor>=CalTime){for(int i=0;i<3;i++)bias[i]=avg[i]=calSum[i]/calN;up=neutral=null;still=0;Cal=2;}else if(calAll>CalLimit)Cal=3;}
+ const double CalMax=10;// °/с: больше бывает только при движении
+ public void Lost(){if(Cal==1)Cal=3;up=null;for(int i=0;i<3;i++)Out[i]=Rate[i]=0;}
  /// Чувствительность, мёртвая зона, кривая и предел в одном месте; этим же рисуется график
  public static double Shape(AxisCfg c,double x){bool s=c.Mode=="speed";double dz=s?c.SpeedDeadzone:c.Deadzone,full=Full(c),m=Math.Abs(x);if(c.Mode=="off"||m<=dz)return 0;
   return Math.Sign(x)*(c.Invert?-1:1)*c.Limit*Math.Pow(Math.Min(1,(m-dz)/(full-dz)),c.Curve);}
@@ -14,11 +26,12 @@ public class Motion{
  static double Asin(double v){return Math.Asin(Math.Max(-1,Math.Min(1,v)))*180/Math.PI;}
  public void Step(double[] a,double[] gyro,double dt,Settings S,Profile P,bool center,bool paused){
   double g=Math.Sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]);if(g<.05)return;
+  if(Cal==1){Measure(gyro,dt,S);for(int i=0;i<3;i++)Out[i]=Rate[i]=0;if(Cal!=2)return;}
   // уход нуля гироскопа уточняется, пока геймпад лежит неподвижно
   var w=new double[3];double f=Math.Min(1,dt/.5),dev=0;bool small=true;
   for(int i=0;i<3;i++){dev=Math.Max(dev,Math.Abs(gyro[i]-avg[i]));avg[i]+=(gyro[i]-avg[i])*f;small&=Math.Abs(avg[i])<3;}
   still=S.AutoCalibrate&&small&&dev<S.StillThreshold?still+dt:0;
-  for(int i=0;i<3;i++){if(still>S.StillSeconds)bias[i]+=(avg[i]-bias[i])*Math.Min(1,dt);w[i]=gyro[i]-(S.AutoCalibrate?bias[i]:0);}
+  for(int i=0;i<3;i++){if(still>S.StillSeconds)bias[i]+=(avg[i]-bias[i])*Math.Min(1,dt);w[i]=gyro[i]-bias[i];}
   // направление «вверх» в осях геймпада: гироскоп быстро, сила тяжести медленно поправляет
   if(up==null)up=new[]{a[0]/g,a[1]/g,a[2]/g};var u=up;double r=Math.PI/180,len=0;
   double[] d={(u[1]*w[2]-u[2]*w[1])*r,(u[2]*w[0]-u[0]*w[2])*r,(u[0]*w[1]-u[1]*w[0])*r};

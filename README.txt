@@ -27,15 +27,20 @@ English version below.
       psychotic_backup_... рядом с настройками DS4Windows.
    4) Дублирование джойстиков. Программа определяет, видит ли игра физический геймпад
       вместе с виртуальным, и скрывает физический с помощью драйвера HidHide.
-   5) Управление War Thunder. Укажите папку игры и выберите для каждого пресета
-      «Добавить три оси» или «Полное управление». Создаются новые файлы
-      Psycho_controls_{название}.blk, исходные пресеты не изменяются.
+   5) Управление War Thunder. Укажите папку игры, выберите один файл
+      управления и действие: «Добавить гироскоп» или «Заменить готовой раскладкой».
+      Программа покажет, что изменится, и создаст файл Psycho_controls_{название}.blk.
+      Исходный файл не изменяется.
 3. В игре откройте Управление -> Импорт из файла и выберите Psycho_controls_....blk
 4. Наклоните геймпад: ручка и педали в левой панели должны двигаться. Запускайте
    программу до запуска игры.
 
 В других играх назначьте оси вручную. Кнопка «Определить ось в игре» двигает только одну ось.
 Действия Setup Wizard описаны в скриптах папки setup и доступны для проверки.
+
+РЕКАЛИБРОВКА ГИРОСКОПА
+Если ручка смещается, когда геймпад неподвижен, положите его на стол и нажмите «Рекалибровка
+гироскопа» под кнопкой «Сбросить в центр». Замер занимает две секунды без движения.
 
 РЕЖИМЫ ОСИ
 Наклон    отклонение соответствует углу наклона и сохраняется, пока геймпад наклонён.
@@ -103,15 +108,19 @@ FIRST RUN
       next to the DS4Windows settings.
    4) Duplicate controllers. The app detects whether the game sees the physical controller
       along with the virtual one and hides the physical one with the HidHide driver.
-   5) War Thunder controls. Select the game folder and choose "Add three axes" or
-      "Full controls" for each preset. New Psycho_controls_{name}.blk files are created,
-      the original presets are not changed.
+   5) War Thunder controls. Select the game folder, one controls file and what to
+      do: "Add the gyro" or "Replace with the ready-made layout". The app shows what will
+      change and creates Psycho_controls_{name}.blk. The original file is not changed.
 3. In the game, open Controls -> Import from file and select Psycho_controls_....blk
 4. Tilt the controller: the stick and pedals in the left panel should move. Start the app
    before starting the game.
 
 In other games, bind the axes manually. "Identify axis in game" moves one axis only.
 The setup actions are plain scripts in the setup folder and can be reviewed.
+
+GYRO RECALIBRATION
+If the stick drifts while the controller is still, put the controller on a table and press
+"Recalibrate gyro" below "Re-center now". The measurement takes two seconds without movement.
 
 AXIS MODES
 Tilt    deflection follows the tilt angle and is held while the controller is tilted.

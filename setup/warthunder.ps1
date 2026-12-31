@@ -70,12 +70,12 @@ if($Action -eq 'scan'){
   if($l -match '^controls\s*\{'){$list+=@{path=$f.FullName;name=$f.BaseName;active=$false;date=$f.LastWriteTime.ToString('yyyy-MM-dd HH:mm')}}}
  Say ((T 'Найдено пресетов: ' 'Presets found: ')+$list.Count);Result @{ok=$true;presets=@($list)};exit 0}
 
-$done=@();$bad=0
+$done=@();$bad=0;$why=$null
 foreach($j in (([IO.File]::ReadAllText($Jobs))|ConvertFrom-Json)){
  $out=$Prefix+(($j.name -replace '[\\/:*?"<>|]','_'))+'.blk'
  try{$p=Read-Preset $j.path;if($j.mode -eq 'full'){Set-Full $p}else{Add-Axes $p}
   $to=Join-Path $Game $out;if(Test-Path -LiteralPath $to){Copy-Item -LiteralPath $to "$to.old" -Force}
   Write-Blk $to $p;[void](Read-Preset $to);$done+=$out
   Say ("$out`: "+$(if($j.mode -eq 'full'){T 'полное управление' 'full controls'}else{T 'добавлены крен, тангаж и рыскание' 'roll, pitch and yaw added'}))}
- catch{$bad++;Say ("$($j.name): "+(T 'пропущен, ' 'skipped, ')+$_.Exception.Message)}}
-Result @{ok=($bad -eq 0 -and $done.Count -gt 0);files=@($done);skipped=$bad}
+ catch{$bad++;$why=$_.Exception.Message;Say ("$($j.name): "+(T 'пропущен, ' 'skipped, ')+$_.Exception.Message)}}
+Result @{ok=($bad -eq 0 -and $done.Count -gt 0);files=@($done);skipped=$bad;error=$why}

@@ -33,6 +33,11 @@ static class Tests{
   s=new Sim();s.P.Roll.Mode="speed";s.World(2,-30);s.World(2,30);Ok("скорость: обратное движение даёт минус",s.M.Out[0]<-.45,V(s.M.Out));
   s=new Sim();s.P.Roll.Mode="speed";s.World(2,-20);s.Body(0,15);Ok("смешанные режимы: крен по скорости, тангаж по наклону",s.M.Out[1]>.4&&Math.Abs(s.M.Out[0])<.12,V(s.M.Out));
   s=new Sim();s.P.Roll.SmoothMs=200;s.World(2,-20,.02);double q=s.M.Out[0];s.Hold(2);Ok("плавность",q<.15&&Near(s.M.Out[0],18.5/33.5),q.ToString("0.00")+" -> "+V(s.M.Out));
+  s=new Sim();s.S.AutoCalibrate=false;s.Bias=new[]{4.0,-5,6};s.Hold(1);bool drift=Math.Abs(s.M.Angle[2])>3;s.M.Recalibrate();s.Hold(1);bool run=s.M.Cal==1&&V(s.M.Out)=="0.00 0.00 0.00";s.Hold(1.1);bool done=s.M.Cal==2;s.Hold(10);Ok("рекалибровка убирает большой уход",drift&&run&&done&&V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<.5,V(s.M.Angle));
+  s.World(2,-20);Ok("после рекалибровки крен верный",Near(s.M.Out[0],18.5/33.5),V(s.M.Out));
+  s=new Sim();s.M.Recalibrate();s.Hold(1);s.World(2,-20);bool again=s.M.Cal==1;s.Hold(1.5);again&=s.M.Cal==1;s.Hold(.7);Ok("движение начинает отсчёт заново",again&&s.M.Cal==2);
+  s=new Sim();s.M.Recalibrate();for(int i=0;i<12;i++)s.World(2,i%2==0?20:-20,1);Ok("геймпад в движении: калибровка не засчитана",s.M.Cal==3);
+  s=new Sim();s.M.Recalibrate();s.Hold(.5);s.M.Lost();Ok("связь пропала: калибровка прервана",s.M.Cal==3);
   s=new Sim();s.Bias=new[]{.4,.5,-.3};s.Hold(8);s.Hold(.1,true);s.Hold(30);Ok("уход датчика убирается сам",V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<1,s.M.Angle[2].ToString("0.00")+"°");
   // каналы
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);

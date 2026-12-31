@@ -12,7 +12,7 @@
 - Чувствительность, мёртвая зона, кривая отклика, плавность и предел для каждой оси.
 - Сброс центра и пауза гироскопа на любую кнопку, сочетание или клавишу.
 - Профили с сохранением в файл.
-- Setup Wizard: устанавливает ViGEmBus, DS4Windows и HidHide, находит дублирование джойстиков и добавляет оси в пресеты War Thunder. Исходные пресеты не изменяются.
+- Setup Wizard: устанавливает ViGEmBus, DS4Windows и HidHide, находит дублирование джойстиков и создаёт файл управления War Thunder на основе вашего. Исходный файл не изменяется.
 - Панель состояния: показывает, что не так и что с этим делать.
 - Русский и английский язык.
 
@@ -32,7 +32,7 @@
 
 Controller gyro as a three-axis joystick: roll, pitch and yaw. For War Thunder and flight simulators.
 
-**Features:** three independent axes with tilt, speed or off mode; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, detects duplicate controllers and adds the axes to War Thunder presets without changing the originals.
+**Features:** three independent axes with tilt, speed or off mode; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, detects duplicate controllers and creates a War Thunder controls file based on yours without changing the original.
 
 **Install**
 
