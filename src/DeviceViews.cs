@@ -17,9 +17,14 @@ class DeviceViews{
  public DeviceViews(Style style,bool ru,Action<string> click){this.style=style;this.ru=ru;this.click=click;}
  Button Key(string code,string text,string name,double font,double corner){var t=new TextBlock{Text=text,FontSize=font,TextAlignment=TextAlignment.Center,TextTrimming=TextTrimming.None,Margin=new Thickness(-6)};
   var b=new Button{Style=style,Content=t,Padding=new Thickness(0),Margin=new Thickness(corner>=6||font<9?.5:1.5),HorizontalContentAlignment=HorizontalAlignment.Center};AutomationProperties.SetName(b,name);b.Click+=(o,e)=>click(code);keys[code]=b;return b;}
- /// Что показывает каждая деталь: занята, относится к выбранному действию, выбрана щелчком
- public void Paint(Func<string,string> tip,ICollection<string> mine,string picked){foreach(var k in keys){var s=tip(k.Key);bool m=mine.Contains(k.Key);var b=k.Value;b.Background=m?Mine:s!=null?Used:Free;b.Foreground=m?DarkInk:s!=null?Look.Ink:Look.Soft;b.BorderBrush=k.Key==picked?Look.Warn:m?Mine:Used;
-   string n=AutomationProperties.GetName(b);b.ToolTip=new TextBlock{TextWrapping=TextWrapping.Wrap,MaxWidth=360,Text=n+"\n"+(s??(ru?"Свободно":"Free"))};AutomationProperties.SetHelpText(b,s??"");}}
+ /// Цвет по назначению: те же пять групп, что в описаниях действий
+ public static readonly Dictionary<char,Brush> Fill=new Dictionary<char,Brush>{{'f',Look.B("#CF3F38")},{'t',Look.B("#F2C230")},{'m',Look.B("#74D08A")},{'v',Look.B("#5CC3E8")},{'o',Look.B("#6B5A8C")}};
+ public static readonly Brush Combo=Look.B("#2B2338"),ComboEdge=Look.B("#8F80AD");
+ static Brush InkOn(char c){return c=='f'||c=='o'?Look.Ink:DarkInk;}
+ /// Вид детали: f t m v o цвет назначения, + только в сочетаниях, 0 свободна, * выбрана щелчком и удерживается, - не сочетается с выбранной
+ public void Paint(Func<string,char> look,Func<string,string> tip,ICollection<string> mine,string picked){foreach(var k in keys){char c=look(k.Key);var b=k.Value;Brush f;bool own=mine.Contains(k.Key)&&c!='-',on=k.Key==picked;
+   b.Background=Fill.TryGetValue(c,out f)?f:c=='*'?Mine:c=='+'?Combo:Free;b.Foreground=f!=null?InkOn(c):c=='*'?DarkInk:c=='+'?Look.Ink:Look.Soft;b.BorderBrush=on?Look.Warn:own?Brushes.White:c=='+'?ComboEdge:f??Used;b.BorderThickness=new Thickness(on||own?2.5:1.5);b.Opacity=c=='-'?.4:1;
+   var s=tip(k.Key);b.ToolTip=new TextBlock{TextWrapping=TextWrapping.Wrap,MaxWidth=360,Text=AutomationProperties.GetName(b)+"\n"+s};AutomationProperties.SetHelpText(b,s);}}
  public Board Keyboard(){var b=new Board(22.5,6.25);foreach(var k in KeyName.Board){string t=k.Name;b.Add(Key("k"+k.Code,t,KeyName.Key(k.Code,ru),t.Length>3?9:t.Length>2?10:12,5),k.X,k.Y,k.W,k.H);}return b;}
  public Board Mouse(){var b=new Board(8,11){MaxUnit=24};
   b.Back=d=>{var p=Look.P(BodyEdge,.08);d.DrawRoundedRectangle(Body,p,new Rect(1.2,.3,5.8,10.4),2.9,2.9);d.DrawLine(p,new Point(1.2,4.6),new Point(7,4.6));};

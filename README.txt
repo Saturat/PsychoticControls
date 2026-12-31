@@ -40,7 +40,9 @@ English version below.
 РЕДАКТОР УПРАВЛЕНИЯ WAR THUNDER
 Вкладка War Thunder. Вверху выбирается исходный файл: текущее управление в игре или любой .blk.
 - Слева список действий выбранной техники. Поиск понимает название, описание и клавишу.
-- Справа схема клавиатуры, мыши и геймпада. Щелчок по кнопке показывает, что она делает.
+- Справа схема клавиатуры, мыши и геймпада. Цвет показывает назначение:
+  огонь, цели, движение, обзор, остальное. Щелчок по кнопке показывает её действия,
+  а на схеме остаются только те, с которыми она нажимается вместе.
 - Под схемой описание действия и его назначения: до трёх на действие. «Изменить» записывает
   следующее нажатие, сочетание удерживается целиком, Esc отменяет запись.
 - У осей настраиваются стик, гироскоп или мышь, кнопки, инверсия, мёртвая зона, нелинейность,
@@ -135,7 +137,9 @@ The setup actions are plain scripts in the setup folder and can be reviewed.
 WAR THUNDER CONTROLS EDITOR
 The War Thunder tab. Choose the original file at the top: the current in-game controls or any .blk.
 - On the left: actions of the selected vehicle type. Search by name, description or key.
-- On the right: a keyboard, mouse and controller diagram. Click a button to see what it does.
+- On the right: a keyboard, mouse and controller diagram. The color shows the purpose:
+  fire, targets, movement, view, other. Click a button to see its actions; the diagram
+  then keeps only the buttons it is combined with.
 - Below the diagram: the action description and up to three bindings. "Change" records the
   next press, hold all buttons for a combination, Esc cancels.
 - Axes: stick, gyro or mouse, buttons, inversion, dead zone, nonlinearity, multiplier,

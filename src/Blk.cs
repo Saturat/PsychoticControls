@@ -162,6 +162,19 @@ public class Act{
  /// Кнопки, которые относятся к оси: к максимуму, к минимуму, сброс и включение самой оси
  public string[] Parts{get{return Kind=='a'?new[]{Id+"_rangeMax",Id+"_rangeMin",Id+"_rangeSet",Id}:Kind=='k'?new[]{Id}:new string[0];}}
  public string Name(bool ru){return ru?Ru:En;}public string Text(bool ru){return ru?TextRu:TextEn;}public string Group(bool ru){return ru?GroupRu:GroupEn;}
+ // ---------- назначение: цвет клавиши на картинке ----------
+ static readonly Dictionary<string,char> cats=Cats();
+ static Dictionary<string,char> Cats(){var r=new Dictionary<string,char>();Action<char,string> add=(c,s)=>{foreach(var g in s.Split(';'))r[g]=c;};
+  add('f',"Weapons;Fire;Defense;Crew controlled guns;Missile launchers;Gunners;Artillery on the map;Damage control;Survival and support");
+  add('t',"Point targeting;Radar and sensors;Anti-air radar;Radar and sonar;Map and targets");
+  add('m',"Flight;Mechanization;Mechanization and engine;Trims;Manual engine control;Instructor help;Control mode;Movement;Suspension;Mouse as a stick");
+  add('v',"Camera and view;Sight and camera;Sight and cameras;Sight and view;View and aiming;Stick aiming;Zoom and mouse;Mouse wheel;Camera;Head tracking;Camera selection;Camera flight;Camera path");
+  add('o',"Actions;Drone;Cockpit and other;Aircraft and menus;Menus and actions;Menus and events;Screen;Chat and voice;Gamepad;Decals in the hangar;Vehicle exhibition;Playback;Display");return r;}
+ /// f огонь и защита, t цели и датчики, m движение, v обзор, o остальное
+ public char Cat{get{char c;if(GroupEn==null||!cats.TryGetValue(GroupEn,out c))return'o';return(c=='f'||c=='v')&&Sect!="replay"&&Aiming.IsMatch(Id)?'t':c;}}
+ // захват, лазер и дальномер стоят среди оружия и прицелов, но относятся к целям
+ static readonly System.Text.RegularExpressions.Regex Aiming=new System.Text.RegularExpressions.Regex("(?<!B)LOCK|LASER|RANGEFINDER|SCOUT|SENSOR|RADAR|DESIGNATION|TARGETING");
+ public bool HasCat{get{return cats.ContainsKey(GroupEn);}}
  // ---------- совпадения ----------
  /// Действует только в ангаре, на карте удара или в открытом списке: с боевыми кнопками не пересекается
  public bool Aside{get{return Id.StartsWith("decal_")||Id.StartsWith("hangar_")||Id.StartsWith("ID_EXPO")||Id.StartsWith("ID_VOICE_MESSAGE_")||Id.Contains("ARTILLERY")&&Sect=="common";}}

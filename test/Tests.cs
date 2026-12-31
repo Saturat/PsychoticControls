@@ -36,6 +36,7 @@ static class Tests{
   Ok("описания есть у всех действий на двух языках",all>800&&empty==0&&twice=="",all+" "+twice);
   c=Controls.Read(head);int stuck=0;foreach(var q in acts)foreach(var x in q.Items)if(x.Kind=='s'){string v=x.Form=='b'?(x.Get(c)=="yes"?"no":"yes"):x.Form=='c'?"1":Controls.Num(x.Lo+x.Step*Math.Round((x.Hi-x.Lo)/x.Step/3));x.Set(c,v);if(Math.Abs(Controls.Num(x.Get(c))-Controls.Num(v))>1e-6||x.Form=='b'&&x.Get(c)!=v){stuck++;twice+=x.Id+"="+x.Get(c)+"/"+v+" ";}}
   Ok("все настройки записываются и читаются",stuck==0,twice);Ok("настройка повторяется в меню игры",c.Text().Contains("USEROPT_ZOOM_SENSE:i=67")&&c.Text().Contains("zoomSens:r=0.33"));
+  string noCat="";foreach(var q in acts)foreach(var x in q.Items)if(!x.HasCat&&!noCat.Contains(x.GroupEn))noCat+=x.GroupEn+"; ";Ok("у каждой группы действий есть цвет",noCat=="",noCat);
   c=Controls.Read(head);Func<string,Act.Clash> hit=k=>Act.Clashes(c,acts,"tank").Find(h=>h.C.Id==k);int before=Act.Clashes(c,acts,"tank").Count,air=Act.Clashes(c,acts,"air").Count;string A1="ID_SMOKE_SCREEN",A2="ID_REPAIR_TANK";
   var odd=new Combo();odd.Btn.Add("k68");odd.Btn.Add("k87");var rev=new Combo();rev.Btn.Add("k87");rev.Btn.Add("k68");c.Keys(A1,new[]{odd});c.Keys(A2,new[]{rev});var got=hit(odd.Id);
   Ok("совпадения: одно сочетание у двух действий, порядок кнопок не важен",got!=null&&got.Who.Count==2&&!got.Usual,before+" "+(got==null?"нет":got.Who.Count+""));Ok("совпадения: другая техника не затронута",Act.Clashes(c,acts,"air").Count==air);
