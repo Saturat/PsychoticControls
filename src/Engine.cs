@@ -60,7 +60,12 @@ public class VirtualPad{
  /// Складывает оси в каналы LX LY RX RY L2 R2; незанятый курок остаётся отпущенным
  public static double[] Mix(double[] o,Profile p){var m=new double[]{0,0,0,0,double.NaN,double.NaN};
   for(int i=0;i<3;i++)if(p[i].Mode!="off")foreach(var n in p[i].Output.Split('+')){int k=Array.IndexOf(Ch,n);if(k>=0)m[k]=(double.IsNaN(m[k])?0:m[k])+o[i];}return m;}
- public void Send(double[] o,Profile p){if(!Ready)return;var m=Mix(o,p);byte l=double.IsNaN(m[4])?(byte)0:U(m[4]),r=double.IsNaN(m[5])?(byte)0:U(m[5]);
+ /// Окна самой Windows (Параметры, Пуск, Магазин) управляются геймпадом: ось на курке в покое нажата наполовину, и список листался бы без конца.
+ /// Пока такое окно впереди, джойстик полностью отпущен
+ public volatile bool Released;[DllImport("user32.dll")]static extern IntPtr GetForegroundWindow();[DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int GetClassNameW(IntPtr h,System.Text.StringBuilder s,int n);
+ public static bool WindowsUi(string cls){return cls=="ApplicationFrameWindow"||cls=="Windows.UI.Core.CoreWindow";}
+ public static bool WindowsUiInFront(){var s=new System.Text.StringBuilder(64);return GetClassNameW(GetForegroundWindow(),s,64)>0&&WindowsUi(s.ToString());}
+ public void Send(double[] o,Profile p){if(!Ready)return;var m=Released?new double[]{0,0,0,0,double.NaN,double.NaN}:Mix(o,p);byte l=double.IsNaN(m[4])?(byte)0:U(m[4]),r=double.IsNaN(m[5])?(byte)0:U(m[5]);
   // у Xbox ось Y направлена вверх, у DualShock вниз
   if(x)vigem_target_x360_update(c,t,new X360{LX=I(m[0]),LY=I(-m[1]),RX=I(m[2]),RY=I(-m[3]),TL=l,TR=r});
   else vigem_target_ds4_update(c,t,new DS4{LX=U(m[0]),LY=U(m[1]),RX=U(m[2]),RY=U(m[3]),B=8,TL=l,TR=r});}
@@ -82,8 +87,9 @@ public class Engine{
  static readonly uint[] crc=Table();static uint[] Table(){var t=new uint[256];for(uint i=0;i<256;i++){uint r=i;for(int k=0;k<8;k++)r=(r&1)!=0?r>>1^0xEDB88320:r>>1;t[i]=r;}return t;}
  static byte[] Msg(uint type,byte[] body){var b=new byte[20+body.Length];b[0]=(byte)'D';b[1]=(byte)'S';b[2]=(byte)'U';b[3]=(byte)'C';BitConverter.GetBytes((ushort)1001).CopyTo(b,4);BitConverter.GetBytes((ushort)(4+body.Length)).CopyTo(b,6);
   BitConverter.GetBytes(0x50535943u).CopyTo(b,12);BitConverter.GetBytes(type).CopyTo(b,16);body.CopyTo(b,20);uint r=~0u;foreach(var x in b)r=r>>8^crc[(r^x)&255];BitConverter.GetBytes(~r).CopyTo(b,8);return b;}
- void Run(){UdpClient s=null;string host="";int next=Environment.TickCount,padTry=next-9999,cnt=0,hz=next;
+ void Run(){UdpClient s=null;string host="";int next=Environment.TickCount,padTry=next-9999,cnt=0,hz=next,front=next-100;
   while(!stop){var S=store.S;var P=S.Current;int now=Environment.TickCount;
+   if(!dry&&now-front>=100){front=now;bool r=VirtualPad.WindowsUiInFront();if(r!=Pad.Released){Pad.Released=r;Pad.Send(Last,P);}}
    try{
     if(!dry&&((Pad.Kind!=S.Controller)||(!Pad.Ready&&now-padTry>3000))){padTry=now;if(Pad.Open(S.Controller)){Thread.Sleep(250);Pad.Send(zero,P);}}
     if(now-hz>=1000){Hz=cnt*1000/(now-hz);cnt=0;hz=now;}

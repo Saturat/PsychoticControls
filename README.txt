@@ -53,6 +53,8 @@ English version below.
 ДИАГНОСТИКА
 Панель «Состояние» слева показывает каждый компонент и необходимое действие.
 - Виртуальный джойстик: драйвер не установлен. Выполните шаг 2, затем перезагрузите компьютер.
+- Окна Windows («Параметры», «Пуск», Магазин): пока такое окно активно, виртуальный джойстик
+  отпущен, иначе Windows принимает его оси за нажатые курки и прокручивает списки.
 - DS4Windows: не запущен. Нажмите «Запустить DS4Windows». Программа также запускает его
   при старте, это отключается на вкладке «Настройки».
 - DS4Windows: выбран другой профиль. Для полётов выберите «WT Air Sim».
@@ -127,6 +129,8 @@ The language switch is next to it: RU / EN.
 DIAGNOSTICS
 The Status panel on the left shows every component and the action required.
 - Virtual controller: no driver. Complete step 2, then restart the computer.
+- Windows screens (Settings, Start, Store): while one is active, the virtual joystick is
+  released, otherwise Windows reads its axes as pressed triggers and scrolls the lists.
 - DS4Windows: not running. Press "Start DS4Windows". The app also starts it at launch,
   this can be turned off on the Settings tab.
 - DS4Windows: another profile is selected. Select "WT Air Sim" for flying.

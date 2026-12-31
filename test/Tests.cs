@@ -36,6 +36,7 @@ static class Tests{
   s=new Sim();s.Bias=new[]{.4,.5,-.3};s.Hold(8);s.Hold(.1,true);s.Hold(30);Ok("уход датчика убирается сам",V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<1,s.M.Angle[2].ToString("0.00")+"°");
   // каналы
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
+  Ok("в окнах Windows джойстик отпускается, в игре нет",VirtualPad.WindowsUi("ApplicationFrameWindow")&&VirtualPad.WindowsUi("Windows.UI.Core.CoreWindow")&&!VirtualPad.WindowsUi("DagorWClass")&&!VirtualPad.WindowsUi("Chrome_WidgetWin_1"));
   P.Yaw.Output="LX";m=VirtualPad.Mix(new[]{.5,0,.2},P);Ok("две оси в один канал складываются, курок отпущен",Near(m[0],.7,1e-9)&&double.IsNaN(m[4]));
   // кнопки
   var pk=new byte[100];pk[56]=1;uint touch=Engine.Mask(pk);pk[39]=1;uint press=Engine.Mask(pk);pk[62]=1;uint two=Engine.Mask(pk);var b=new Bind().Set("pad:TouchClick");
