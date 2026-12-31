@@ -1,0 +1,169 @@
+@common|Общее|Common
+#Зум и мышь|Zoom and mouse
+ID_ZOOM_TOGGLE|Зум|Zoom|Приближает изображение в любой технике. Одно из самых частых действий, держите его под левой рукой или на стике.|Zooms the view in any vehicle. One of the most frequent actions, so keep it near the left hand or on a stick.
+ID_CAMERA_NEUTRAL|Свободный осмотр|Free look|Пока держите кнопку, мышь вращает камеру и не двигает прицел. Позволяет осмотреться, не сбивая курс и орудие.|While held, the mouse turns the camera without moving the aim. Look around without changing course or the gun.
+=isMouseLookHold|Осмотр удержанием|Hold for free look|b yes P=isMouseLookHold|Включено: осмотр работает, пока вы держите кнопку. Выключено: нажатие включает и отключает его.|On: free look works while the button is held. Off: a press toggles it.
+=fixGunInMouseLook|Орудие неподвижно при осмотре|Keep the gun still in free look|b yes P=USEROPT_FIX_GUN_IN_MOUSE_LOOK|При свободном осмотре башня остаётся на месте, а не едет за камерой.|The turret stays put during free look instead of following the camera.
+=zoomSens|Чувствительность в зуме|Sensitivity when zoomed|r 0 1 .01 100 % 0.7 p=USEROPT_ZOOM_SENSE*-100+100|Насколько замедляется мышь при увеличении. В меню игры та же настройка показана наоборот: 100 минус это число.|How much the mouse slows down when zoomed. The game menu shows the same setting reversed: 100 minus this number.
+=mouseSens|Чувствительность мыши|Mouse sensitivity|r 0.1 2 .02 50 % 1 p=USEROPT_MOUSE_SENSE*50|Общая скорость камеры и прицела от мыши во всей технике.|Overall camera and aim speed of the mouse in all vehicles.
+=mouseAimSens|Чувствительность прицеливания мышью|Mouse aim sensitivity|r 0.1 2 .02 50 % 0.5 p=USEROPT_MOUSE_AIM_SENSE*50|Скорость круга прицеливания в самолётах и вертолётах.|Speed of the aiming circle in planes and helicopters.
+=mouseSmooth|Сглаживание мыши|Mouse smoothing|b no p=USEROPT_MOUSE_SMOOTH|Делает движение прицела плавнее, но добавляет небольшую задержку. Для точной стрельбы лучше выключить.|Makes aim movement smoother but adds a slight delay. Better off for precise shooting.
+=useTouchpadAiming|Прицеливание тачпадом|Touchpad aiming|b no P=useTouchpadAiming|Тачпад геймпада двигает прицел, как мышь. Работает, когда игра сама видит DualShock или DualSense.|The controller touchpad moves the aim like a mouse. Works when the game itself sees a DualShock or DualSense.
+#Камера|Camera
+=cameraSmooth|Плавность камеры|Camera smoothness|r 0 0.9 .01 100 % 0.333|Насколько мягко камера догоняет ваши движения. 0: без задержки.|How softly the camera follows your movement. 0: no delay.
+=cameraMouseSpeed|Скорость осмотра мышью|Mouse look speed|r 0.5 8 .05 1 x 1|Скорость камеры при свободном осмотре мышью.|Camera speed during free look with the mouse.
+=cameraShakeMultiplier|Тряска камеры|Camera shake|r 0 1 .01 100 % 1|Сила тряски от выстрелов, взрывов и перегрузки. Меньше: легче целиться.|Strength of shaking from shots, explosions and G-force. Lower makes aiming easier.
+=cameraFpsPhysMult|Инерция головы в кабине|Head inertia in the cockpit|r 0 1 .01 100 % 1|Насколько голова пилота смещается от перегрузок и манёвров. 0: неподвижна.|How much the pilot's head moves with G-force and maneuvers. 0: fixed.
+=vrCameraShakeMultiplier|Тряска камеры в шлеме VR|Camera shake in VR|r 0 1 .01 100 % 1|То же для шлема виртуальной реальности. Уменьшите, если укачивает.|The same for a VR headset. Lower it if you feel sick.
+=vrCameraFpsPhysMult|Инерция головы в шлеме VR|Head inertia in VR|r 0 1 .01 100 % 0|Смещение головы от перегрузок в шлеме виртуальной реальности. Обычно 0.|Head movement from G-force in a VR headset. Normally 0.
+.hangar_camera_x|Камера в ангаре по горизонтали|Hangar camera: horizontal|Вправо/Влево|Right/Left|Вращает камеру вокруг техники в ангаре стиком.|Turns the camera around the vehicle in the hangar with a stick.
+.hangar_camera_y|Камера в ангаре по вертикали|Hangar camera: vertical|Вверх/Вниз|Up/Down|Поднимает и опускает камеру в ангаре стиком.|Raises and lowers the hangar camera with a stick.
+.hangar_camera_zoom|Приближение в ангаре|Hangar zoom|Приблизить/Отдалить|Zoom in/Zoom out|Приближает камеру к технике в ангаре.|Moves the hangar camera closer to the vehicle.
+=invertT|Инверсия стрелка по вертикали|Invert gunner aim|b no p=USEROPT_GUNNER_INVERTY|Меняет местами «вверх» и «вниз» при стрельбе из турелей самолёта.|Swaps up and down when firing aircraft turrets.
+#Карта и цели|Map and targets
+ID_TACTICAL_MAP|Тактическая карта|Tactical map|Открывает большую карту боя.|Opens the large battle map.
+=hold_button_for_tactical_map|Карта удержанием|Hold for the map|b yes P=USEROPT_HOLD_BUTTON_FOR_TACTICAL_MAP|Включено: карта видна, пока вы держите кнопку. Выключено: нажатие открывает и закрывает её.|On: the map is shown while the button is held. Off: a press opens and closes it.
+ID_SWITCH_TACTICAL_MAP_TYPE|Тип карты|Map type|Переключает вид тактической карты.|Switches the type of the tactical map.
+ID_MPSTATSCREEN|Таблица боя|Scoreboard|Показывает список игроков, счёт и технику команд.|Shows players, score and team vehicles.
+ID_LOCK_TARGET|Выбрать цель|Select target|Выбирает ближайшего к прицелу противника. На нём появится метка с упреждением и расстоянием.|Selects the enemy closest to the aim. A marker with lead and distance appears on it.
+ID_NEXT_TARGET|Следующая цель|Next target|Выбирает следующего противника.|Selects the next enemy.
+ID_PREV_TARGET|Предыдущая цель|Previous target|Выбирает предыдущего противника.|Selects the previous enemy.
+ID_SQUAD_TARGET_DESIGNATION|Цель для отряда|Target for the squad|Показывает выбранную цель товарищам по отряду.|Shows the selected target to your squad.
+ID_SHOW_HERO_MODULES|Рентген техники|X-ray view|Показывает модули и экипаж вашей машины, чтобы увидеть повреждения.|Shows the modules and crew of your vehicle to check the damage.
+#Меню и действия|Menus and actions
+ID_BAILOUT|Покинуть технику|Leave the vehicle|Выход из машины. Держите кнопку несколько секунд. Назначайте клавишу, которую не нажать случайно.|Leaves the vehicle. Hold for a few seconds. Use a key you cannot press by accident.
+ID_SHOW_MULTIFUNC_WHEEL_MENU|Общее круговое меню|Multifunction menu|Круговое меню со многими командами: удобно, если на геймпаде не хватает кнопок.|A radial menu with many commands: handy when the gamepad runs out of buttons.
+ID_EVENT_ACTION|Действие события|Event action|Особое действие временных событий.|A special action of temporary events.
+ID_FLIGHTMENU_SETUP|Меню боя|Battle menu|Открывает меню во время боя. Обычно Esc. Не снимайте это назначение.|Opens the menu during a battle. Usually Esc. Do not clear this binding.
+ID_CONTINUE_SETUP|Продолжить|Continue|Подтверждает сообщения и закрывает заставки в бою.|Confirms messages and closes screens in battle.
+ID_SKIP_CUTSCENE|Пропустить заставку|Skip cutscene|Пропускает вступительный ролик миссии.|Skips the mission intro.
+ID_GAME_PAUSE|Пауза|Pause|Ставит игру на паузу в одиночных миссиях.|Pauses single player missions.
+ID_HELP|Справка по управлению|Controls help|Показывает подсказку с текущими назначениями.|Shows the help screen with current bindings.
+#Экран|Screen
+ID_HIDE_HUD|Скрыть интерфейс|Hide interface|Убирает подсказки и индикаторы, например для снимков.|Hides markers and indicators, for example for screenshots.
+ID_COLLAPSE_ACTION_BAR|Свернуть панель действий|Collapse action bar|Прячет и показывает нижнюю панель с действиями.|Hides and shows the bottom action bar.
+ID_SHOW_MOUSE_CURSOR|Курсор мыши|Mouse cursor|Показывает курсор, чтобы нажимать на карту и панели во время боя.|Shows the cursor to click the map and panels in battle.
+ID_SCREENSHOT|Снимок экрана|Screenshot|Сохраняет снимок в папку игры Screenshots.|Saves a picture to the game's Screenshots folder.
+ID_SCREENSHOT_WO_HUD|Снимок без интерфейса|Screenshot without interface|Сохраняет чистый снимок без индикаторов.|Saves a clean picture without indicators.
+ID_TOGGLE_NEURAL_RENDERING|Нейронная обработка графики|Neural rendering|Включает и отключает нейронную обработку изображения, если видеокарта её поддерживает.|Turns neural image processing on and off if the graphics card supports it.
+#Чат и связь|Chat and voice
+ID_TOGGLE_CHAT_TEAM|Чат команды|Team chat|Открывает строку сообщения для вашей команды.|Opens a message line for your team.
+ID_TOGGLE_CHAT|Общий чат|General chat|Открывает строку сообщения для всех игроков боя.|Opens a message line for all players in the battle.
+ID_TOGGLE_CHAT_PARTY|Чат группы|Party chat|Открывает строку сообщения для вашей группы.|Opens a message line for your party.
+ID_TOGGLE_CHAT_SQUAD|Чат отряда|Squad chat|Открывает строку сообщения для вашего отряда.|Opens a message line for your squad.
+ID_TOGGLE_CHAT_MODE|Кому писать|Chat recipient|Переключает получателя открытого чата: все, команда, отряд.|Switches the recipient of the open chat: all, team, squad.
+ID_PTT|Голосовая связь|Push to talk|Передаёт ваш голос, пока вы держите кнопку.|Transmits your voice while held.
+ID_SHOW_VOICE_MESSAGE_LIST|Радиосообщения команде|Radio messages for the team|Открывает список готовых сообщений для команды: просьба прикрыть, внимание на точку и другие.|Opens the list of ready messages for the team: cover me, attention to a point and others.
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD|Радиосообщения отряду|Radio messages for the squad|То же только для вашего отряда.|The same for your squad only.
+ID_FAST_VOICE_MESSAGE_1|Быстрое радиосообщение 1|Quick radio message 1|Сразу отправляет сообщение, которое вы закрепили за номером 1 в меню радиосообщений.|Sends the message you pinned to number 1 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_2|Быстрое радиосообщение 2|Quick radio message 2|Сразу отправляет сообщение, которое вы закрепили за номером 2 в меню радиосообщений.|Sends the message you pinned to number 2 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_3|Быстрое радиосообщение 3|Quick radio message 3|Сразу отправляет сообщение, которое вы закрепили за номером 3 в меню радиосообщений.|Sends the message you pinned to number 3 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_4|Быстрое радиосообщение 4|Quick radio message 4|Сразу отправляет сообщение, которое вы закрепили за номером 4 в меню радиосообщений.|Sends the message you pinned to number 4 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_5|Быстрое радиосообщение 5|Quick radio message 5|Сразу отправляет сообщение, которое вы закрепили за номером 5 в меню радиосообщений.|Sends the message you pinned to number 5 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_6|Быстрое радиосообщение 6|Quick radio message 6|Сразу отправляет сообщение, которое вы закрепили за номером 6 в меню радиосообщений.|Sends the message you pinned to number 6 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_7|Быстрое радиосообщение 7|Quick radio message 7|Сразу отправляет сообщение, которое вы закрепили за номером 7 в меню радиосообщений.|Sends the message you pinned to number 7 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_8|Быстрое радиосообщение 8|Quick radio message 8|Сразу отправляет сообщение, которое вы закрепили за номером 8 в меню радиосообщений.|Sends the message you pinned to number 8 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_9|Быстрое радиосообщение 9|Quick radio message 9|Сразу отправляет сообщение, которое вы закрепили за номером 9 в меню радиосообщений.|Sends the message you pinned to number 9 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_10|Быстрое радиосообщение 10|Quick radio message 10|Сразу отправляет сообщение, которое вы закрепили за номером 10 в меню радиосообщений.|Sends the message you pinned to number 10 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_11|Быстрое радиосообщение 11|Quick radio message 11|Сразу отправляет сообщение, которое вы закрепили за номером 11 в меню радиосообщений.|Sends the message you pinned to number 11 in the radio menu at once.
+ID_FAST_VOICE_MESSAGE_12|Быстрое радиосообщение 12|Quick radio message 12|Сразу отправляет сообщение, которое вы закрепили за номером 12 в меню радиосообщений.|Sends the message you pinned to number 12 in the radio menu at once.
+ID_VOICE_MESSAGE_1|Пункт 1 списка радиосообщений|Radio list item 1|Выбирает пункт 1, когда список радиосообщений открыт. Обычно цифра 1.|Selects item 1 while the radio message list is open. Usually the digit 1.
+ID_VOICE_MESSAGE_2|Пункт 2 списка радиосообщений|Radio list item 2|Выбирает пункт 2, когда список радиосообщений открыт. Обычно цифра 2.|Selects item 2 while the radio message list is open. Usually the digit 2.
+ID_VOICE_MESSAGE_3|Пункт 3 списка радиосообщений|Radio list item 3|Выбирает пункт 3, когда список радиосообщений открыт. Обычно цифра 3.|Selects item 3 while the radio message list is open. Usually the digit 3.
+ID_VOICE_MESSAGE_4|Пункт 4 списка радиосообщений|Radio list item 4|Выбирает пункт 4, когда список радиосообщений открыт. Обычно цифра 4.|Selects item 4 while the radio message list is open. Usually the digit 4.
+ID_VOICE_MESSAGE_5|Пункт 5 списка радиосообщений|Radio list item 5|Выбирает пункт 5, когда список радиосообщений открыт. Обычно цифра 5.|Selects item 5 while the radio message list is open. Usually the digit 5.
+ID_VOICE_MESSAGE_6|Пункт 6 списка радиосообщений|Radio list item 6|Выбирает пункт 6, когда список радиосообщений открыт. Обычно цифра 6.|Selects item 6 while the radio message list is open. Usually the digit 6.
+ID_VOICE_MESSAGE_7|Пункт 7 списка радиосообщений|Radio list item 7|Выбирает пункт 7, когда список радиосообщений открыт. Обычно цифра 7.|Selects item 7 while the radio message list is open. Usually the digit 7.
+ID_VOICE_MESSAGE_8|Пункт 8 списка радиосообщений|Radio list item 8|Выбирает пункт 8, когда список радиосообщений открыт. Обычно цифра 8.|Selects item 8 while the radio message list is open. Usually the digit 8.
+=useJoystickMouseForVoiceMessage|Сообщения стиком|Radio messages with a stick|b no P=useJoystickMouseForVoiceMessage|Выбор радиосообщения стиком геймпада.|Pick radio messages with a controller stick.
+=useMouseForVoiceMessage|Сообщения мышью|Radio messages with the mouse|b no P=useMouseForVoiceMessage|Выбор радиосообщения мышью вместо цифр.|Pick radio messages with the mouse instead of digits.
+#Артиллерия на карте|Artillery on the map
+ID_SHOOT_ARTILLERY|Подтвердить удар|Confirm the strike|Вызывает артиллерию в выбранную точку открытой карты.|Calls artillery to the chosen point on the open map.
+ID_CHANGE_ARTILLERY_TARGETING_MODE|Способ наведения|Aiming mode|Переключает наведение удара между картой и видом на местность.|Switches strike aiming between the map and the terrain view.
+ID_ARTILLERY_CANCEL|Отменить удар|Cancel the strike|Закрывает карту удара без вызова.|Closes the strike map without calling.
+#Геймпад|Gamepad
+ID_GAMEPAD_RESET_GYRO_TILT|Сбросить датчик движения|Reset motion sensor|Центрирует встроенный в игру датчик движения геймпада. На Psychotic Controls не влияет: здесь для центра своя кнопка.|Centers the game's own motion sensor support. It does not affect Psychotic Controls, which has its own center button.
+=gamepadMinVibration|Порог вибрации|Vibration threshold|r 0 1 .01 100 % 0.05|Самая слабая вибрация, которую передаёт геймпад. Поднимите, если слабые толчки не чувствуются.|The weakest vibration sent to the controller. Raise it if light shakes cannot be felt.
+=isXChgSticks|Поменять стики местами|Swap sticks|b no|Меняет роли левого и правого стика геймпада во всей игре.|Swaps the roles of the left and right sticks in the whole game.
+=secondaryXChgSticks|Поменять стики для второго управления|Swap sticks for secondary controls|b no|То же для второстепенных режимов: стрелок, камера.|The same for secondary modes such as gunner and camera.
+=secondaryInvert|Инверсия второго управления|Invert secondary controls|b no|Меняет местами «вверх» и «вниз» во второстепенных режимах.|Swaps up and down in secondary modes.
+=holdBtnToGrabHotas|Захват джойстика кнопкой в VR|Grab the stick with a button in VR|b no|В шлеме виртуальной реальности руки берутся за ручку, только пока вы держите кнопку.|In VR the hands hold the stick only while the button is held.
+=isXInput|Геймпад Xbox|Xbox controller|b no P=isXInput|Отметка, что раскладка сделана для геймпада Xbox. Игра показывает по ней картинки кнопок. Без необходимости не меняйте.|Marks the layout as made for an Xbox controller; the game uses it for button icons. Do not change without need.
+#Слежение за головой|Head tracking
+=headtrack_enable|Слежение за головой|Head tracking|b no P=USEROPT_HEADTRACK_ENABLE|Камера повторяет повороты головы. Нужен TrackIR или похожее устройство.|The camera follows your head. Requires TrackIR or a similar device.
+ID_TRACKER_RESET_POSITION|Центр слежения|Reset tracking center|Делает текущее положение головы прямым взглядом.|Makes the current head position the straight-ahead view.
+.tracker_camx|Взгляд трекера по горизонтали|Tracker view: horizontal|Вправо/Влево|Right/Left|Ось поворота головы от трекера, если он виден игре как джойстик.|Head turn axis for a tracker that appears to the game as a joystick.
+.tracker_camy|Взгляд трекера по вертикали|Tracker view: vertical|Вверх/Вниз|Up/Down|Ось наклона головы от трекера, если он виден игре как джойстик.|Head tilt axis for a tracker that appears to the game as a joystick.
+=trackIrZoom|Зум движением головы|Zoom by moving the head|b yes P=trackIrZoom|Приближение изображения, когда вы придвигаетесь к экрану.|Zooms in when you lean toward the screen.
+=trackIrForLateralMovement|Смещение головы вбок|Sideways head movement|b no P=trackIrForLateralMovement|Голова пилота в кабине смещается вслед за вашей вверх, вниз и вбок.|The pilot's head follows yours up, down and sideways.
+=trackIrAsHeadInTPS|Трекер при виде снаружи|Tracker in external view|b no P=trackIrAsHeadInTPS|При виде снаружи камера стоит на месте и только поворачивается за головой.|In external view the camera stays in place and only turns with your head.
+=headtrack_scale_x|Размах по горизонтали|Horizontal scale|r 5 200 5 1 % 100 P=USEROPT_HEADTRACK_SCALE_X|Насколько сильно поворот головы поворачивает камеру.|How strongly turning your head turns the camera.
+=headtrack_scale_y|Размах по вертикали|Vertical scale|r 5 200 5 1 % 100 P=USEROPT_HEADTRACK_SCALE_Y|Насколько сильно наклон головы наклоняет камеру.|How strongly tilting your head tilts the camera.
+#Декали в ангаре|Decals in the hangar
+.decal_move_x|Декаль по горизонтали|Decal: horizontal|Вправо/Влево|Right/Left|Двигает наклейку по технике стиком.|Moves a decal on the vehicle with a stick.
+.decal_move_y|Декаль по вертикали|Decal: vertical|Вверх/Вниз|Up/Down|Двигает наклейку вверх и вниз стиком.|Moves a decal up and down with a stick.
+.decal_rotate|Поворот декали|Rotate decal|По часовой/Против часовой|Clockwise/Counterclockwise|Вращает наклейку.|Rotates a decal.
+.decal_scale|Размер декали|Decal size|Больше/Меньше|Larger/Smaller|Меняет размер наклейки.|Changes the size of a decal.
+#Выставка техники|Vehicle exhibition
+ID_EXPO_ORDER|Выставка: заказать|Exhibition: order|Открывает покупку выбранной машины на выставке техники.|Opens the purchase of the chosen vehicle at the exhibition.
+ID_EXPO_TOGGLE_CARD|Выставка: карточка|Exhibition: card|Показывает и прячет карточку машины.|Shows and hides the vehicle card.
+ID_EXPO_ADD_TO_WISHLIST|Выставка: в список желаемого|Exhibition: wishlist|Добавляет машину в список желаемого.|Adds the vehicle to the wishlist.
+ID_EXPO_TEST_FLIGHT|Выставка: пробный выезд|Exhibition: test drive|Запускает пробный выезд на машине.|Starts a test drive of the vehicle.
+ID_EXPO_SHOW_INFO|Выставка: сведения|Exhibition: information|Показывает подробные сведения о машине.|Shows detailed information about the vehicle.
+@replay|Наблюдатель и повторы|Spectator and replays
+#Выбор камеры|Camera selection
+ID_TOGGLE_FOLLOWING_CAMERA|Глазами игрока|Player's view|Переключает на то, что видел сам игрок.|Switches to what the player saw.
+ID_PREV_PLANE|Предыдущая машина|Previous vehicle|Камера переходит к предыдущему участнику боя.|Moves the camera to the previous participant.
+ID_NEXT_PLANE|Следующая машина|Next vehicle|Камера переходит к следующему участнику боя.|Moves the camera to the next participant.
+ID_REPLAY_CAMERA_GUN|Камера: орудие|Camera: gun|Вид вдоль орудия.|View along the gun.
+ID_REPLAY_CAMERA_WING|Камера: крыло|Camera: wing|Вид с крыла или борта.|View from the wing or side.
+ID_REPLAY_CAMERA_FLYBY|Камера: пролёт|Camera: fly-by|Камера стоит на месте, а машина проходит мимо.|The camera stands still while the vehicle passes by.
+ID_REPLAY_CAMERA_OPERATOR|Камера: оператор|Camera: operator|Съёмка с точки наблюдателя с автоматическим поворотом за машиной.|Filming from an observer point that turns after the vehicle.
+ID_REPLAY_CAMERA_FREE|Свободная камера|Free camera|Летает куда угодно. Управляется осями свободной камеры.|Flies anywhere. Controlled by the free camera axes.
+ID_REPLAY_CAMERA_FREE_PARENTED|Свободная камера за машиной|Free chase camera|Летит вместе с машиной и свободно вращается вокруг.|Flies with the vehicle and turns freely around it.
+ID_REPLAY_CAMERA_FREE_ATTACHED|Закреплённая камера|Attached camera|Жёстко закреплена на машине и повторяет её наклоны.|Fixed to the vehicle and follows its tilts.
+ID_REPLAY_CAMERA_HOVER|Парящая камера|Hover camera|Медленно парит вокруг машины.|Hovers slowly around the vehicle.
+ID_REPLAY_CAMERA_RANDOMIZE|Случайная точка|Random position|Ставит камеру в случайное место рядом с машиной.|Puts the camera at a random place near the vehicle.
+ID_REPLAY_CAMERA_TWO_PLANES|Камера на две машины|Two vehicle camera|Держит в кадре две машины сразу.|Keeps two vehicles in frame.
+ID_REPLAY_CAMERA_NEXT_PLANE|Две машины: следующая|Two vehicles: next|Меняет вторую машину в кадре.|Changes the second vehicle in frame.
+#Полёт камеры|Camera flight
+.cam_fwd|Камера вперёд и назад|Camera forward and back|Назад/Вперёд|Back/Forward|Движение свободной камеры вперёд и назад.|Moves the free camera forward and back.
+.cam_strafe|Камера вбок|Camera sideways|Влево/Вправо|Left/Right|Движение свободной камеры вбок.|Moves the free camera sideways.
+.cam_vert|Камера по высоте|Camera height|Ниже/Выше|Down/Up|Подъём и снижение свободной камеры.|Raises and lowers the free camera.
+.cam_roll|Наклон камеры|Camera roll|Влево/Вправо|Left/Right|Наклон горизонта в кадре.|Tilts the horizon in the frame.
+.cam_speed|Скорость камеры|Camera speed|Быстрее/Медленнее|Faster/Slower|Скорость полёта свободной камеры.|Flight speed of the free camera.
+ID_REPLAY_RESET_CAMERA_ROLL|Выровнять горизонт|Level the horizon|Убирает наклон камеры.|Removes the camera roll.
+ID_REPLAY_CAMERA_HORIZONTAL_LOCK|Держать горизонт|Keep the horizon|Не даёт камере наклоняться.|Keeps the camera from rolling.
+ID_REPLAY_TOGGLE_DETACHED_MOVE_DIR|Направление движения камеры|Camera movement direction|Камера летит в прежнем направлении, даже когда вы её поворачиваете.|The camera keeps its flight direction even while you turn it.
+ID_REPLAY_CAMERA_LOCK_SPEED|Держать скорость|Hold speed|Камера летит с текущей скоростью без удержания кнопок.|The camera keeps its current speed without holding buttons.
+ID_REPLAY_CAMERA_LOCK_SPEED_TO_PLANE|Скорость как у машины|Match vehicle speed|Приравнивает скорость камеры к скорости машины.|Matches the camera speed to the vehicle.
+ID_REPLAY_CAMERA_WIGGLE|Дрожание камеры|Camera wiggle|Включает естественное дрожание, как при съёмке с рук.|Turns on natural shaking as if filmed by hand.
+ID_SPECTATOR_CAMERA_ROTATION|Вращение камеры|Rotate camera|Пока держите кнопку, мышь вращает камеру наблюдателя.|While held, the mouse turns the spectator camera.
+ID_REPLAY_CAMERA_ZOOM_IN|Приблизить|Zoom in|Приближает изображение в повторе.|Zooms in during a replay.
+ID_REPLAY_CAMERA_ZOOM_OUT|Отдалить|Zoom out|Отдаляет изображение в повторе.|Zooms out during a replay.
+=freeCameraInertia|Инерция камеры|Camera inertia|r 0 1 .01 100 % 1 p=USEROPT_FREE_CAMERA_INERTIA*100|Насколько плавно свободная камера разгоняется и останавливается.|How smoothly the free camera speeds up and stops.
+=replayCameraWiggle|Сила дрожания|Wiggle strength|r 0 1 .01 100 % 1 p=USEROPT_REPLAY_CAMERA_WIGGLE*100|Насколько сильно дрожит камера, когда дрожание включено.|How strong the shaking is when wiggle is on.
+=free_camera_zoom_speed|Скорость зума камеры|Camera zoom speed|r 2 200 1 1 x 50 P=USEROPT_FREE_CAMERA_ZOOM_SPEED|Скорость приближения свободной камеры.|Zoom speed of the free camera.
+=invertYSpectator|Инверсия по вертикали|Invert vertical|b no p=USEROPT_INVERTY_SPECTATOR|Меняет местами «вверх» и «вниз» у камеры наблюдателя.|Swaps up and down for the spectator camera.
+#Воспроизведение|Playback
+ID_REPLAY_PAUSE|Пауза повтора|Pause replay|Останавливает и продолжает воспроизведение.|Stops and resumes playback.
+ID_REPLAY_SLOWER|Медленнее|Slower|Замедляет воспроизведение на одну ступень.|Slows playback by one step.
+ID_REPLAY_FASTER|Быстрее|Faster|Ускоряет воспроизведение на одну ступень.|Speeds playback up by one step.
+ID_REPLAY_AVI_WRITER|Запись видео|Record video|Включает запись повтора в видеофайл.|Records the replay to a video file.
+ID_REPLAY_SYSTEM_WINDOW|Окно повтора|Replay window|Показывает служебное окно с настройками повтора.|Shows the service window with replay settings.
+#Показ|Display
+ID_REPLAY_SHOW_MARKERS|Метки техники|Vehicle markers|Показывает и прячет метки участников.|Shows and hides markers of participants.
+ID_TOGGLE_CONTOURS|Контуры техники|Vehicle outlines|Подсвечивает контуры машин, чтобы видеть их сквозь препятствия.|Outlines vehicles so that they are visible through obstacles.
+ID_SPECTATOR_SHOW_CURSOR|Курсор наблюдателя|Spectator cursor|Показывает курсор для работы с панелями наблюдателя.|Shows the cursor to use spectator panels.
+ID_REPLAY_TOGGLE_PLAYER_VISIBILITY|Показ игрока|Player visibility|Прячет и показывает выбранную машину.|Hides and shows the chosen vehicle.
+ID_REPLAY_TOGGLE_SENSOR_VIEW|Вид с датчиков|Sensor view|Показывает повтор через радар или прицельный прибор.|Shows the replay through a radar or sight device.
+ID_REPLAY_SELECT_SENSOR_VIEW_TARGET|Цель вида с датчиков|Sensor view target|Выбирает машину, чьи датчики показаны.|Selects the vehicle whose sensors are shown.
+ID_REPLAY_TOGGLE_DOF|Глубина резкости|Depth of field|Размывает фон, чтобы выделить машину в кадре.|Blurs the background to highlight the vehicle.
+ID_REPLAY_INCREASE_DOF_PLANE|Резкость дальше|Focus further|Отодвигает плоскость резкости.|Moves the focus plane away.
+ID_REPLAY_DECREASE_DOF_PLANE|Резкость ближе|Focus closer|Приближает плоскость резкости.|Moves the focus plane closer.
+#Путь камеры|Camera path
+ID_REPLAY_TRACK_ADD_KEYFRAME|Добавить точку пути|Add keyframe|Запоминает положение камеры как точку пути.|Stores the camera position as a path point.
+ID_REPLAY_TRACK_REMOVE_KEYFRAME|Убрать последнюю точку|Remove last keyframe|Удаляет последнюю точку пути.|Removes the last path point.
+ID_REPLAY_TRACK_PLAY_STOP|Пролёт по пути|Fly along the path|Запускает и останавливает полёт камеры по точкам.|Starts and stops the camera flight along the points.
+ID_REPLAY_TRACK_CLEAR_ALL|Очистить путь|Clear the path|Удаляет все точки пути.|Removes all path points.
+ID_REPLAY_TOGGLE_LERP|Форма пути|Path shape|Переключает путь между прямыми отрезками и плавной кривой.|Switches the path between straight segments and a smooth curve.

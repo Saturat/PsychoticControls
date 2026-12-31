@@ -1,4 +1,4 @@
-﻿PSYCHOTIC CONTROLS 1.0
+﻿PSYCHOTIC CONTROLS 1.1
 Гироскоп геймпада в качестве джойстика с тремя осями: крен, тангаж, рыскание.
 English version below.
 
@@ -27,16 +27,28 @@ English version below.
       psychotic_backup_... рядом с настройками DS4Windows.
    4) Дублирование джойстиков. Программа определяет, видит ли игра физический геймпад
       вместе с виртуальным, и скрывает физический с помощью драйвера HidHide.
-   5) Управление War Thunder. Укажите папку игры, выберите один файл
-      управления и действие: «Добавить гироскоп» или «Заменить готовой раскладкой».
-      Программа покажет, что изменится, и создаст файл Psycho_controls_{название}.blk.
-      Исходный файл не изменяется.
+   5) Управление War Thunder. Укажите папку игры и нажмите «Открыть редактор управления».
+      В редакторе нажмите «Применить» (добавится гироскоп), затем «Сохранить файл
+      управления». Исходный файл не изменяется.
 3. В игре откройте Управление -> Импорт из файла и выберите Psycho_controls_....blk
 4. Наклоните геймпад: ручка и педали в левой панели должны двигаться. Запускайте
    программу до запуска игры.
 
 В других играх назначьте оси вручную. Кнопка «Определить ось в игре» двигает только одну ось.
 Действия Setup Wizard описаны в скриптах папки setup и доступны для проверки.
+
+РЕДАКТОР УПРАВЛЕНИЯ WAR THUNDER
+Вкладка War Thunder. Вверху выбирается исходный файл: текущее управление в игре или любой .blk.
+- Слева список действий выбранной техники. Поиск понимает название, описание и клавишу.
+- Справа схема клавиатуры, мыши и геймпада. Щелчок по кнопке показывает, что она делает.
+- Под схемой описание действия и его назначения: до трёх на действие. «Изменить» записывает
+  следующее нажатие, сочетание удерживается целиком, Esc отменяет запись.
+- У осей настраиваются стик, гироскоп или мышь, кнопки, инверсия, мёртвая зона, нелинейность,
+  усиление, сдвиг центра и способ действия.
+- «Быстрая настройка»: добавить гироскоп, взять готовую раскладку или поменять стики местами.
+- «Сохранить файл управления» создаёт Psycho_controls_{название}.blk в папке игры. Прежний
+  файл с этим именем сохраняется с окончанием .old.
+Долгое и двойное нажатие назначаются в самой игре, редактор их сохраняет.
 
 РЕКАЛИБРОВКА ГИРОСКОПА
 Если ручка смещается, когда геймпад неподвижен, положите его на стол и нажмите «Рекалибровка
@@ -108,15 +120,28 @@ FIRST RUN
       next to the DS4Windows settings.
    4) Duplicate controllers. The app detects whether the game sees the physical controller
       along with the virtual one and hides the physical one with the HidHide driver.
-   5) War Thunder controls. Select the game folder, one controls file and what to
-      do: "Add the gyro" or "Replace with the ready-made layout". The app shows what will
-      change and creates Psycho_controls_{name}.blk. The original file is not changed.
+   5) War Thunder controls. Select the game folder and press "Open the controls editor".
+      In the editor press "Apply" (the gyro is added), then "Save the controls file".
+      The original file is not changed.
 3. In the game, open Controls -> Import from file and select Psycho_controls_....blk
 4. Tilt the controller: the stick and pedals in the left panel should move. Start the app
    before starting the game.
 
 In other games, bind the axes manually. "Identify axis in game" moves one axis only.
 The setup actions are plain scripts in the setup folder and can be reviewed.
+
+WAR THUNDER CONTROLS EDITOR
+The War Thunder tab. Choose the original file at the top: the current in-game controls or any .blk.
+- On the left: actions of the selected vehicle type. Search by name, description or key.
+- On the right: a keyboard, mouse and controller diagram. Click a button to see what it does.
+- Below the diagram: the action description and up to three bindings. "Change" records the
+  next press, hold all buttons for a combination, Esc cancels.
+- Axes: stick, gyro or mouse, buttons, inversion, dead zone, nonlinearity, multiplier,
+  center offset and the way the deflection works.
+- "Quick setup": add the gyro, take the ready-made layout or swap the sticks.
+- "Save the controls file" creates Psycho_controls_{name}.blk in the game folder. The previous
+  file with this name is kept with the .old ending.
+Long and double presses are assigned in the game itself, the editor keeps them.
 
 GYRO RECALIBRATION
 If the stick drifts while the controller is still, put the controller on a table and press

@@ -5,5 +5,5 @@ function Find-Csc{$vw="${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installe
  if(!$c){throw 'Roslyn csc.exe not found: install Visual Studio Build Tools'};$c}
 $csc=Find-Csc
 $o=Join-Path $env:TEMP 'PsychoticTests.exe'
-& $csc -nologo -codepage:65001 -platform:x64 -langversion:latest -nostdlib+ "-out:$o" "-r:$f\mscorlib.dll" "-r:$f\System.dll" "-r:$f\System.Core.dll" "-r:$f\System.Xml.dll" "-r:$f\System.Runtime.Serialization.dll" "-r:$f\WPF\WindowsBase.dll" "-r:$f\WPF\PresentationCore.dll" "$r\src\Config.cs" "$r\src\Engine.cs" "$r\src\Devices.cs" "$r\test\Tests.cs"
-if($LASTEXITCODE){exit 1};[Console]::OutputEncoding=[Text.Encoding]::UTF8;& $o;exit $LASTEXITCODE
+& $csc -nologo -codepage:65001 -platform:x64 -langversion:latest -nostdlib+ "-out:$o" "-r:$f\mscorlib.dll" "-r:$f\System.dll" "-r:$f\System.Core.dll" "-r:$f\System.Xml.dll" "-r:$f\System.Runtime.Serialization.dll" "-r:$f\WPF\WindowsBase.dll" "-r:$f\WPF\PresentationCore.dll" "$r\src\Config.cs" "$r\src\Engine.cs" "$r\src\Devices.cs" "$r\src\Blk.cs" "$r\test\Tests.cs"
+if($LASTEXITCODE){exit 1};[Console]::OutputEncoding=[Text.Encoding]::UTF8;& $o $r;exit $LASTEXITCODE

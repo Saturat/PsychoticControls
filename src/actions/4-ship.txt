@@ -1,0 +1,127 @@
+@ship|Корабли|Ships
+#Ход|Movement
+.ship_main_engine|Машина|Engine|Вперёд/Назад|Ahead/Reverse|Ход вперёд и назад. На клавишах ход меняется ступенями и держится сам.|Ahead and reverse. Keys change the speed in steps and the setting holds.
+.ship_steering|Руль|Steering|Вправо/Влево|Right/Left|Поворот корабля. Крупные корабли отвечают на руль с большим запозданием, начинайте манёвр заранее.|Turns the ship. Large ships respond slowly, so start the turn early.
+.ship_port_engine|Левая машина|Port engine|Вперёд/Назад|Ahead/Reverse|Отдельный ход левых винтов. Вместе с правой машиной помогает разворачиваться почти на месте.|Separate power for the port screws. Together with the starboard engine it helps to turn almost on the spot.
+.ship_star_engine|Правая машина|Starboard engine|Вперёд/Назад|Ahead/Reverse|Отдельный ход правых винтов.|Separate power for the starboard screws.
+ID_SHIP_FULL_STOP|Стоп машина|Full stop|Сразу ставит ход на ноль. Корабль ещё долго идёт по инерции.|Sets the engine to zero at once. The ship keeps coasting for a while.
+=holdThrottleForFlankSpeed|Полный ход удержанием кнопки|Hold the button for flank speed|b no P=holdThrottleForFlankSpeed|Включено: самый полный ход действует, только пока вы держите кнопку «Вперёд».|On: flank speed works only while you hold the ahead button.
+#Оружие|Weapons
+ID_SHIP_WEAPON_ALL|Огонь|Fire|Стреляет выбранным калибром. Держите кнопку, чтобы орудия стреляли по мере заряжания.|Fires the selected caliber. Hold it to fire each gun as it reloads.
+ID_SHIP_WEAPON_PRIMARY|Главный калибр|Main caliber|Выбирает главный калибр или стреляет им, в зависимости от настройки управления оружием.|Selects or fires the main caliber, depending on the weapon control setting.
+ID_SHIP_WEAPON_SECONDARY|Вспомогательный калибр|Auxiliary caliber|Выбирает вспомогательный калибр или стреляет им. Полезен против катеров и эсминцев вблизи.|Selects or fires the auxiliary caliber. Useful against boats and destroyers at close range.
+ID_SHIP_WEAPON_MACHINEGUN|Зенитные орудия|Anti-aircraft guns|Выбирает зенитные автоматы или стреляет ими по самолётам и малым целям.|Selects or fires the anti-aircraft guns at planes and small targets.
+ID_SINGLE_SHOT_SHIP|Пристрелочный выстрел|Ranging shot|Стреляет одним орудием, чтобы проверить упреждение и дальность до полного залпа.|Fires a single gun to check lead and range before the full salvo.
+=singleShotByTurret|Пристрелка всей башней|Ranging with a whole turret|b no P=USEROPT_SINGLE_SHOT_BY_TURRET|Пристрелочный выстрел делают все стволы одной башни, а не один ствол.|The ranging shot is made by all barrels of one turret instead of a single barrel.
+=shipCombinePriSecTriggers|Главный и вспомогательный калибр вместе|Main and auxiliary caliber together|b yes P=USEROPT_SHIP_COMBINE_PRI_SEC_TRIGGERS|Одна кнопка огня стреляет сразу главным и вспомогательным калибром.|One fire button shoots both the main and the auxiliary caliber.
+ID_SHIP_COMBINE_PRI_SEC_TRIGGERS|Объединить или разделить калибры|Combine or split calibers|Переключает в бою, стреляют ли главный и вспомогательный калибр одной кнопкой.|Switches in battle whether the main and auxiliary calibers share the fire button.
+=selectWheelShipEnable|Выбор оружия круговым меню|Weapon selection by radial menu|b no P=USEROPT_WHEEL_CONTROL_SHIP|Оружие выбирается в круговом меню, а стреляет одна кнопка. Удобно на геймпаде.|Weapons are selected in a radial menu and fired with one button. Handy on a gamepad.
+ID_SHIP_SELECTWEAPON_WHEEL_MENU|Меню выбора оружия|Weapon selection menu|Открывает круговое меню выбора оружия корабля.|Opens the radial weapon menu of the ship.
+ID_SHIP_SWITCH_TRIGGER_GROUP|Следующая группа оружия|Next weapon group|Переключает группы оружия по кругу одной кнопкой.|Cycles the weapon groups with one button.
+ID_SHIP_WEAPON_TORPEDOES|Пуск торпед|Launch torpedoes|Пускает торпеду или залп. Наводите с упреждением по метке: торпеды идут медленно.|Launches a torpedo or a salvo. Aim ahead using the lead mark: torpedoes are slow.
+ID_SHIP_TORPEDO_SIGHT|Торпедный прицел|Torpedo sight|Включает прицел с меткой упреждения и дальностью хода торпед.|Turns on the sight with the lead mark and torpedo range.
+ID_SHIP_WEAPON_DEPTH_CHARGE|Глубинные бомбы|Depth charges|Сбрасывает глубинные бомбы за корму. Против подводных лодок и торопливых катеров.|Drops depth charges astern. Against submarines and chasing boats.
+ID_SHIP_BOMB_CYCLE_DEPTH|Глубина взрыва меньше|Shallower fuze depth|Уменьшает глубину, на которой взрываются бомбы.|Reduces the depth at which the charges explode.
+ID_SHIP_BOMB_CYCLE_DEPTH_BACK|Глубина взрыва больше|Deeper fuze depth|Увеличивает глубину, на которой взрываются бомбы.|Increases the depth at which the charges explode.
+ID_SHIP_WEAPON_MINE|Мины|Mines|Ставит морскую мину за кормой. Перекрывайте ими узкие проходы.|Lays a naval mine astern. Block narrow passages with them.
+ID_SHIP_WEAPON_MORTAR|Бомбомёт|Mortar|Стреляет из бомбомёта глубинными бомбами на расстояние.|Fires depth charges to a distance from the mortar.
+ID_SHIP_WEAPON_ROCKETS|Ракеты|Rockets|Пускает ракеты корабля: неуправляемые или управляемые, по вооружению.|Launches the ship's rockets or missiles, depending on its armament.
+ID_WEAPON_LOCK_SHIP|Захват цели ракетой|Missile target lock|Захватывает цель головкой ракеты перед пуском.|Locks the target with the missile seeker before launch.
+ID_WEAPON_LEAD_SHIP=ID_WEAPON_LEAD_TANK
+ID_SHIP_NEXT_BULLET_TYPE=ID_NEXT_BULLET_TYPE
+ID_SHIP_ACTION_BAR_ITEM_1=ID_ACTION_BAR_ITEM_1
+ID_SHIP_ACTION_BAR_ITEM_2=ID_ACTION_BAR_ITEM_2
+ID_SHIP_ACTION_BAR_ITEM_3=ID_ACTION_BAR_ITEM_3
+ID_SHIP_ACTION_BAR_ITEM_4=ID_ACTION_BAR_ITEM_4
+ID_SHIP_SMOKE_GRENADE|Дымовые шашки|Smoke grenades|Отстреливает дымовые шашки, закрывая корабль от прицельного огня.|Launches smoke grenades to hide the ship from aimed fire.
+ID_SHIP_SMOKE_SCREEN_GENERATOR|Дымовая завеса|Smoke screen|Ставит полосу дыма за кораблём. Прикрывает отход и союзников.|Lays a strip of smoke astern. Covers retreat and allies.
+#Орудия под управлением экипажа|Crew controlled guns
+ID_SHIP_TOGGLE_GUNNERS|Цели для расчётов|Gunner targets|Выбирает, по кому расчёты стреляют сами: по всем, по воздушным, по надводным или ни по кому.|Selects what the crews fire at by themselves: all, air, surface or nothing.
+ID_SHIP_SELECT_TARGET_AI_PRIM|Цель главному калибру|Target for the main caliber|Указывает расчётам главного калибра цель, на которую вы смотрите.|Assigns the target you look at to the main caliber crews.
+ID_SHIP_SELECT_TARGET_AI_SEC|Цель вспомогательному калибру|Target for the auxiliary caliber|Указывает расчётам вспомогательного калибра цель, на которую вы смотрите.|Assigns the target you look at to the auxiliary caliber crews.
+ID_SHIP_SELECT_TARGET_AI_MGUN|Цель зенитным орудиям|Target for the anti-aircraft guns|Указывает зенитным расчётам цель, на которую вы смотрите.|Assigns the target you look at to the anti-aircraft crews.
+#Прицел и камера|Sight and camera
+ID_TOGGLE_VIEW_SHIP|Режим прицела|Aim mode|Включает прицел с увеличением для стрельбы на дальние дистанции.|Turns on the zoomed sight for long range fire.
+ID_NEXT_VIEW_SHIP|Следующий вид|Next view|Переключает камеры корабля по кругу.|Cycles the ship cameras.
+ID_SHIP_CAMERA_FOLLOW_TORPEDO|Следить за торпедой|Follow torpedo|Камера идёт за пущенной торпедой.|The camera follows the launched torpedo.
+.ship_zoom|Плавный зум|Zoom axis|Приблизить/Отдалить|Zoom in/Zoom out|Плавное приближение прицела колесом мыши или осью.|Smooth sight zoom with the mouse wheel or an axis.
+.ship_sight_distance|Поправка дальности|Distance correction|Дальше/Ближе|Further/Closer|Сдвигает точку падения снарядов по дальности. Поправьте по всплескам предыдущего залпа.|Moves the impact point in range. Correct it by the splashes of the previous salvo.
+.ship_shoot_direction|Поправка направления|Direction correction|Правее/Левее|Right/Left|Сдвигает точку падения вбок, чтобы учесть ход цели.|Moves the impact point sideways to allow for target movement.
+ID_SHIP_LOCK_SHOOT_DISTANCE|Ручная поправка прицела|Manual aim correction|Фиксирует дальность стрельбы и передаёт поправки вам.|Fixes the firing range and leaves corrections to you.
+ID_TARGETING_HOLD_SHIP|Сопровождение цели|Target tracking|Прицел сам следует за выбранным кораблём.|The sight follows the selected ship by itself.
+ID_LOCK_TARGETING_AT_POINT_SHIP|Прицел на точку|Aim at a point|Удерживает прицел на точке воды, пока корабль движется.|Holds the sight on a point of water while the ship moves.
+.ship_camx=.gm_camx
+.ship_camy=.gm_camy
+.ship_mouse_aim_x|Наводка по горизонтали|Aim: horizontal|Правее/Левее|Right/Left|Поворот орудий стиком геймпада. Мышь наводит и без этой оси.|Aims the guns with a controller stick. The mouse works without this axis.
+.ship_mouse_aim_y|Наводка по вертикали|Aim: vertical|Выше/Ниже|Up/Down|Подъём и опускание орудий стиком геймпада.|Raises and lowers the guns with a controller stick.
+.ship_target_camera=.target_camera
+=aimTimeNonlinearityShip=aimTimeNonlinearityAir
+=aimAccelerationDelayShip=aimAccelerationDelayAir
+=invertYShip|Инверсия наводки по вертикали|Invert vertical aim|b no p=USEROPT_INVERTY_SHIP|Меняет местами «вверх» и «вниз» при наводке на корабле.|Swaps up and down when aiming on a ship.
+=mouseZMultShip|Скорость колеса на корабле|Wheel speed on a ship|r 0.05 1 .01 100 % 0.5|Насколько один щелчок колеса меняет зум, дальность или ход. Само назначение колеса выбирается у соответствующей оси.|How much one wheel click changes zoom, distance or speed. The wheel itself is assigned in that axis.
+#Радар и гидролокатор|Radar and sonar
+ID_SENSOR_SWITCH_SHIP=ID_SENSOR_SWITCH
+ID_SENSOR_TARGET_SWITCH_SHIP=ID_SENSOR_TARGET_SWITCH
+ID_SENSOR_TARGET_LOCK_SHIP=ID_SENSOR_TARGET_LOCK
+ID_SENSOR_RANGE_SWITCH_SHIP=ID_SENSOR_RANGE_SWITCH
+ID_SENSOR_MODES_SWITCH_SHIP=ID_SENSOR_MODES_SWITCH
+ID_GROUP_SENSORS_MODE_SHIP=ID_GROUP_SENSORS_MODE_TANK
+.ship_sensor_cue_x=.sensor_cue_x
+.ship_sensor_cue_y=.sensor_cue_y
+.ship_sensor_cue_z=.sensor_cue_z
+ID_SHIP_SWITCH_ACTIVE_SONAR|Активный гидролокатор|Active sonar|Посылает звуковой сигнал и показывает подводные цели. Сам сигнал выдаёт ваше место.|Sends a sound pulse and shows underwater targets. The pulse reveals your position.
+ID_SHIP_TOGGLE_HYDROPHONE_MODE|Гидрофон|Hydrophone|Режим прослушивания: по шуму винтов определяет направление на цель и не выдаёт вас.|Listening mode: finds the bearing of a target by propeller noise without revealing you.
+#Живучесть|Damage control
+ID_SHIP_ACTION_BAR_ITEM_11|Ремонт|Repair|Начинает ремонт орудий, машин и рулей. Во время ремонта экипаж хуже справляется с остальным.|Starts repairs of guns, engines and rudders. The crew handles other tasks worse meanwhile.
+ID_SHIP_ACTION_BAR_ITEM_6|Тушить пожар|Extinguish fire|Отправляет экипаж тушить пожар. Делайте первым делом, если горит у погребов.|Sends the crew to put out a fire. Do it first if it burns near the magazines.
+ID_REPAIR_BREACHES|Заделать пробоины|Repair breaches|Заделывает пробоины и откачивает воду, чтобы корабль не затонул и не перевернулся.|Patches breaches and pumps out water so that the ship does not sink or capsize.
+ID_SHIP_DAMAGE_CONTROL_PRESET_1|Порядок работ 1|Damage control order 1|Выбирает первую очередность: что экипаж делает раньше, ремонт, пожар или пробоины.|Selects the first priority order for repairs, fires and breaches.
+ID_SHIP_DAMAGE_CONTROL_PRESET_2|Порядок работ 2|Damage control order 2|Выбирает вторую очередность работ экипажа.|Selects the second priority order for the crew.
+ID_SHIP_DAMAGE_CONTROL_PRESET_3|Порядок работ 3|Damage control order 3|Выбирает третью очередность работ экипажа.|Selects the third priority order for the crew.
+ID_SHIP_ACTION_BAR_ITEM_10=ID_ACTION_BAR_ITEM_10
+ID_SHIP_ACTION_BAR_ITEM_5=ID_ACTION_BAR_ITEM_5
+#Самолёт и меню|Aircraft and menus
+ID_START_SUPPORT_PLANE_SHIP|Корабельный самолёт|Ship aircraft|Готовит катапульту, а повторным нажатием запускает корабельный самолёт-разведчик.|Prepares the catapult and, when pressed again, launches the reconnaissance aircraft.
+ID_CANCEL_SUPPORT_PLANE_FUSE|Отменить запуск самолёта|Cancel aircraft launch|Возвращает катапульту в исходное положение.|Returns the catapult to its initial position.
+ID_SUPPORT_PLANE_ORBITING_SHIP|Самолёт: полёт по кругу|Aircraft: fly in orbit|Самолёт сам летает кругами, а вы возвращаетесь к кораблю.|The aircraft circles by itself while you return to the ship.
+ID_SHIP_KILLSTREAK_WHEEL_MENU=ID_PLANE_KILLSTREAK_WHEEL_MENU
+.ship_wheelmenu_x=.wheelmenu_x
+.ship_wheelmenu_y=.wheelmenu_y
+@sub|Подлодки|Submarines
+#Ход|Movement
+.submarine_main_engine|Машина|Engine|Вперёд/Назад|Ahead/Back|Ход лодки. Чем он тише, тем труднее вас услышать.|Speed of the submarine. The slower it is, the harder you are to hear.
+.submarine_steering|Руль|Steering|Вправо/Влево|Right/Left|Поворот подводной лодки.|Turns the submarine.
+.submarine_depth|Глубина|Depth|Всплыть/Погрузиться|Rise/Dive|Всплытие и погружение. У поверхности лодку видно и слышно лучше.|Rises and dives. Near the surface the submarine is easier to detect.
+ID_SUBMARINE_FULL_STOP|Стоп машина|Full stop|Сразу ставит ход на ноль. Самый тихий режим.|Sets the engine to zero at once. The quietest mode.
+ID_SUBMARINE_TOGGLE_PERISCOPE|Перископ|Periscope|Поднимает и опускает перископ. Работает только на небольшой глубине.|Raises and lowers the periscope. Works only at shallow depth.
+#Оружие|Weapons
+ID_SUBMARINE_WEAPON_TORPEDOES|Пуск торпеды|Launch torpedo|Пускает торпеду по текущему прицелу.|Launches a torpedo at the current aim.
+ID_SUBMARINE_TORPEDO_COURSE_TOGGLE|Управление торпедой|Torpedo guidance|Позволяет поправлять курс торпеды по проводу после пуска.|Lets you correct the course of a wire guided torpedo after launch.
+ID_SUBMARINE_WEAPON_TOGGLE_ACTIVE_SENSOR|Локатор торпеды|Torpedo active sonar|Включает у торпеды собственный поиск цели. Противник при этом её услышит.|Turns on the torpedo's own target search. The enemy will hear it.
+ID_SUBMARINE_NEXT_BULLET_TYPE|Следующий тип торпед|Next torpedo type|Выбирает следующий тип торпед или снарядов.|Selects the next torpedo or shell type.
+ID_SUBMARINE_SWITCH_TRIGGER_GROUP=ID_SHIP_SWITCH_TRIGGER_GROUP
+ID_SUBMARINE_TOGGLE_GUNNERS=ID_SHIP_TOGGLE_GUNNERS
+ID_SUBMARINE_ACTION_BAR_ITEM_1|Торпеды 1|Torpedoes 1|Выбирает первый тип торпед.|Selects the first torpedo type.
+ID_SUBMARINE_ACTION_BAR_ITEM_2|Торпеды 2|Torpedoes 2|Выбирает второй тип торпед.|Selects the second torpedo type.
+ID_SUBMARINE_ACTION_BAR_ITEM_3|Торпеды 3|Torpedoes 3|Выбирает третий тип торпед.|Selects the third torpedo type.
+ID_SUBMARINE_ACTION_BAR_ITEM_4|Торпеды 4|Torpedoes 4|Выбирает четвёртый тип торпед.|Selects the fourth torpedo type.
+ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES|Шумовые ловушки|Noisemakers|Выпускает источник шума, который уводит самонаводящиеся торпеды.|Releases a noise source that draws homing torpedoes away.
+ID_SUBMARINE_SWITCH_ACTIVE_SONAR=ID_SHIP_SWITCH_ACTIVE_SONAR
+#Прицел и камера|Sight and camera
+ID_TOGGLE_VIEW_SUBMARINE|Режим прицела|Aim mode|Включает прицел с увеличением.|Turns on the zoomed sight.
+ID_NEXT_VIEW_SUBMARINE|Следующий вид|Next view|Переключает камеры подводной лодки по кругу.|Cycles the submarine cameras.
+ID_SUBMARINE_CAMERA_FOLLOW_TORPEDO=ID_SHIP_CAMERA_FOLLOW_TORPEDO
+.submarine_zoom=.ship_zoom
+.submarine_camx=.gm_camx
+.submarine_camy=.gm_camy
+.submarine_mouse_aim_x|Наводка по горизонтали|Aim: horizontal|Правее/Левее|Right/Left|Прицеливание стиком геймпада. Мышь наводит и без этой оси.|Aims with a controller stick. The mouse works without this axis.
+.submarine_mouse_aim_y|Наводка по вертикали|Aim: vertical|Выше/Ниже|Up/Down|Прицеливание стиком геймпада по вертикали.|Aims vertically with a controller stick.
+=aimTimeNonlinearitySubmarine=aimTimeNonlinearityAir
+=aimAccelerationDelaySubmarine=aimAccelerationDelayAir
+=invertYSubmarine|Инверсия наводки по вертикали|Invert vertical aim|b no p=USEROPT_INVERTY_SUBMARINE|Меняет местами «вверх» и «вниз» при наводке на подлодке.|Swaps up and down when aiming on a submarine.
+=mouseZMultSubmarine|Скорость колеса на подлодке|Wheel speed on a submarine|r 0.05 1 .01 100 % 0.5|Насколько один щелчок колеса меняет зум, глубину или ход. Само назначение колеса выбирается у соответствующей оси.|How much one wheel click changes zoom, depth or speed. The wheel itself is assigned in that axis.
+#Живучесть|Damage control
+ID_SUBMARINE_ACTION_BAR_ITEM_11=ID_SHIP_ACTION_BAR_ITEM_11
+ID_SUBMARINE_ACTION_BAR_ITEM_6=ID_SHIP_ACTION_BAR_ITEM_6
+ID_SUBMARINE_REPAIR_BREACHES=ID_REPAIR_BREACHES
+ID_SUBMARINE_KILLSTREAK_WHEEL_MENU=ID_PLANE_KILLSTREAK_WHEEL_MENU

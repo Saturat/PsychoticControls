@@ -8,7 +8,8 @@ $csc=Find-Csc
 $app="$Out\PsychoticControls";New-Item -ItemType Directory -Force $app|Out-Null
 $ref='mscorlib','System','System.Core','System.Xml','System.Drawing','System.Windows.Forms','System.Runtime.Serialization','System.Xaml','System.IO.Compression','System.IO.Compression.FileSystem','WPF\WindowsBase','WPF\PresentationCore','WPF\PresentationFramework','WPF\UIAutomationTypes','WPF\UIAutomationProvider'|ForEach-Object{"-r:$f\$_.dll"}
 $opt=@('-nologo','-codepage:65001','-platform:x64','-target:winexe','-optimize+','-langversion:latest','-nostdlib+','-warn:3',"-win32icon:$r\assets\icon.ico","-win32manifest:$r\src\app.manifest","-res:$r\src\Styles.xaml,Styles.xaml","-res:$r\assets\icon.ico,icon.ico")+$ref
-& $csc $opt "-out:$app\PsychoticControls.exe" (Get-ChildItem "$r\src\*.cs"|ForEach-Object FullName);if($LASTEXITCODE){exit 1}
+$data=@("-res:$r\src\actions\defaults.txt,defaults.txt")+(Get-ChildItem "$r\src\actions\?-*.txt"|ForEach-Object{"-res:$($_.FullName),act-$($_.Name)"})
+& $csc $opt $data "-out:$app\PsychoticControls.exe" (Get-ChildItem "$r\src\*.cs"|ForEach-Object FullName);if($LASTEXITCODE){exit 1}
 Copy-Item "$r\lib\vigemclient.dll","$r\README.txt","$r\THIRD-PARTY.txt" $app -Force
 if(Test-Path "$app\setup"){Remove-Item "$app\setup" -Recurse -Force};Copy-Item "$r\setup" "$app\setup" -Recurse
 # в архив и установщик идут только эти файлы: личный settings.json туда не попадает

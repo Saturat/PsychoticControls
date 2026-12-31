@@ -7,14 +7,14 @@ partial class MainWindow:Window{
  System.Windows.Forms.NotifyIcon tray;public string Tab="axes";readonly bool[] more=new bool[3];public bool Quiet,ReallyClose;
  readonly List<Action> live=new List<Action>();string capture;uint captured;bool captureArmed;int lastResets,flash;string saveError;
  string T(string r,string e){return ru?r:e;}
- public MainWindow(Store s,Engine e,Monitor m){store=s;eng=e;mon=m;m.Changed=x=>{if(!Quiet)Dispatcher.BeginInvoke(new Action(()=>Seen(x)));};Title="Psychotic Controls";Width=1080;Height=Math.Min(810,SystemParameters.WorkArea.Height);MinWidth=900;MinHeight=560;WindowStartupLocation=WindowStartupLocation.CenterScreen;Background=Look.Bg;UseLayoutRounding=true;
+ public MainWindow(Store s,Engine e,Monitor m){store=s;eng=e;mon=m;m.Changed=x=>{if(!Quiet)Dispatcher.BeginInvoke(new Action(()=>Seen(x)));};Title="Psychotic Controls";Width=Math.Min(1200,SystemParameters.WorkArea.Width);Height=Math.Min(860,SystemParameters.WorkArea.Height);MinWidth=900;MinHeight=560;WindowStartupLocation=WindowStartupLocation.CenterScreen;Background=Look.Bg;UseLayoutRounding=true;
   using(var r=typeof(MainWindow).Assembly.GetManifestResourceStream("Styles.xaml"))Resources=(ResourceDictionary)XamlReader.Load(r);
   FontFamily=new FontFamily("Segoe UI");FontSize=13.5;Foreground=Look.Ink;TextOptions.SetTextFormattingMode(this,TextFormattingMode.Display);
   tick.Tick+=(a,b)=>Tick();save.Tick+=(a,b)=>{save.Stop();DoSave();};PreviewKeyDown+=OnKey;if(s.Fresh)Tab="setup";Build();}
  public void Run(){using(var i=typeof(MainWindow).Assembly.GetManifestResourceStream("icon.ico")){var m=new MemoryStream();i.CopyTo(m);m.Position=0;Icon=System.Windows.Media.Imaging.BitmapFrame.Create(m,System.Windows.Media.Imaging.BitmapCreateOptions.None,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);m.Position=0;
    tray=new System.Windows.Forms.NotifyIcon{Icon=new System.Drawing.Icon(m,System.Windows.Forms.SystemInformation.SmallIconSize),Text="Psychotic Controls",Visible=true};}
   tray.DoubleClick+=(a,b)=>Front();TrayMenu();tick.Start();Dispatcher.BeginInvoke(new Action(()=>{var t=FindDs4(true);}));StateChanged+=(a,b)=>{if(WindowState==WindowState.Minimized)Hide();};
-  Closing+=(a,b)=>{if(S.CloseToTray&&!ReallyClose){b.Cancel=true;Hide();if(!told){told=true;TrayTip();}return;}Keyboard.ClearFocus();if(save.IsEnabled){save.Stop();DoSave();}tray.Visible=false;tray.Dispose();};}
+  Closing+=(a,b)=>{if(S.CloseToTray&&!ReallyClose){b.Cancel=true;Hide();if(!told){told=true;TrayTip();}return;}if(WtDirty&&!Quiet){Front();if(!Sure(T("В редакторе War Thunder есть несохранённые изменения. Закрыть программу без сохранения?","The War Thunder editor has unsaved changes. Close the app without saving?"))){b.Cancel=true;ReallyClose=false;return;}}Keyboard.ClearFocus();if(save.IsEnabled){save.Stop();DoSave();}tray.Visible=false;tray.Dispose();};}
  bool told;public void TrayTip(){if(tray!=null)tray.ShowBalloonTip(4000,"Psychotic Controls",T("Программа работает в области уведомлений. Двойной щелчок по значку открывает окно.","The app is running in the tray. Double-click the icon to open the window."),System.Windows.Forms.ToolTipIcon.Info);}
  public void Front(){Show();WindowState=WindowState.Normal;Activate();}
  void TrayMenu(){if(tray==null)return;var m=new System.Windows.Forms.ContextMenuStrip();m.Items.Add(T("Открыть","Open"),null,(a,b)=>Front());m.Items.Add(T("Сбросить в центр","Re-center"),null,(a,b)=>eng.Center());
@@ -52,13 +52,16 @@ partial class MainWindow:Window{
  string AxisHow(int i){return new[]{T("наклон влево и вправо","tilt left and right"),T("наклон вперёд и назад","tilt forward and back"),T("поворот влево и вправо","turn left and right")}[i];}
  string OutName(string o){switch(o){case"LX+RY":return T("War Thunder: крен","War Thunder: roll");case"LY+RX":return T("War Thunder: тангаж","War Thunder: pitch");case"L2+R2":return T("War Thunder: рыскание","War Thunder: yaw");
   case"LX":return T("Левый стик ↔","Left stick ↔");case"LY":return T("Левый стик ↕","Left stick ↕");case"RX":return T("Правый стик ↔","Right stick ↔");case"RY":return T("Правый стик ↕","Right stick ↕");case"L2":return T("Курок L2","L2 trigger");default:return T("Курок R2","R2 trigger");}}
- public void Build(){live.Clear();capture=null;var root=new Grid{Background=Look.Bg};root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition());root.Children.Add(TopBar());
-  var body=new Grid{Margin=new Thickness(22,4,12,12)};Grid.SetRow(body,1);body.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(270)});body.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(20)});body.ColumnDefinitions.Add(new ColumnDefinition());root.Children.Add(body);
+ public void Build(){live.Clear();capture=null;var root=new Grid{Background=Look.Bg};root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition());root.Children.Add(TopBar());
+  var tabs=Line();string[] k={"axes","buttons","wt","program","setup"},n={T("Оси","Axes"),T("Кнопки","Buttons"),"War Thunder",T("Настройки","Settings"),"Setup Wizard"};
+  for(int i=0;i<k.Length;i++){var key=k[i];var r=new RadioButton{Style=(Style)Resources["Tab"],Content=n[i],IsChecked=Tab==key,GroupName="tabs"};r.Checked+=(a,b)=>{StopCapture();Tab=key;Build();};tabs.Children.Add(r);}
+  Put(tabs,22,0,12,12);Grid.SetRow(tabs,1);root.Children.Add(tabs);
+  // редактору нужна вся ширина окна: панель состояния слева на этой вкладке не показывается
+  if(Tab=="wt"){var ed=EditorPage();Put(ed,22,0,22,14);Grid.SetRow(ed,2);root.Children.Add(ed);Content=root;Tick();return;}
+  fileHost=noteHost=listHost=boardHost=detailHost=null;views=null;
+  var body=new Grid{Margin=new Thickness(22,0,12,12)};Grid.SetRow(body,2);body.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(270)});body.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(20)});body.ColumnDefinitions.Add(new ColumnDefinition());root.Children.Add(body);
   body.Children.Add(new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=Side()});
   var right=new DockPanel();Grid.SetColumn(right,2);body.Children.Add(right);
-  var tabs=Line();string[] k={"axes","buttons","program","setup"},n={T("Оси","Axes"),T("Кнопки","Buttons"),T("Настройки","Settings"),"Setup Wizard"};
-  for(int i=0;i<4;i++){var key=k[i];var r=new RadioButton{Style=(Style)Resources["Tab"],Content=n[i],IsChecked=Tab==key,GroupName="tabs"};r.Checked+=(a,b)=>{Tab=key;Build();};tabs.Children.Add(r);}
-  Put(tabs,0,0,0,12);DockPanel.SetDock(tabs,Dock.Top);right.Children.Add(tabs);
   var page=Tab=="axes"?Col(AxisCard(0),AxisCard(1),AxisCard(2)):Tab=="buttons"?ButtonsPage():Tab=="program"?ProgramPage():SetupPage();page.Margin=new Thickness(0,page.Margin.Top,10,0);
   var sc=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=page};var keep=scroll!=null&&scrollTab==Tab?scroll.VerticalOffset:0;scroll=sc;scrollTab=Tab;if(keep>0)sc.Loaded+=(a,b)=>sc.ScrollToVerticalOffset(keep);
   right.Children.Add(sc);Content=root;Tick();}

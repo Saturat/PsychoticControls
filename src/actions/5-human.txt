@@ -1,0 +1,89 @@
+@human|Пехота|Infantry
+#Движение|Movement
+.human_walk|Вперёд и назад|Forward and back|Вперёд/Назад|Forward/Back|Движение бойца вперёд и назад.|Moves the soldier forward and back.
+.human_strafe|Вбок|Strafe|Вправо/Влево|Right/Left|Шаг в сторону без поворота.|Steps sideways without turning.
+ID_HUMAN_SPRINT|Бег|Sprint|Ускоряет бойца. На бегу стрелять нельзя, а силы расходуются.|Makes the soldier run. You cannot shoot while running, and stamina drains.
+=holdFastSprintForHuman|Бег удержанием|Hold to sprint|b yes P=holdFastSprintForHuman|Включено: боец бежит, пока вы держите кнопку. Выключено: нажатие включает и отключает бег.|On: the soldier runs while the button is held. Off: a press toggles running.
+ID_HUMAN_JUMP|Прыжок|Jump|Прыжок и перелезание через низкие препятствия.|Jumps and climbs over low obstacles.
+ID_HUMAN_CROUCH|Присесть|Crouch|Боец приседает: стреляет точнее, и попасть в него труднее.|The soldier crouches: aim is steadier and he is harder to hit.
+ID_HUMAN_CRAWL|Лечь|Go prone|Боец ложится. Самая точная стрельба и самая малая заметность, но медленное движение.|The soldier lies down. Steadiest aim and lowest profile, but slow movement.
+.human_lean|Наклон вбок|Lean|Вправо/Влево|Right/Left|Выглянуть из-за угла, почти не показываясь.|Peek around a corner while barely exposed.
+=holdLeanForHuman|Наклон удержанием|Hold to lean|b yes P=holdLeanForHuman|Включено: боец выглядывает, пока вы держите кнопку. Выключено: нажатие включает и отключает наклон.|On: the soldier leans while the button is held. Off: a press toggles it.
+#Оружие|Weapons
+ID_HUMAN_SHOOT|Огонь|Fire|Стреляет из оружия в руках.|Fires the weapon in hand.
+ID_HUMAN_AIM|Прицелиться|Aim down sights|Поднимает оружие к глазу: точнее, но обзор уже.|Raises the weapon to the eye: more accurate but a narrower view.
+ID_HUMAN_RELOAD|Перезарядить|Reload|Меняет магазин. Делайте это в укрытии.|Changes the magazine. Do it in cover.
+ID_HUMAN_MAIN_WEAPON|Основное оружие|Main weapon|Берёт в руки винтовку, автомат или пулемёт.|Takes the rifle or machine gun in hand.
+ID_HUMAN_PISTOL|Пистолет|Pistol|Берёт в руки пистолет. Быстрее, чем перезаряжать основное оружие.|Takes the pistol. Faster than reloading the main weapon.
+ID_HUMAN_SPECIAL_1|Особое оружие|Special weapon|Берёт в руки гранатомёт, ракетный комплекс или другое тяжёлое оружие.|Takes the launcher or other heavy weapon.
+ID_HUMAN_MELEE|Холодное оружие|Melee weapon|Берёт в руки нож или другое холодное оружие.|Takes the knife or another melee weapon.
+ID_HUMAN_SHOOT_MELEE|Удар в ближнем бою|Melee attack|Бьёт прикладом или ножом, не меняя оружие.|Strikes with the stock or knife without changing weapon.
+ID_HUMAN_NEXT_SLOT|Следующее оружие|Next weapon|Берёт в руки следующее оружие.|Switches to the next weapon.
+ID_HUMAN_PREV_SLOT|Предыдущее оружие|Previous weapon|Берёт в руки предыдущее оружие.|Switches to the previous weapon.
+ID_HUMAN_WEAPON_MENU|Меню оружия|Weapon menu|Открывает круговое меню выбора оружия и снаряжения.|Opens the radial menu of weapons and equipment.
+ID_HUMAN_THROW|Бросить гранату|Throw grenade|Бросает выбранную гранату. Чем дольше держите кнопку, тем точнее виден бросок.|Throws the selected grenade.
+ID_HUMAN_COOK_GRENADE|Выдержать гранату|Cook grenade|Запускает взрыватель до броска, чтобы противник не успел отбежать. Не передержите.|Starts the fuze before the throw so that the enemy cannot escape. Do not hold too long.
+ID_HUMAN_HOLD_BREATH|Задержать дыхание|Hold breath|Ненадолго убирает качание прицела. Для дальних выстрелов.|Steadies the sight for a short time. For long shots.
+=holdHoldBreathForHuman|Дыхание удержанием|Hold to hold breath|b yes P=holdHoldBreathForHuman|Включено: боец задерживает дыхание, пока вы держите кнопку. Выключено: по нажатию.|On: the breath is held while the button is held. Off: by a press.
+ID_HUMAN_BIPODTOGGLE|Сошки|Bipod|Ставит оружие на сошки или убирает их. Отдача почти пропадает.|Deploys or folds the bipod. Recoil almost disappears.
+ID_HUMAN_CHANGE_BIPOD_MOUNT_POINT|Место установки сошек|Bipod mount point|Выбирает другую точку упора для сошек, если их несколько.|Selects another support point for the bipod if there are several.
+ID_HUMAN_NEXT_ZOOM|Кратность прицела|Sight magnification|Переключает увеличение прицела, если их несколько.|Changes the sight magnification if there are several.
+ID_HUMAN_FIRING_MOD_NEXT|Режим огня|Fire mode|Переключает одиночный огонь, очереди и автоматический огонь.|Switches between single, burst and automatic fire.
+ID_HUMAN_WEAP_MOD_TOGGLE|Подствольное оружие|Underbarrel weapon|Переключает на подствольный гранатомёт и обратно.|Switches to the underbarrel launcher and back.
+ID_HUMAN_LASER_TOGGLE|Лазерный целеуказатель|Laser pointer|Включает лазер на оружии. Помогает стрелять от бедра, но выдаёт вас.|Turns on the weapon laser. Helps hip fire but gives you away.
+ID_HUMAN_FLASH_LIGHT_TOGGLE|Фонарь|Flashlight|Включает фонарь на оружии.|Turns on the weapon flashlight.
+ID_HUMAN_WEAP_AMMO_TOGGLE|Тип боеприпаса|Ammo type|Переключает тип патронов или ракет в текущем оружии.|Switches the type of ammunition in the current weapon.
+ID_HUMAN_DROP_SPECIAL_WEAPON|Бросить особое оружие|Drop special weapon|Оставляет тяжёлое оружие на земле. Обычно нажимают долго, чтобы не бросить случайно.|Leaves the heavy weapon on the ground. Usually a long press to avoid mistakes.
+ID_HUMAN_SIGHT_NEXT|Дальность прицела больше|Longer sight range|Ставит прицел на большее расстояние.|Sets the sight for a longer distance.
+ID_HUMAN_SIGHT_PREV|Дальность прицела меньше|Shorter sight range|Ставит прицел на меньшее расстояние.|Sets the sight for a shorter distance.
+ID_HUMAN_TOGGLE_RANGEFINDER|Дальномер|Rangefinder|Измеряет расстояние до точки прицела.|Measures the distance to the aim point.
+ID_HUMAN_NIGHT_VISION|Ночное видение и тепловизор|Night vision and thermal|Переключает режим прибора наблюдения.|Switches the mode of the vision device.
+ID_HUMAN_THERMAL_WHITE_IS_HOT=ID_THERMAL_WHITE_IS_HOT_HELI
+#Ракетные комплексы|Missile launchers
+ID_WEAPON_LOCK_HUMAN|Захват цели ракетой|Missile target lock|Захватывает цель переносным комплексом. Дождитесь сигнала и стреляйте.|Locks the target with a portable launcher. Wait for the signal, then fire.
+ID_SENSOR_SWITCH_HUMAN=ID_SENSOR_SWITCH
+ID_SENSOR_TARGET_SWITCH_HUMAN=ID_SENSOR_TARGET_SWITCH
+ID_SENSOR_TARGET_LOCK_HUMAN=ID_SENSOR_TARGET_LOCK
+ID_SENSOR_MODES_SWITCH_HUMAN=ID_SENSOR_MODES_SWITCH
+#Обзор и наводка|View and aiming
+=humanMouseSens|Чувствительность мыши|Mouse sensitivity|r 0.1 2 .02 50 % 0.5 p=USEROPT_HUMAN_MOUSE_SENSE*50|Скорость поворота бойца мышью. Не влияет на технику.|How fast the mouse turns the soldier. Does not affect vehicles.
+=humanAimSensMult|Чувствительность в прицеле|Sensitivity when aiming|r 5 200 5 1 % 65 P=USEROPT_HUMAN_AIM_SENSE_MULT|Множитель скорости мыши, когда вы смотрите в прицел. Меньше 100 %: прицел движется медленнее.|Mouse speed multiplier while aiming down sights. Below 100% the sight moves slower.
+ID_TOGGLE_VIEW_HUMAN|Сменить вид|Change view|Переключает вид от первого и от третьего лица, где это разрешено.|Switches between first and third person where allowed.
+.human_camx=.gm_camx
+.human_camy=.gm_camy
+.human_mouse_aim_x|Поворот по горизонтали|Aim: horizontal|Правее/Левее|Right/Left|Поворот бойца стиком геймпада. Мышь работает и без этой оси.|Turns the soldier with a controller stick. The mouse works without this axis.
+.human_mouse_aim_y|Поворот по вертикали|Aim: vertical|Выше/Ниже|Up/Down|Взгляд вверх и вниз стиком геймпада.|Looks up and down with a controller stick.
+=aimTimeNonlinearityHuman=aimTimeNonlinearityAir
+=aimAccelerationDelayHuman=aimAccelerationDelayAir
+=invertYHuman|Инверсия по вертикали|Invert vertical|b no p=USEROPT_INVERTY_HUMAN|Меняет местами «вверх» и «вниз» при управлении пехотой.|Swaps up and down when playing infantry.
+=cameraShakeToogleForHuman|Покачивание камеры|Camera sway|b yes P=cameraShakeToogleForHuman|Камера покачивается при ходьбе и беге. Отключите, если укачивает.|The camera sways while walking and running. Turn off if it makes you sick.
+ID_TARGETING_HOLD_HUMAN|Сопровождение цели|Target tracking|Прицел комплекса сам удерживает выбранную цель.|The launcher sight keeps the chosen target by itself.
+ID_TARGET_CAMERA_HUMAN_DRONE|Беспилотник: следить за целью|Drone: track target|Камера беспилотника удерживает выбранную цель в кадре.|The drone camera keeps the chosen target in frame.
+#Действия|Actions
+ID_HUMAN_USE|Использовать|Use|Главная кнопка взаимодействия: сесть в технику, открыть дверь, поднять предмет.|The main interaction button: enter a vehicle, open a door, pick up an item.
+ID_HUMAN_USE_ALT|Дополнительное действие|Alternative use|Второе действие с тем же предметом. Обычно нажимают долго.|A second action with the same object. Usually a long press.
+ID_HUMAN_USE_MEDKIT|Аптечка|Medkit|Лечит бойца. Во время лечения он почти беззащитен.|Heals the soldier. He is almost defenseless meanwhile.
+=holdUseMedkitForHuman|Аптечка удержанием|Hold to heal|b yes P=holdUseMedkitForHuman|Включено: лечение идёт, пока вы держите кнопку. Выключено: начинается по нажатию.|On: healing goes on while the button is held. Off: it starts with a press.
+ID_REPAIR_HUMAN|Ремонт техники|Repair vehicle|Боец чинит технику союзников, стоя рядом с ней.|The soldier repairs allied vehicles standing next to them.
+ID_CYCLE_PURCHASED_VEHICLE_ACCESS|Доступ к технике|Vehicle access|Выбирает, кто может садиться в вашу технику: все, отряд или только вы.|Selects who may enter your vehicle: everyone, the squad or only you.
+ID_HUMAN_ORDERS_MENU|Меню приказов|Orders menu|Открывает меню приказов вашим бойцам.|Opens the menu of orders for your soldiers.
+ID_HUMAN_CONTEXT_COMMAND|Быстрый приказ|Quick order|Приказ по месту взгляда: занять точку, атаковать или сесть в технику.|An order for the place you look at: take a point, attack or enter a vehicle.
+ID_HUMAN_NEXT_AFTER_DEATH|Следующий боец|Next soldier|После гибели переходит к следующему бойцу отряда.|Switches to the next soldier of the squad after death.
+ID_HUMAN_ARTILLERY_STRIKE=ID_ACTION_BAR_ITEM_5
+ID_HUMAN_KILLSTREAK_WHEEL_MENU=ID_PLANE_KILLSTREAK_WHEEL_MENU
+.human_wheelmenu_x=.wheelmenu_x
+.human_wheelmenu_y=.wheelmenu_y
+#Беспилотник|Drone
+ID_START_SUPPORT_PLANE_HUMAN|Запустить беспилотник|Launch drone|Запускает беспилотник бойца и переключает на его камеру.|Launches the soldier's drone and switches to its camera.
+ID_SUPPORT_PLANE_ORBITING_HUMAN=ID_SUPPORT_PLANE_ORBITING
+.human_uav_roll|Беспилотник: крен|Drone: roll|Вправо/Влево|Right/Left|Смещение беспилотника вбок. Если ось не назначена, игра берёт крен самолёта.|Moves the drone sideways. If not assigned, the game uses the plane roll axis.
+.human_uav_pitch|Беспилотник: тангаж|Drone: pitch|Нос вверх/Нос вниз|Nose up/Nose down|Наклон беспилотника вперёд и назад. Если ось не назначена, игра берёт тангаж самолёта.|Tilts the drone forward and back. If not assigned, the game uses the plane pitch axis.
+.human_uav_yaw|Беспилотник: рыскание|Drone: yaw|Вправо/Влево|Right/Left|Поворот беспилотника на месте. Если ось не назначена, игра берёт рыскание самолёта.|Turns the drone on the spot. If not assigned, the game uses the plane yaw axis.
+.human_uav_throttle|Беспилотник: тяга|Drone: throttle|Больше/Меньше|More/Less|Тяга винтов беспилотника. Если ось не назначена, игра берёт тягу самолёта.|Propeller power of the drone. If not assigned, the game uses the plane throttle.
+.human_uav_climb|Беспилотник: высота|Drone: height|Выше/Ниже|Higher/Lower|Подъём и снижение в режиме висения. Если ось не назначена, игра берёт высоту висения вертолёта.|Climb and descent in hover mode. If not assigned, the game uses the helicopter hover height.
+ID_CONTROL_MODE_HUMAN_UAV|Беспилотник: режим висения|Drone: hover mode|Беспилотник сам держится на месте. Проще управлять и целиться.|The drone holds position by itself, which makes control and aiming easier.
+ID_TOGGLE_VIEW_HUMAN_UAV|Беспилотник: сменить вид|Drone: change view|Переключает камеры беспилотника.|Switches the drone cameras.
+ID_LOCK_TARGETING_AT_POINT_HUMAN_UAV|Беспилотник: захватить точку|Drone: lock point|Удерживает камеру беспилотника на выбранной точке.|Holds the drone camera on the chosen point.
+ID_UNLOCK_TARGETING_AT_POINT_HUMAN_UAV|Беспилотник: отпустить точку|Drone: release point|Освобождает камеру беспилотника от точки.|Frees the drone camera from the point.
+ID_SCOUT_HUMAN_DRONE=ID_SCOUT_UAV
+ID_HUMAN_UAV_NIGHT_VISION|Беспилотник: ночное видение|Drone: night vision|Переключает ночное видение и тепловизор камеры беспилотника.|Switches night vision and thermal of the drone camera.

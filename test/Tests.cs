@@ -14,7 +14,34 @@ static class Tests{
   // поворот вокруг мировой оси за время t
   public void World(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];for(int k=0;k<3;k++)w[k]=deg/t*R[ax,k];R=Mul(Rot(ax,deg/c),R);One(w);}}
   public void Body(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];w[ax]=deg/t;R=Mul(R,Rot(ax,deg/c));One(w);}}}
- static void Main(){
+ static int Count(string s,string x){int c=0,i=-1;while((i=s.IndexOf(x,i+1,StringComparison.Ordinal))>=0)c++;return c;}
+ /// Редактор управления War Thunder: файлы, наборы игры, описания
+ static void Layout(string root){
+  string A=Path.Combine(root,@"src\actions"),ready=File.ReadAllText(Path.Combine(root,@"setup\data\Psychotic.blk"));Preset.Load(File.ReadAllText(Path.Combine(A,"defaults.txt")));
+  Func<string,string> flat=x=>System.Text.RegularExpressions.Regex.Replace(x,"\\s+"," ").Replace("{ }","{}").Trim();
+  var c=Controls.Read(ready);Ok(".blk: прочитан и записан без потерь",flat(c.Text())==flat(ready)&&c.Text()==Controls.Read(c.Text()).Text());
+  bool threw=false;foreach(var x in new[]{"controls{\n hotkeys{\n","controls{}}","settings{a:b=yes}","controls{ x }"})try{Controls.Read(x);threw=true;}catch(FormatException){}Ok(".blk: испорченный файл отклонён",!threw);
+  const string head="controls{\n basePresetPaths{\n default:t=\"config/hotkeys/hotkey.keyboard_ver1.blk\"\n }\n hotkeys{\n }\n}\n";
+  c=Controls.Read(head);string was=c.Text();Ok("набор игры: клавиша по умолчанию",c.Keys("ID_ZOOM_TOGGLE").Count>0&&!c.KeysOwn("ID_ZOOM_TOGGLE")&&c.Axis("throttle","mouseAxisId")=="2",string.Join(" ",c.Keys("ID_ZOOM_TOGGLE").ConvertAll(k=>k.Id)));
+  c.Keys("ID_ZOOM_TOGGLE",new[]{new Combo("k44"),new Combo("k29+m3+t2"),new Combo("k44")});Ok("назначение: две записи, повтор убран",Count(c.Text(),"ID_ZOOM_TOGGLE{")==2&&Controls.Read(c.Text()).Keys("ID_ZOOM_TOGGLE")[1].Id=="k29+m3+t2"&&c.KeysOwn("ID_ZOOM_TOGGLE"));
+  c.Keys("ID_ZOOM_TOGGLE",new Combo[0]);Ok("назначение снято",c.Text().Contains("ID_ZOOM_TOGGLE{}")&&Controls.Read(c.Text()).Keys("ID_ZOOM_TOGGLE").Count==0);
+  c.Keys("ID_ZOOM_TOGGLE",c.Default("ID_ZOOM_TOGGLE"));Ok("возврат к набору игры убирает запись",c.Text()==was);
+  c.Axis("throttle","mouseAxisId","-1");c.Axis("throttle","innerDeadzone","0.2");Ok("ось: в файле только отличия",c.AxisOwn("throttle")&&flat(c.Text()).Contains("throttle{ mouseAxisId:i=-1 innerDeadzone:r=0.2 }"));
+  c.Axis("throttle","mouseAxisId","2");c.Axis("throttle","innerDeadzone",c.AxisBase("throttle","innerDeadzone"));Ok("ось: возврат",!c.AxisOwn("throttle")&&!c.Text().Contains("throttle{"));
+  c=Controls.Read(head);c.AddGyro();Ok("гироскоп: оси и роль мыши",c.HasGyro&&c.Axis("camx","mouseAxisId")=="0"&&c.Axis("ailerons","mouseAxisId")=="-1"&&c.Param("mouseJoystick")=="no",KeyName.Axis((int)c.AxisNum("rudder","axisId"),c.Pads,true));
+  string once=c.Text();c.AddGyro();Ok("гироскоп: повтор ничего не меняет",c.Text()==once);var gp=c.Gamepad(true);Ok("геймпад добавлен после гироскопа",gp.Kind=="x360"&&gp.Ax==c.Pads[0].Ax+8&&gp.Bt==c.Pads[0].Bt+18&&KeyName.Code(gp,"Cross")==gp.Bt+12,"кнопка "+KeyName.Code(gp,"Cross"));
+  var g=Controls.Read(ready);Ok("готовая раскладка: гироскоп распознан",g.HasGyro);int a=(int)g.AxisNum("gm_steering","axisId");int sw=g.SwapSticks(new[]{"gm_steering"});Ok("стики поменялись местами",sw==1&&g.AxisNum("gm_steering","axisId")==a+2,a+" -> "+g.Axis("gm_steering","axisId"));
+  var files=Directory.GetFiles(A,"?-*.txt");Array.Sort(files);var acts=Act.Read(Array.ConvertAll(files,f=>File.ReadAllText(f)));int all=0,empty=0;var seen=new System.Collections.Generic.HashSet<string>();string twice="";
+  foreach(var q in acts)foreach(var x in q.Items){all++;if(string.IsNullOrEmpty(x.Ru)||string.IsNullOrEmpty(x.En)||x.TextRu.Length<10||x.TextEn.Length<10||x.Kind=='a'&&(x.MaxRu==""||x.MinEn==""))empty++;if(!seen.Add(x.Kind+x.Id))twice+=x.Id+" ";}
+  Ok("описания есть у всех действий на двух языках",all>800&&empty==0&&twice=="",all+" "+twice);
+  c=Controls.Read(head);int stuck=0;foreach(var q in acts)foreach(var x in q.Items)if(x.Kind=='s'){string v=x.Form=='b'?(x.Get(c)=="yes"?"no":"yes"):x.Form=='c'?"1":Controls.Num(x.Lo+x.Step*Math.Round((x.Hi-x.Lo)/x.Step/3));x.Set(c,v);if(Math.Abs(Controls.Num(x.Get(c))-Controls.Num(v))>1e-6||x.Form=='b'&&x.Get(c)!=v){stuck++;twice+=x.Id+"="+x.Get(c)+"/"+v+" ";}}
+  Ok("все настройки записываются и читаются",stuck==0,twice);Ok("настройка повторяется в меню игры",c.Text().Contains("USEROPT_ZOOM_SENSE:i=67")&&c.Text().Contains("zoomSens:r=0.33"));
+  c=Controls.Read("content{\n controls{\n  version:i=5\n }\n settings{\n }\n gui_options{\n  OPTIONS_MODE_GAMEPLAY{\n   USEROPT_HELPERS_MODE:i=0\n   USEROPT_MOUSE_USAGE:i=2\n   USEROPT_MOUSE_USAGE_NO_AIM:i=16\n   USEROPT_LOAD_FUEL_AMOUNT:i=36\n  }\n }\n machineId:t=\"x\"\n}\n");
+  Ok("профиль игры: роль мыши перенесена, лишнее нет",c.Param("USEROPT_MOUSE_USAGE")=="1"&&c.Param("USEROPT_MOUSE_USAGE_NO_AIM")=="3"&&!c.Text().Contains("FUEL")&&!c.Text().Contains("machineId"),flat(c.Text()));
+  c.Param("USEROPT_MOUSE_USAGE","i","3");c.Role("USEROPT_MOUSE_USAGE");Ok("роль мыши меняет помощь и оси",c.Param("USEROPT_HELPERS_MODE")=="1"&&c.Param("USEROPT_MOUSE_USAGE_NO_AIM")=="2"&&c.Axis("elevator","mouseAxisId")=="1"&&c.Axis("camy","mouseAxisId")=="-1");
+  c.Param("USEROPT_HELPERS_MODE","i","3");c.Role("USEROPT_HELPERS_MODE");Ok("полный реализм выключает помощь",c.Param("USEROPT_INSTRUCTOR_ENABLED")=="no"&&c.Param("USEROPT_AUTOTRIM")=="no"&&c.Param("USEROPT_MOUSE_USAGE")=="3");
+ }
+ static void Main(string[] args){
   var s=new Sim();Ok("покой = 0",V(s.M.Out)=="0.00 0.00 0.00",V(s.M.Out));
   s.World(2,-20);Ok("наклон: крен вправо 20",Near(s.M.Out[0],18.5/33.5)&&Near(s.M.Out[1],0)&&Near(s.M.Out[2],0),V(s.M.Out));
   s.Hold(5);Ok("наклон: крен держится 5 с",Near(s.M.Out[0],18.5/33.5),V(s.M.Out));
@@ -70,5 +97,6 @@ static class Tests{
    Ok("второй виртуальный DualShock 4",J("DS","ds4",2,true,me,D(0x54C,0x5C4,"B",3))=="twin");Ok("лишние виртуальные Xbox",J("DS","ds4",2,true,me,xb,D(0x45E,0x28E,"X2",3))=="many");Ok("режим Xbox 360 вместе с DS4Windows",J("DS","x360",2,true,xb,D(0x45E,0x28E,"ME",2))=="");
    Ok("путь -> экземпляр",DeviceList.Instance(@"\\?\hid#vid_054c&pid_05c4#2&5&0&0000#{4d1e55b2}")==@"HID\VID_054C&PID_05C4\2&5&0&0000");
    Ok("Steam Input из файла",Psychotic.Monitor.SteamState("\"SteamController_PSSupport\"\t\t\"0\"")=="off"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"2\"")=="on"&&Psychotic.Monitor.SteamState("")=="unknown"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"0\"\n\"SteamController_XBoxSupport\" \"1\"")=="on"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"0\"\n\"SteamController_XBoxSupport\" \"0\"")=="off");}
+  Layout(args[0]);
   Directory.Delete(dir,true);Console.WriteLine(bad==0?"ВСЕ "+n+" ПРОШЛИ":bad+" из "+n+" НЕ ПРОШЛИ");Environment.Exit(bad);}
 }

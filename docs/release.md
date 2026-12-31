@@ -3,6 +3,8 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+Новое в 1.1: редактор управления War Thunder на отдельной вкладке, рекалибровка гироскопа, программа больше не прокручивает окна Windows.
+
 При первом запуске откроется Setup Wizard: выполните его шаги по порядку.
 
 ---
@@ -11,5 +13,7 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+New in 1.1: War Thunder controls editor on its own tab, gyro recalibration, the app no longer scrolls Windows screens.
 
 Setup Wizard opens on the first launch: complete its steps in order.

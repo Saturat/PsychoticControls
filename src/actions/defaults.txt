@@ -1,0 +1,5103 @@
+@base.gamepad empty_ver1
+ID_AAM j8+j16
+ID_AAM_HELICOPTER j8+j16
+ID_AGM j8+j17
+ID_AGM_LOCK j8+j2
+ID_ATGM_HELICOPTER j8+j17
+ID_BOMBS_HELICOPTER j9
+ID_CAMERA_BINOCULARS j8+j15
+ID_CHUTE j2+j0
+ID_CONTROL_MODE_HELICOPTER j2+j13
+ID_TOGGLE_VIEW_HUMAN_UAV j2+j15
+ID_DESIGNATE_TARGET j7
+ID_EVENT_ACTION j0
+ID_FIRE_GM_SPECIAL_GUN j8+j17
+ID_OPEN_VISUAL_WEAPON_SELECTOR j1+j8
+ID_FIRE_SECONDARY j16+j14
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY j16+j15
+ID_GEAR_HELICOPTER j0
+ID_GUIDED_BOMBS j9
+ID_GUIDED_BOMBS_HELICOPTER j9
+ID_LOCK_TARGETING_AT_POINT_HELICOPTER j2+j12
+ID_MINE_DETONATION j8+j17
+ID_PLANE_KILLSTREAK_WHEEL_MENU j8+j9
+ID_HELICOPTER_KILLSTREAK_WHEEL_MENU j16+j9
+ID_ROCKETS_HELICOPTER j8+j9
+ID_SCOUT j8+j12
+ID_SCOUT_UAV j8+j12
+ID_SHIP_ACTION_BAR_ITEM_1 j0
+ID_SHIP_ACTION_BAR_ITEM_2 j1
+ID_SHIP_ACTION_BAR_ITEM_3 j2
+ID_SHIP_ACTION_BAR_ITEM_4 j3
+ID_SHIP_FULL_STOP j8+j21
+ID_SHIP_KILLSTREAK_WHEEL_MENU j9
+ID_SHIP_SELECT_TARGET_AI_MGUN j8+j2
+ID_SHIP_SELECT_TARGET_AI_PRIM j8+j0
+ID_SHIP_SELECT_TARGET_AI_SEC j8+j1
+ID_SHIP_SMOKE_SCREEN_GENERATOR j16+j12
+ID_SHIP_TOGGLE_GUNNERS j8+j3
+ID_SHIP_TORPEDO_SIGHT j8+j9
+ID_SHIP_WEAPON_ALL j17
+ID_SHIP_WEAPON_DEPTH_CHARGE j16+j9
+ID_SHIP_WEAPON_MACHINEGUN j16+j2
+ID_SHIP_WEAPON_MINE j16+j9
+ID_SHIP_WEAPON_MORTAR j16+j17
+ID_SHIP_WEAPON_PRIMARY j16+j0
+ID_SHIP_WEAPON_ROCKETS j16+j17
+ID_SHIP_WEAPON_SECONDARY j16+j1
+ID_SHIP_WEAPON_TORPEDOES j8+j17
+ID_SMOKE_SCREEN j7
+ID_TOGGLE_UAV_CAMERA j8+j13
+ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES j7
+ID_SUBMARINE_FULL_STOP j8+j21
+ID_SUBMARINE_KILLSTREAK_WHEEL_MENU j9
+ID_SUBMARINE_SWITCH_ACTIVE_SONAR j2
+ID_SUBMARINE_TOGGLE_GUNNERS j8+j3
+ID_SUBMARINE_SWITCH_TRIGGER_GROUP j8+j14
+ID_SUBMARINE_WEAPON_TOGGLE_ACTIVE_SENSOR j3
+ID_SUBMARINE_WEAPON_TORPEDOES j8+j17
+ID_SUBMARINE_TOGGLE_PERISCOPE j8+j15
+ID_TARGET_CAMERA_HELICOPTER j16
+ID_TOGGLE_EXTINGUISHER j12
+ID_TOGGLE_VIEW_HELICOPTER j15
+ID_TOGGLE_VIEW_SUBMARINE j15
+ID_WEAPON_LOCK j8+j12
+ID_WEAPON_LOCK_HELICOPTER j8+j12
+ID_SENSOR_TARGET_LOCK j12
+ID_GUIDED_BOMBS_LOCK j2+j8
+ID_SENSOR_MODE_SWITCH j1+j13
+ID_SENSOR_TARGET_SWITCH j1+j15
+ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE j1+j7
+ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION j7
+ID_LOCK_TARGETING_AT_POINT j1+j12
+ID_WEAPON_LOCK_TANK j8+j12
+ID_SENSOR_MODE_SWITCH_TANK j8+j2
+ID_SENSOR_TARGET_SWITCH_TANK j8+j3
+ID_SENSOR_TARGET_LOCK_TANK j12
+ID_RANGEFINDER j8+j12
+ID_PLANE_NIGHT_VISION j1+j14
+ID_TANK_NIGHT_VISION j8+j14
+decal_rotate_rangeMax j3
+decal_rotate_rangeMin j2
+decal_scale_rangeMax j0
+decal_scale_rangeMin j1
+hangar_camera_zoom j7
+helicopter_camx j1
+helicopter_camy j1
+ID_HUMAN_JUMP j12
+ID_TOGGLE_VIEW_HUMAN j8+j12
+ID_HUMAN_SPRINT j6
+ID_HUMAN_SHOOT j17
+ID_HUMAN_AIM j16
+ID_HUMAN_HOLD_BREATH j16+j7
+ID_HUMAN_CROUCH j13
+ID_HUMAN_RELOAD j14
+ID_HUMAN_SHOOT_MELEE j15
+ID_HUMAN_BIPODTOGGLE j6+j7
+ID_HUMAN_NEXT_ZOOM j6+j7
+ID_HUMAN_THROW j9
+ID_HUMAN_WEAPON_MENU j7
+ID_HUMAN_NEXT_AFTER_DEATH j12
+ID_HUMAN_ORDERS_MENU j8+j0
+ID_HUMAN_USE_MEDKIT j14
+ID_HUMAN_USE j14
+ID_REPAIR_HUMAN j12 k22
+ID_EXPO_ORDER j14
+ID_EXPO_TOGGLE_CARD j15
+ID_EXPO_ADD_TO_WISHLIST j16
+ID_EXPO_TEST_FLIGHT j6
+ID_EXPO_SHOW_INFO j8
+ID_HUMAN_MAIN_WEAPON j0
+ID_HUMAN_PISTOL j3
+ID_HUMAN_SPECIAL_1 j1
+ID_HUMAN_MELEE j2
+ID_TACTICAL_MAP j5
+ID_HUMAN_CONTEXT_COMMAND j8+j1
+ID_HUMAN_CONTEXT_COMMAND_NEXT_POSE j13
+ID_HUMAN_SELECT_PREV_SOLDIER j8+j2
+ID_HUMAN_SELECT_NEXT_SOLDIER j8+j3
+ID_CHANGE_HUMAN_SQUAD_VISIBILITY j8+j14
+ID_CREW_SWITCH_CONTROL_NEXT j8+j15
+ID_SWITCH_TACTICAL_MAP_TYPE j8
+ID_SHIP_SWITCH_TRIGGER_GROUP j8+j14
+ID_TANK_FOOTBALL_SHOOT j17
+ID_TANK_FOOTBALL_JUMP j8
+ship_sight_distance j7
+submarine_camx j1
+submarine_camy j1
+submarine_depth j8
+vtol j2
+weapon_aim_heading j3
+weapon_aim_pitch j3
+.vtol axisId=3 relative=True inverse=True keepDisabledValue=True
+.climb relative=True
+.helicopter_camx axisId=2
+.helicopter_camy axisId=3
+.helicopter_atgm_aim_x axisId=2
+.helicopter_atgm_aim_y axisId=3 inverse=True
+.helicopter_fire axisId=5
+.ship_main_engine axisId=1 innerDeadzone=0.25 relative=True
+.ship_sight_distance axisId=3 relative=True relSens=0.09 keepDisabledValue=True
+.submarine_main_engine axisId=1 relative=True
+.submarine_steering axisId=0
+.submarine_depth axisId=3
+.submarine_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.submarine_camy axisId=3 innerDeadzone=0.02 kMul=0.8
+.submarine_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.submarine_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.human_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.human_camy axisId=3 innerDeadzone=0.02 kMul=0.8
+.human_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.human_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.human_uav_throttle relative=True
+.human_strafe axisId=0 innerDeadzone=0.0
+.human_walk axisId=1 innerDeadzone=0.2
+.weapon_aim_heading axisId=2
+.weapon_aim_pitch axisId=3
+.wheelmenu_x axisId=0
+.wheelmenu_y axisId=1
+.gm_wheelmenu_x axisId=0
+.gm_wheelmenu_y axisId=1
+.ship_wheelmenu_x axisId=0
+.ship_wheelmenu_y axisId=1
+.human_wheelmenu_x axisId=0
+.human_wheelmenu_y axisId=1
+.helicopter_wheelmenu_x axisId=0
+.helicopter_wheelmenu_y axisId=1
+.hangar_camera_zoom axisId=3
+@base.gamepad_human base.gamepad
+ID_HUMAN_JUMP j12
+ID_HUMAN_CROUCH j13
+ID_HUMAN_CRAWL -
+ID_HUMAN_SPRINT j6
+ID_HUMAN_BIPODTOGGLE j6+j7
+ID_HUMAN_SHOOT j17
+ID_HUMAN_AIM j16
+ID_HUMAN_HOLD_BREATH j16+j7
+ID_HUMAN_NEXT_ZOOM -
+ID_HUMAN_RELOAD j14
+ID_HUMAN_WEAPON_MENU j7
+ID_HUMAN_MAIN_WEAPON j0
+ID_HUMAN_PISTOL j3
+ID_HUMAN_SPECIAL_1 j1
+ID_HUMAN_MELEE j2
+ID_HUMAN_THROW j9
+ID_HUMAN_THROW_TNT j15
+ID_CREW_SWITCH_CONTROL_NEXT j8+j15
+ID_HUMAN_CONTEXT_COMMAND j8+j1
+ID_HUMAN_ORDERS_MENU j8+j0
+ID_HUMAN_CONTEXT_COMMAND_NEXT_POSE j13
+ID_HUMAN_SELECT_PREV_SOLDIER j8+j2
+ID_HUMAN_SELECT_NEXT_SOLDIER j8+j3
+ID_CHANGE_HUMAN_SQUAD_VISIBILITY j8+j14
+ID_HUMAN_USE_MEDKIT j15
+ID_HUMAN_USE j15
+ID_HUMAN_USE_ALT j8+j12
+ID_EXPO_ORDER j14
+ID_EXPO_TOGGLE_CARD j15
+ID_EXPO_ADD_TO_WISHLIST j16
+ID_EXPO_TEST_FLIGHT j6
+ID_EXPO_SHOW_INFO j8
+ID_TACTICAL_MAP j5
+ID_MPSTATSCREEN -
+ID_HUMAN_SHOOT_MELEE -
+ID_HUMAN_NEXT_AFTER_DEATH j12
+ID_HELP j8+j13
+@base.gamepad_ma base.gamepad
+helicopter_pedals j8
+.helicopter_collective axisId=1 relative=True
+.helicopter_climb axisId=1 relative=True
+.helicopter_cyclic_roll axisId=0
+.helicopter_mouse_aim_y axisId=3
+.helicopter_mouse_aim_x axisId=2
+.helicopter_pedals axisId=2
+@base.gamepad_simulator base.gamepad
+.helicopter_cyclic_pitch axisId=1 inverse=True
+.helicopter_cyclic_roll axisId=0
+.helicopter_collective axisId=3 relative=True
+.helicopter_climb axisId=3 relative=True
+.helicopter_pedals axisId=2
+.helicopter_mouse_aim_y axisId=1
+.helicopter_mouse_aim_x axisId=0
+$mouseJoystick False
+$useMouseAim False
+@base.keyboard empty_ver1
+ID_AAM k56+k29
+ID_AAM_HELICOPTER k56+k57
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AEROBATICS_SMOKE k38
+ID_AGM k57
+ID_AGM_LOCK k56+k46
+ID_TOGGLE_LOCK_SHELL_FPV m0
+ID_AIR_BRAKE k35
+ID_ATGM_HELICOPTER k57
+ID_BAILOUT k36
+ID_BOMBS k4
+ID_BOMBS_HELICOPTER k4 m3
+ID_TOGGLE_LOCK_SHELL_FPV_HELICOPTER m0
+ID_CAMERA_BINOCULARS k48
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_FPS_HELICOPTER k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_GUNNER_HELICOPTER k64
+ID_CAMERA_TPS k61
+ID_CAMERA_TPS_HELICOPTER k61
+ID_CAMERA_VIEW_BACK k52
+ID_CAMERA_VIEW_DOWN k39
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CAMERA_VIRTUAL_FPS_HELICOPTER k62
+ID_CANCEL_SUPPORT_PLANE_FUSE k56+k22
+ID_CHUTE k56+k34
+ID_CONTINUE k57 k28
+ID_CONTROL_CAMERA_SHIFT k76
+ID_CONTROL_MODE k56+k35
+ID_CONTROL_MODE_HELICOPTER k35
+ID_DESIGNATE_TARGET k46+k21
+ID_EVENT_ACTION k10
+ID_FBW_MODE_HELICOPTER k35
+ID_FIRE_ADDITIONAL_GUNS m0 k3
+ID_FIRE_ADDITIONAL_GUNS_HELICOPTER m0 k3
+ID_FIRE_CANNONS m0 k3
+ID_FIRE_CANNONS_HELICOPTER m0 k3
+ID_FIRE_GM m0
+ID_FIRE_GM_MACHINE_GUN k57
+ID_FIRE_GM_SECONDARY_GUN m0
+ID_FIRE_MGUNS m0 k2
+ID_FIRE_MGUNS_HELICOPTER m0 k2
+ID_FLAPS k33
+ID_FLIGHTMENU k1
+ID_GAME_PAUSE k25
+ID_GEAR k34
+ID_GEAR_HELICOPTER k34
+ID_GM_TERRAFORM_TOGGLE k29+k20
+ID_GUIDED_BOMBS k56+k57 k4 m3
+ID_GUIDED_BOMBS_HELICOPTER k4 m3
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_COLLAPSE_ACTION_BAR k53
+ID_CREW_SWITCH_CONTROL_NEXT k22
+ID_HUMAN_DRIVER_SEAT k44
+ID_CREW_SWITCH_CONTROL_ON_SOLDIER_1 k56+k2
+ID_CREW_SWITCH_CONTROL_ON_SOLDIER_2 k56+k3
+ID_CREW_SWITCH_CONTROL_ON_SOLDIER_3 k56+k4
+ID_CREW_SWITCH_CONTROL_ON_SOLDIER_4 k56+k5
+ID_CREW_SWITCH_CONTROL_ON_SOLDIER_5 k56+k6
+ID_HUMAN_JUMP k57
+ID_HUMAN_ORDERS_MENU k46
+ID_HUMAN_WEAPON_MENU k21
+ID_HUMAN_CRAWL k44
+ID_HUMAN_AIM m1
+ID_HUMAN_LOOK k46
+ID_HUMAN_CROUCH k29
+ID_HUMAN_RELOAD k19
+ID_HUMAN_SHOOT m0
+ID_HUMAN_SHOOT_MELEE m2
+ID_HUMAN_SIGHT_NEXT m1+m6
+ID_HUMAN_SIGHT_PREV m1+m5
+ID_HUMAN_BIPODTOGGLE k48
+ID_HUMAN_CHANGE_BIPOD_MOUNT_POINT k56+k48
+ID_HUMAN_NEXT_AFTER_DEATH k57
+ID_HUMAN_MAIN_WEAPON k2
+ID_HUMAN_SPECIAL_1 k4
+ID_HUMAN_SPECIAL_2 k8
+ID_HUMAN_GRENADE_NEXT k7
+ID_HUMAN_PISTOL k3
+ID_HUMAN_NEXT_SLOT m6
+ID_HUMAN_PREV_SLOT m5
+ID_HUMAN_ARTILLERY_STRIKE k6
+ID_HUMAN_HOLD_BREATH k42
+ID_HUMAN_NEXT_ZOOM k42
+ID_HUMAN_USE_MEDKIT k5
+ID_HUMAN_SPRINT k42 k54
+ID_HUMAN_USE k33
+ID_HUMAN_USE_ALT k36+t2
+ID_REPAIR_HUMAN k22
+ID_HUMAN_DROP_SPECIAL_WEAPON k36+t2
+ID_EXPO_ORDER k18
+ID_EXPO_TOGGLE_CARD k19
+ID_EXPO_ADD_TO_WISHLIST k16
+ID_EXPO_TEST_FLIGHT k57
+ID_EXPO_SHOW_INFO k23
+ID_HUMAN_ASK_FOR_REANIMAION k57
+ID_HUMAN_INVENTORY_PICKUP k33
+ID_HUMAN_INVENTORY_FORCED_PICKUP k33
+ID_HUMAN_CONTEXT_COMMAND k45
+ID_HUMAN_CONTEXT_COMMAND_NEXT_POSE k46
+ID_HUMAN_SELECT_PREV_SOLDIER k36
+ID_HUMAN_SELECT_NEXT_SOLDIER k38
+ID_HUMAN_CONTEXT_COMMAND_NEXT_SOLDIER k47
+ID_HUMAN_CONTEXT_COMMAND_SELECT_SOLDIER_1 k45+k2
+ID_HUMAN_CONTEXT_COMMAND_SELECT_SOLDIER_2 k45+k3
+ID_HUMAN_CONTEXT_COMMAND_SELECT_SOLDIER_3 k45+k4
+ID_HUMAN_CONTEXT_COMMAND_SELECT_SOLDIER_4 k45+k5
+ID_HUMAN_CONTEXT_COMMAND_SELECT_SOLDIER_5 k45+k6
+ID_TOGGLE_VIEW_HUMAN k47
+ID_LEAVE_DRONE_CONTROLLING k4
+ID_DRONE_SELF_DESTROY k11
+ID_HUMAN_THROW k34
+ID_HUMAN_THROW_TNT m1
+ID_HUMAN_COOK_GRENADE m1
+human_strafe_rangeMax k32 k205
+human_strafe_rangeMin k30 k203
+human_walk_rangeMax k17 k200
+human_walk_rangeMin k31 k208
+human_lean_rangeMax k18
+human_lean_rangeMin k16
+ID_CHANGE_HUMAN_SQUAD_VISIBILITY k52
+ID_LOCK_TARGETING_AT_POINT_HUMAN_UAV k33
+ID_SUPPORT_PLANE_ORBITING_HUMAN k35
+ID_TOGGLE_VIEW_HUMAN_UAV k47
+ID_SCOUT_HUMAN_DRONE m0
+ID_HUMAN_CANCEL_ALL_ORDERS k46+k2
+ID_HUMAN_CANCEL_ORDER k46+k3
+ID_LOCK_TARGETING_AT_POINT_HELICOPTER k33
+ID_MANEUVERABILITY k56+k50
+ID_MANEUVERABILITY_MODE_HELICOPTER k56+k50
+ID_MINE_DETONATION k57
+ID_MPSTATSCREEN k49
+ID_NEXT_PLANE k27
+ID_PLANE_SMOKE_SCREEN_GENERATOR k56+k34
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_PTT k157
+ID_RELOAD_USER_SIGHT_GM k56+k67
+ID_REPAIR_BREACHES k9
+ID_SHIP_DAMAGE_CONTROL_PRESET_1 k7
+ID_SHIP_DAMAGE_CONTROL_PRESET_2 k8
+ID_SHIP_DAMAGE_CONTROL_PRESET_3 k9
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS k5
+ID_ROCKETS_HELICOPTER k5 m4
+ID_SCOUT k47
+ID_SCOUT_UAV k46+k47
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SENSOR_SWITCH k56+k19
+ID_SENSOR_SWITCH_HELICOPTER k56+k19
+ID_SENSOR_SWITCH_SHIP k56+k19
+ID_SENSOR_SWITCH_TANK k56+k19
+ID_SENSOR_TARGET_LOCK k56+k33
+ID_SENSOR_TARGET_LOCK_HELICOPTER k56+k33
+ID_SENSOR_TARGET_LOCK_SHIP k56+k33
+ID_SENSOR_TARGET_LOCK_TANK k56+k33
+ID_SENSOR_TARGET_SWITCH k56+k20
+ID_SENSOR_TARGET_SWITCH_HELICOPTER k56+k20
+ID_SENSOR_TARGET_SWITCH_SHIP k56+k20
+ID_SENSOR_TARGET_SWITCH_TANK k56+k20
+ID_SHIP_ACTION_BAR_ITEM_1 k2
+ID_SHIP_ACTION_BAR_ITEM_10 k11
+ID_SHIP_ACTION_BAR_ITEM_11 k8 k33
+ID_SHIP_ACTION_BAR_ITEM_2 k3
+ID_SHIP_ACTION_BAR_ITEM_3 k4
+ID_SHIP_ACTION_BAR_ITEM_4 k5
+ID_SHIP_ACTION_BAR_ITEM_5 k6
+ID_SHIP_ACTION_BAR_ITEM_6 k7
+ID_SHIP_FULL_STOP k48
+ID_SHIP_KILLSTREAK_WHEEL_MENU k6
+ID_SHIP_SELECT_TARGET_AI_MGUN k4+k45
+ID_SHIP_SELECT_TARGET_AI_PRIM k2+k45
+ID_SHIP_SELECT_TARGET_AI_SEC k3+k45
+ID_SHIP_SMOKE_SCREEN_GENERATOR k34
+ID_SHIP_TOGGLE_GUNNERS k18
+ID_SHIP_SWITCH_TRIGGER_GROUP k29+k18
+ID_SHIP_TORPEDO_SIGHT k16
+ID_SHIP_WEAPON_ALL m0
+ID_SHIP_WEAPON_DEPTH_CHARGE k29
+ID_SHIP_WEAPON_MACHINEGUN k56+k4
+ID_SHIP_WEAPON_MINE k29
+ID_SHIP_WEAPON_MORTAR k19
+ID_SHIP_WEAPON_PRIMARY k56+k2
+ID_SHIP_WEAPON_ROCKETS k19
+ID_SHIP_WEAPON_SECONDARY k56+k3
+ID_SHIP_WEAPON_TORPEDOES k57
+ID_SHOOT_ARTILLERY m0
+ID_SHOW_HERO_MODULES k24
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SINGLE_SHOT_SHIP k29+m0
+ID_SKIP_CUTSCENE k57
+ID_SMOKE_SCREEN k34
+ID_SMOKE_SCREEN_GENERATOR k35
+ID_SPECTATOR_CAMERA_ROTATION m1
+ID_START_SUPPORT_PLANE k56+k22
+ID_TOGGLE_UAV_CAMERA k56+k35
+ID_START_SUPPORT_PLANE_SHIP k22
+ID_START_UGV k56+k46
+ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES k34
+ID_SUBMARINE_ACTION_BAR_ITEM_1 k2
+ID_SUBMARINE_ACTION_BAR_ITEM_2 k3
+ID_SUBMARINE_ACTION_BAR_ITEM_3 k4
+ID_SUBMARINE_ACTION_BAR_ITEM_4 k5
+ID_SUBMARINE_ACTION_BAR_ITEM_11 k8
+ID_SUBMARINE_ACTION_BAR_ITEM_6 k7
+ID_SUBMARINE_FULL_STOP k48
+ID_SUBMARINE_REPAIR_BREACHES k9
+ID_SUBMARINE_SWITCH_ACTIVE_SONAR k56+k35
+ID_SUBMARINE_TOGGLE_GUNNERS k56+k18
+ID_SUBMARINE_SWITCH_TRIGGER_GROUP k29+k18
+ID_SHIP_CAMERA_FOLLOW_TORPEDO k38
+ID_SUBMARINE_CAMERA_FOLLOW_TORPEDO k38
+ID_SHIP_TOGGLE_HYDROPHONE_MODE k35
+ID_SHIP_SWITCH_ACTIVE_SONAR k56+k35
+ID_SUBMARINE_WEAPON_TOGGLE_ACTIVE_SENSOR k33
+ID_SUBMARINE_WEAPON_TORPEDOES k57
+ID_SUBMARINE_TORPEDO_COURSE_TOGGLE k19
+ID_SHIP_BOMB_CYCLE_DEPTH k56+k45
+ID_SHIP_BOMB_CYCLE_DEPTH_BACK k56+k46
+ID_SUBMARINE_TOGGLE_PERISCOPE k58
+ID_SUPPORT_PLANE_ORBITING k35
+ID_SUPPORT_PLANE_ORBITING_SHIP k35
+ID_TACTICAL_MAP k50
+ID_REPLAY_SELECT_SENSOR_VIEW_TARGET m0
+ID_TARGET_CAMERA_HELICOPTER m1
+ID_TOGGLE_AUTOTURRET_TARGETS k56+k36
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_ENGINE_HELICOPTER k23
+ID_TOGGLE_EXTINGUISHER k7
+ID_TOGGLE_EXTINGUISHER_HELICOPTER k7
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_GM_ENGINE k23
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_STEALTH k56+k34
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_HELICOPTER k47
+ID_TOGGLE_VIEW_SUBMARINE k42
+ID_NEXT_VIEW_SUBMARINE k47
+ID_NEXT_VIEW_SHIP k47
+ID_TRACKER_RESET_POSITION k83
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20
+ID_UNLIMITED_CONTROL k56+k2
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_CYCLE_PURCHASED_VEHICLE_ACCESS k38
+ID_WEAPON_LEAD_TANK k56+k38
+ID_SELECT_GM_GUN_SPECIAL k56+k33
+ID_TOGGLE_CONSTRUCTION_MODE k56+k18
+ID_WEAPON_LOCK k56+k45
+ID_WEAPON_LOCK_HELICOPTER k56+k45
+ID_WEAPON_LOCK_TANK k56+k45
+ID_ZOOM_TOGGLE k44
+ID_TANK_FOOTBALL_SHOOT m0
+ID_TANK_FOOTBALL_JUMP k57
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+decal_rotate k56 k184
+decal_rotate_rangeMax m5
+decal_rotate_rangeMin m6
+decal_scale k42 k54
+decal_scale_rangeMax m5
+decal_scale_rangeMin m6
+gm_steering_rangeMax k30 k203
+gm_steering_rangeMin k32 k205
+gm_throttle_rangeMax k17 k200
+gm_throttle_rangeMin k31 k208
+hangar_camera_zoom_rangeMax m5
+hangar_camera_zoom_rangeMin m6
+head_pos_x k51
+head_pos_x_rangeMax k78
+head_pos_x_rangeMin k74
+head_pos_x_rangeSet k76 k211
+head_pos_y k51
+head_pos_y_rangeMax k72 k71 k73
+head_pos_y_rangeMin k80 k79 k81
+head_pos_y_rangeSet k76 k211
+head_pos_z k51
+head_pos_z_rangeMax k77 k73 k81
+head_pos_z_rangeMin k75 k71 k79
+head_pos_z_rangeSet k76 k211
+helicopter_cyclic_roll_rangeMax k32
+helicopter_cyclic_roll_rangeMin k30
+helicopter_pedals_rangeMax k18
+helicopter_pedals_rangeMin k16
+ship_main_engine_rangeMax k17 k200
+ship_main_engine_rangeMin k31 k208
+ship_steering_rangeMax k30 k203
+ship_steering_rangeMin k32 k205
+submarine_depth_rangeMax k18
+submarine_depth_rangeMin k16
+submarine_main_engine_rangeMax k17
+submarine_main_engine_rangeMin k31
+submarine_main_engine_rangeSet k17+k31
+submarine_steering_rangeMax k32
+submarine_steering_rangeMin k30
+vtol_rangeMax k56+k36
+vtol_rangeMin k56+k22
+weapon_aim_heading_rangeMax k56+k32
+weapon_aim_heading_rangeMin k56+k30
+weapon_aim_pitch_rangeMax k56+k17
+weapon_aim_pitch_rangeMin k56+k31
+ID_CAMERA_OPTICS k66
+ID_EXIT_SHOOTING_CYCLE_MODE k42+k16
+ID_FIRE_PRIMARY m0
+ID_FIRE_SECONDARY k57
+ID_FLARES k56+k18
+ID_GUIDED_BOMBS_LOCK k56+k47
+ID_LOCK_TARGETING k56+m0
+ID_LOCK_TARGETING_AT_POINT k56+m2
+ID_PLANE_NIGHT_VISION k56+k49
+ID_RESIZE_SECONDARY_WEAPON_SERIES k42+k48
+ID_SENSOR_ACM_SWITCH k56+k17
+ID_SENSOR_MODE_SWITCH k56+k48
+ID_SENSOR_RANGE_SWITCH k56+k16
+ID_SENSOR_SCAN_PATTERN_SWITCH k56+k32
+ID_SENSOR_TYPE_SWITCH k56+k30
+ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE k56+k21
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY k42+k17
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY k42+k31
+ID_OPEN_VISUAL_WEAPON_SELECTOR k58
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE k42+k32
+ID_TOGGLE_LASER_DESIGNATOR k56+k38
+ID_UNLOCK_TARGETING k56+m1
+ID_UNLOCK_TARGETING_AT_POINT k56+k14
+ID_SLAVE_UNIT_SPAWN k56+k46
+ID_SLAVE_UNIT_SWITCH k56+k22
+ID_SLAVE_UNIT_PROHIBIT_0 k46+k2
+ID_SLAVE_UNIT_PROHIBIT_1 k46+k3
+ID_TOGGLE_AA_COMPLEX_MENU k46+k19
+.ailerons mouseAxisId=0
+.elevator mouseAxisId=1
+.climb relative=True
+.gm_sight_distance relative=True relSens=0.04
+.gm_zoom mouseAxisId=3 relative=True
+.helicopter_collective mouseAxisId=6 relative=True
+.helicopter_climb relative=True
+.vtol relative=True
+.ship_shoot_direction relative=True relSens=0.09
+.ship_sight_distance relative=True
+.ship_zoom mouseAxisId=4 relative=True
+.submarine_main_engine relative=True
+.human_camx innerDeadzone=0.02 kMul=0.8
+.human_camy innerDeadzone=0.02 kMul=0.8
+.human_mouse_aim_x innerDeadzone=0.01 nonlinearity=1.0
+.human_mouse_aim_y innerDeadzone=0.01 nonlinearity=1.0
+.human_uav_throttle relative=True
+.throttle mouseAxisId=3
+.cam_speed mouseAxisId=8 relative=True
+@base.keyboard_and_joystick base.keyboard_simulator
+.camx mouseAxisId=0
+.camy mouseAxisId=1
+$USEROPT_HELPERS_MODE 2
+$USEROPT_MOUSE_USAGE 4
+$USEROPT_MOUSE_USAGE_NO_AIM 3
+$mouseJoystick False
+$useMouseAim False
+@base.keyboard_ma base.keyboard
+helicopter_climb_rangeMax k17
+helicopter_climb_rangeMin k31
+helicopter_collective_rangeMax k17
+helicopter_collective_rangeMin k31
+helicopter_cyclic_pitch_rangeMax k29 k209
+helicopter_cyclic_pitch_rangeMin k42 k201
+@base.keyboard_simulator base.keyboard
+helicopter_climb_rangeMax k42
+helicopter_climb_rangeMin k29
+helicopter_collective_rangeMax k42
+helicopter_collective_rangeMin k29
+helicopter_cyclic_pitch_rangeMax k31 k209
+helicopter_cyclic_pitch_rangeMin k17 k201
+@ch_combatstick_throttle_pedals base.keyboard_and_joystick
+ID_AIR_BRAKE j1
+ID_BOMBS k57 j22
+ID_CAMERA_BOMBVIEW j27
+ID_CAMERA_FPS j28
+ID_CAMERA_GUNNER j29
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j26
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j20
+ID_FIRE_CANNONS j20
+ID_FIRE_MGUNS j20
+ID_FLAPS_DOWN k27 j13
+ID_FLAPS_UP k26 j15
+ID_GEAR j2
+ID_HELICOPTER_TRIM k201 k20 j6
+ID_HELICOPTER_TRIM_RESET j4
+ID_LOCK_TARGET m2 k45 j24
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j21
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1 j23
+ID_TOGGLE_ENGINE j3
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j6
+ID_TRIM_RESET j4
+ID_ZOOM_TOGGLE k82
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j25
+camy_rangeSet k211 k76 j25
+turret_x_rangeSet j25
+turret_y_rangeSet j25
+.ailerons axisId=8 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=5 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.brake_right axisId=6 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.camx axisId=11 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.camy axisId=12 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.elevator axisId=9 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=7 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.0 inverse=True kAdd=0.08 kMul=1.4 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=11 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=12 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=10 innerDeadzone=0.0 inverse=True kMul=1.1
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@ch_fighterstick_throttle_pedals base.keyboard_and_joystick
+ID_AIR_BRAKE j1
+ID_BOMBS k57 j32
+ID_CAMERA_BOMBVIEW j25
+ID_CAMERA_FPS j26
+ID_CAMERA_GUNNER j27
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j24
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j20
+ID_FIRE_CANNONS j20
+ID_FIRE_MGUNS j20
+ID_FLAPS_DOWN k27 j13
+ID_FLAPS_UP k26 j15
+ID_GEAR j2
+ID_HELICOPTER_TRIM k201 k20 j6
+ID_HELICOPTER_TRIM_RESET j4
+ID_LOCK_TARGET m2 k45 j22
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j34
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1 j23
+ID_TOGGLE_ENGINE j3
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j6
+ID_TRIM_RESET j4
+ID_ZOOM_TOGGLE k82 j28
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j21
+camy_rangeSet k211 k76 j21
+turret_x_rangeSet j21
+turret_y_rangeSet j21
+.ailerons axisId=8 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=5 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.brake_right axisId=6 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.camx axisId=11 innerDeadzone=0.25 kMul=0.55 relSens=0.75
+.camy axisId=12 innerDeadzone=0.25 kMul=0.95 relSens=0.75
+.elevator axisId=9 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=7 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.0 inverse=True kAdd=0.08842 kMul=1.3 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=11 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=12 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=10 innerDeadzone=0.0 inverse=True kMul=1.1
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@ch_flightstick_throttle_pedals base.keyboard_and_joystick
+ID_AIR_BRAKE j1
+ID_BOMBS k57 j23
+ID_CAMERA_BOMBVIEW j16
+ID_CAMERA_FPS j17
+ID_CAMERA_GUNNER j18
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j19
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j20
+ID_FIRE_CANNONS j20
+ID_FIRE_MGUNS j20
+ID_FLAPS_DOWN k27 j13
+ID_FLAPS_UP k26 j15
+ID_GEAR j2
+ID_HELICOPTER_TRIM k201 k20 j14
+ID_HELICOPTER_TRIM_RESET j12
+ID_LOCK_TARGET m2 k45 j4
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j21
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1 j6
+ID_TOGGLE_ENGINE j3
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j14
+ID_TRIM_RESET j12
+ID_ZOOM_TOGGLE k82
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j22
+camy_rangeSet k211 k76 j22
+turret_x_rangeSet j22
+turret_y_rangeSet j22
+.ailerons axisId=8 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=5 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.brake_right axisId=6 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.camx axisId=11 innerDeadzone=0.25 kMul=0.55 relSens=0.75
+.camy axisId=12 innerDeadzone=0.25 relSens=0.75
+.elevator axisId=9 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=7 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.0 inverse=True kAdd=-0.04297 kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=11 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=12 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=10 innerDeadzone=0.0 inverse=True kMul=1.1
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@ch_yoke_quadrant_pedals base.keyboard_simulator
+ID_AIR_BRAKE j31
+ID_BOMBS k57 j32
+ID_CAMERA_BOMBVIEW j5
+ID_CAMERA_FPS j3
+ID_CAMERA_GUNNER j4
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j2
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j24
+ID_FIRE_CANNONS j24
+ID_FIRE_MGUNS j25
+ID_FLAPS_DOWN k27 j29
+ID_FLAPS_UP k26 j28
+ID_GEAR j30
+ID_HELICOPTER_TRIM k201 k20 j34
+ID_HELICOPTER_TRIM_RESET j35
+ID_LOCK_TARGET m2 k45 j6
+ID_MPSTATSCREEN k15 j9
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j33
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1
+ID_TOGGLE_ENGINE j0
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j34
+ID_TRIM_RESET j35
+ID_ZOOM_TOGGLE k82 j27
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j26
+camy_rangeSet k211 k76 j26
+turret_x_rangeSet j26
+turret_y_rangeSet j26
+.ailerons axisId=9 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=0 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.brake_right axisId=1 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.camx axisId=14 innerDeadzone=0.25 kMul=0.55 relSens=0.75
+.camy axisId=15 innerDeadzone=0.25 relSens=0.75
+.elevator axisId=10 innerDeadzone=0.02 kMul=1.2 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture axisId=13 innerDeadzone=0.0 inverse=True kMul=1.1
+.prop_pitch axisId=12 innerDeadzone=0.0 inverse=True kMul=1.1
+.radiator axisId=3 innerDeadzone=0.0 inverse=True kMul=1.1
+.rudder axisId=2 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=11 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=14 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=15 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=8 innerDeadzone=0.0 kMul=1.1 relSens=0.01
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@ch_yoke_throttle_pedals base.keyboard_and_joystick
+ID_AIR_BRAKE j27
+ID_BOMBS k57 j28
+ID_CAMERA_BOMBVIEW j16
+ID_CAMERA_FPS j17
+ID_CAMERA_GUNNER j18
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j19
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j20
+ID_FIRE_CANNONS j20
+ID_FIRE_MGUNS j21
+ID_FLAPS_DOWN k27 j25
+ID_FLAPS_UP k26 j24
+ID_GEAR j26
+ID_HELICOPTER_TRIM k201 k20 j30
+ID_HELICOPTER_TRIM_RESET j31
+ID_LOCK_TARGET m2 k45 j1
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j29
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1 j2
+ID_TOGGLE_ENGINE j3
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j30
+ID_TRIM_RESET j31
+ID_ZOOM_TOGGLE k82 j23
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j22
+camy_rangeSet k211 k76 j22
+trim_ailerons_rangeMax j12
+trim_ailerons_rangeMin j14
+trim_ailerons_rangeSet j31
+trim_elevator_rangeMax j15
+trim_elevator_rangeMin j13
+trim_elevator_rangeSet j31
+turret_x_rangeSet j22
+turret_y_rangeSet j22
+.ailerons axisId=8 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=5 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.brake_right axisId=6 innerDeadzone=0.0 kAdd=-0.0043 kMul=1.1
+.camx axisId=13 innerDeadzone=0.25 kMul=0.55 relSens=0.75
+.camy axisId=14 innerDeadzone=0.25 kMul=0.95 relSens=0.75
+.elevator axisId=9 innerDeadzone=0.02 kMul=1.4 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture axisId=12 innerDeadzone=0.0 inverse=True kAdd=0.06191 kMul=1.2
+.prop_pitch axisId=11 innerDeadzone=0.0 inverse=True kMul=1.1
+.radiator axisId=2 innerDeadzone=0.0 inverse=True kAdd=-0.04297 kMul=1.1
+.rudder axisId=7 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=10 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0 relative=True
+.trim_elevator innerDeadzone=0.0 relative=True
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=13 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=14 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@default base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SECONDARY_GUN m0 j17
+ID_FIRE_MGUNS j17
+ID_FLAPS j3
+ID_FLIGHTMENU_SETUP j4
+ID_GEAR j0
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12
+ID_MPSTATSCREEN j5
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12
+ID_TACTICAL_MAP j13
+ID_TARGET_CAMERA j16
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14
+camx j1
+camy j1
+ship_camx j1
+ship_camy j1
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=2.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=3 innerDeadzone=0.1 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@default_ver1 base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SECONDARY_GUN m0 j17
+ID_FIRE_MGUNS j17
+ID_FLAPS j3
+ID_FLIGHTMENU_SETUP j4
+ID_GEAR j0
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12
+ID_MPSTATSCREEN j5
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12
+ID_TACTICAL_MAP j13
+ID_TARGET_CAMERA j16
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14
+camx j1
+camy j1
+gm_camx j1
+gm_camy j1
+ship_camx j1
+ship_camy j1
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=2.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire axisId=5 innerDeadzone=0.02
+.gm_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.gm_camy axisId=3 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=3 innerDeadzone=0.1 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@dualshock4 base.gamepad_ma
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SECONDARY_GUN m0 j17
+ID_FIRE_MGUNS j17
+ID_FLAPS j3
+ID_FLIGHTMENU_SETUP j4
+ID_GEAR j0
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12
+ID_MPSTATSCREEN j5
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12
+ID_TACTICAL_MAP j13
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14
+camx j1
+camy j1
+ship_camx j1
+ship_camy j1
+.ailerons axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator innerDeadzone=0.0 kMul=0.2 relSens=0.01
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.02
+.mouse_aim_x axisId=0 innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y axisId=1 innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 kMul=0.2 relSens=0.01
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.ship_target_camera innerDeadzone=0.02
+.target_camera axisId=4 innerDeadzone=0.02
+.throttle axisId=3 innerDeadzone=0.1 nonlinearity=1.0 rangeMin=0.0 relative=True
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02 inverse=True
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim True
+$useMouseAim True
+@dualshock4_ver1 base.gamepad_ma
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SECONDARY_GUN m0 j17
+ID_FIRE_MGUNS j17
+ID_FLAPS j3
+ID_FLIGHTMENU_SETUP j4
+ID_GEAR j0
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12
+ID_MPSTATSCREEN j5
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12
+ID_TACTICAL_MAP j13
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14
+camx j1
+camy j1
+ship_camx j1
+ship_camy j1
+.ailerons axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator innerDeadzone=0.0 kMul=0.2 relSens=0.01
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.02
+.mouse_aim_x axisId=0 innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y axisId=1 innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 kMul=0.2 relSens=0.01
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.ship_target_camera innerDeadzone=0.02
+.target_camera axisId=4 innerDeadzone=0.02
+.throttle axisId=3 innerDeadzone=0.1 nonlinearity=1.0 rangeMin=0.0 relative=True
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02 inverse=True
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim True
+$useMouseAim True
+@dualshock4_ver2 base.gamepad_ma
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SECONDARY_GUN m0 j17
+ID_FIRE_MGUNS j17
+ID_FLAPS j3
+ID_FLIGHTMENU_SETUP j4
+ID_GEAR j0
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12
+ID_MPSTATSCREEN j5
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12
+ID_TACTICAL_MAP j13
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14
+camx j1
+camy j1
+gm_camx j1
+gm_camy j1
+ship_camx j1
+ship_camy j1
+.ailerons axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator innerDeadzone=0.0 relSens=0.01
+.fire axisId=5 innerDeadzone=0.02
+.gm_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.gm_camy axisId=3 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_target_camera axisId=4 innerDeadzone=0.02
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.02
+.mouse_aim_x axisId=0 innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y axisId=1 innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 relSens=0.01
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.ship_target_camera innerDeadzone=0.02
+.target_camera axisId=4 innerDeadzone=0.02
+.throttle axisId=3 innerDeadzone=0.1 nonlinearity=1.0 rangeMin=0.0 relative=True
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02 inverse=True
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim True
+$useMouseAim True
+@empty base.empty_ver1
+ID_BAILOUT k36
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62
+ID_CONTINUE k57 k28 j12
+ID_CONTINUE_SETUP k19
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FLIGHTMENU k1 j4
+ID_GAME_PAUSE k25
+ID_HELP k59
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP k50
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+.ailerons innerDeadzone=0.0 kMul=0.5 nonlinearity=1.0 relSens=0.01
+.brake_left innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.brake_right innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.camx innerDeadzone=0.0 kMul=0.6 relSens=0.01
+.camy innerDeadzone=0.0 kMul=0.95 relSens=0.01
+.elevator innerDeadzone=0.0 kMul=0.5 nonlinearity=1.0 relSens=0.01
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 kMul=0.5 nonlinearity=1.0 relSens=0.01
+.throttle innerDeadzone=0.0 kMul=0.5 rangeMin=0.0 relSens=0.01
+.trim_ailerons innerDeadzone=0.02 relSens=0.2
+.trim_elevator innerDeadzone=0.02 relSens=0.2
+.trim_rudder innerDeadzone=0.02 relSens=0.2
+.turret_x innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.turret_y innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.zoom innerDeadzone=0.02 relative=True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@empty_ver1 event.human
+ID_CONTINUE k57
+ID_FLIGHTMENU k1
+ID_SWITCH_TACTICAL_MAP_TYPE k49
+$USEROPT_HELPERS_MODE 0
+$USEROPT_MOUSE_USAGE 1
+$USEROPT_MOUSE_USAGE_NO_AIM 2
+$USEROPT_INSTRUCTOR_ENABLED True
+$USEROPT_AUTOTRIM True
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_INSTRUCTOR_GROUND_AVOIDANCE True
+$USEROPT_INSTRUCTOR_GEAR_CONTROL True
+$USEROPT_INSTRUCTOR_FLAPS_CONTROL True
+$USEROPT_INSTRUCTOR_ENGINE_CONTROL True
+$USEROPT_INSTRUCTOR_SIMPLE_JOY True
+$USEROPT_AILERONS_MULTIPLIER 79
+$USEROPT_ELEVATOR_MULTIPLIER 64
+$USEROPT_RUDDER_MULTIPLIER 43
+$USEROPT_MOUSE_SENSE 25
+$USEROPT_HUMAN_MOUSE_SENSE 25
+$USEROPT_HUMAN_AIM_SENSE_MULT 65
+$USEROPT_MOUSE_AIM_SENSE 25
+$USEROPT_GUNNER_VIEW_SENSE 50
+$USEROPT_MOUSE_SMOOTH False
+$USEROPT_INVERTY False
+$USEROPT_INVERTX 0
+$USEROPT_INVERTY_TANK False
+$USEROPT_INVERTY_HUMAN False
+$USEROPT_GUNNER_INVERTY False
+$USEROPT_FORCE_GAIN 50
+$USEROPT_FREE_CAMERA_INERTIA 100
+$USEROPT_REPLAY_CAMERA_WIGGLE 100
+$USEROPT_FPS_CAMERA_PHYSICS 50
+$USEROPT_ZOOM_SENSE 100
+$USEROPT_HEADTRACK_ENABLE False
+$USEROPT_HEADTRACK_SCALE_X 5
+$USEROPT_HEADTRACK_SCALE_Y 5
+$useX360 False
+$isXInput False
+$isHatViewMouse True
+$trackIrZoom True
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$cameraMouseSpeed 4.0
+$isMouseLookHold True
+$isFlightStick False
+$holdThrottleForWEP True
+$useMouseAim True
+$mouseJoystick True
+@event.human 
+@fragfx_fragchuck base.keyboard_ma
+ID_ACTION_BAR_ITEM_6 j16
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS m3 j16
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j24
+ID_FIRE_CANNONS j24
+ID_FIRE_GM j24
+ID_FIRE_GM_MACHINE_GUN j26
+ID_FIRE_GM_SECONDARY_GUN j26
+ID_FIRE_GM_SPECIAL_GUN k29 k5 m4
+ID_FIRE_MGUNS j26
+ID_FLAPS j33
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_GEAR j21
+ID_HELICOPTER_TRIM k201 k20
+ID_KILLSTREAK_WHEEL_MENU k6
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33 j32
+ID_REPAIR_HUMAN k22 j32
+ID_REPAIR_TRACKS k66
+ID_ROCKETS m4 j32
+ID_SHOOT_ARTILLERY j26
+ID_SHOW_MOUSE_CURSOR k56
+ID_TARGET_CAMERA k42
+ID_TOGGLE_VIEW_GM k42 j21
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE j23 k14
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k209
+elevator_rangeMin k201
+rudder_rangeMax k18
+rudder_rangeMin k16
+throttle_rangeMax k17 k200 j20
+throttle_rangeMin k31 k208 j22
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=9 innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.7 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 mouseAxisId=2 relSens=0.6 relStep=0.16 relative=True
+.elevator axisId=8 innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering axisId=9 innerDeadzone=0.02
+.gm_throttle axisId=8 innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.0
+.mouse_aim_x innerDeadzone=0.0
+.mouse_aim_y innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.throttle innerDeadzone=0.02 rangeMin=0.0 relative=True
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0
+$holdThrottleForWEP False
+$isExchangeSticksAvailable False
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput False
+$mouseJoystick True
+$trackIrAsHeadInTPS False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage False
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim False
+$useMouseAim True
+$useMouseForVoiceMessage False
+@hori_hpc_045u base.keyboard_and_joystick
+ID_AEROBATICS_SMOKE k38 j31
+ID_AGM k57 j132
+ID_AGM_LOCK k46+k56 j141
+ID_AIR_BRAKE k35 j9
+ID_BAY_DOOR j13
+ID_BOMBS j15
+ID_BOMBS_SERIES j16
+ID_CAMERA_FOLLOW_OBJECT k22 j12
+ID_CHUTE j14
+ID_COMPLEX_ENGINE j151
+ID_CONTINUE k57
+ID_FBW_MODE j156
+ID_FIRE_ADDITIONAL_GUNS j135+j136
+ID_FIRE_CANNONS j135+j136
+ID_FIRE_MGUNS j135
+ID_FLAPS_DOWN j4
+ID_FLAPS_UP j3
+ID_FLARES j133
+ID_FLIGHTMENU_SETUP j29
+ID_FUEL_TANKS j18
+ID_GEAR j10
+ID_GUIDED_BOMBS j19
+ID_HUMAN_KILLSTREAK_WHEEL_MENU j157+j158
+ID_HUMAN_THERMAL_WHITE_IS_HOT j157+j149
+ID_IGNITE_BOOSTERS j0
+ID_JETTISON_SECONDARY j17
+ID_LOCK_TARGETING_AT_POINT j137
+ID_MPSTATSCREEN k15 k49 j32
+ID_PROP_PITCH_AUTO k42+k181 k42+k55 j8
+ID_RADIATOR_AUTO j170
+ID_ROCKETS k5 m4 j130
+ID_SCREENSHOT k42+k183
+ID_SENSOR_SWITCH_HUMAN j151
+ID_SENSOR_TARGET_LOCK k33+k56 j144
+ID_SENSOR_TARGET_SWITCH_HUMAN j152
+ID_SWEEP_MODE j134
+ID_SWITCH_COCKPIT_SIGHT_MODE j142
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY j6
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY j5
+ID_TACTICAL_MAP k50 j30
+ID_TARGETING_HOLD_HUMAN j165
+ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER j138
+ID_TOGGLE_ENGINE j1
+ID_TOGGLE_GUNNERS j25
+ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER j140
+ID_TOGGLE_VIEW k47 j11
+ID_TRACKER_RESET_POSITION k83 j35
+ID_UNLOCK_TARGETING_AT_POINT j139
+ID_WEAPON_LOCK k45+k56 j143
+brake_left_rangeMax -
+brake_right_rangeMax -
+human_camx j150
+human_camy j150
+trim_elevator_rangeMax j36
+trim_elevator_rangeMin j37
+weapon_aim_heading_rangeMax k32+k56 j145
+weapon_aim_heading_rangeMin k30+k56 j147
+weapon_aim_pitch_rangeMax k17+k56 j146
+weapon_aim_pitch_rangeMin k31+k56 j148
+zoom_rangeMax j34
+zoom_rangeMin j33
+.ailerons axisId=9 mouseAxisId=-1
+.brake_left axisId=2
+.brake_right axisId=3
+.camx axisId=1 relSens=0.64
+.camy axisId=0 kMul=1.01 relSens=0.49
+.elevator axisId=10 mouseAxisId=-1
+.oil_radiator axisId=3
+.prop_pitch axisId=4
+.radiator axisId=2
+.rudder axisId=11 kMul=1.2
+.throttle axisId=6 mouseAxisId=-1
+.trim_ailerons axisId=8 relSens=0.16 relative=True
+.trim_elevator relSens=0.16 relStep=0.05 relative=True
+.trim_rudder axisId=7 relSens=0.16 relative=True
+.weapon_aim_heading axisId=13 relative=True
+.weapon_aim_pitch axisId=12 relative=True
+$USEROPT_AILERONS_MULTIPLIER 100
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 100
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 100
+$USEROPT_AUTOTRIM False
+$USEROPT_ELEVATOR_MULTIPLIER 100
+$USEROPT_FIX_GUN_IN_MOUSE_LOOK False
+$USEROPT_FREE_CAMERA_ZOOM_SPEED 50
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 100
+$USEROPT_HELPERS_MODE 3
+$USEROPT_INSTRUCTOR_ENABLED False
+$USEROPT_INVERTCAMERAY 0
+$USEROPT_INVERTY_HELICOPTER False
+$USEROPT_INVERTY_HELICOPTER_GUNNER False
+$USEROPT_INVERTY_SHIP False
+$USEROPT_INVERTY_SPECTATOR True
+$USEROPT_INVERTY_SUBMARINE False
+$USEROPT_JOYFX True
+$USEROPT_RUDDER_MULTIPLIER 100
+$USEROPT_SHIP_COMBINE_PRI_SEC_TRIGGERS True
+$USEROPT_SINGLE_SHOT_BY_TURRET True
+$USEROPT_WHEEL_CONTROL_SHIP False
+@keyboard base.keyboard_simulator
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AIR_BRAKE k35
+ID_ARTILLERY_CANCEL k1
+ID_BAILOUT k36
+ID_BOMBS k57 k4 m3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE k57 k28 j12
+ID_CONTINUE_SETUP k57 j12
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS m0 k3
+ID_FIRE_CANNONS m0 k3
+ID_FIRE_GM_SPECIAL_GUN k19 m4
+ID_FIRE_MGUNS m0 k2
+ID_FLAPS k33
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_FLIGHTMENU k1 j4
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS k5 m4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY m0
+ID_SHOW_MOUSE_CURSOR k56
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP k50
+ID_TARGET_CAMERA m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_GM k42
+ID_TOGGLE_VIEW_SHIP k42
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE k44
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k31 k208
+elevator_rangeMin k17 k200
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k42 k78 k13
+throttle_rangeMin k29 k74 k12
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.75 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 inverse=True mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0 relative=True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_shooter base.keyboard_ma
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS k57 m3
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_GM_SPECIAL_GUN k29 m4
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_REPAIR_TRACKS k66
+ID_ROCKETS k29 m4
+ID_SHOW_MOUSE_CURSOR k56
+ID_TARGET_CAMERA k42
+ID_TOGGLE_VIEW_GM k42
+ID_TOGGLE_VIEW_SHIP k42
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE m1
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k209
+elevator_rangeMin k201
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k17 k200
+throttle_rangeMin k31 k208
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.7 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_shooter_ver0 base.keyboard_ma
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS k57 m3
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_GM_SPECIAL_GUN k29 m4
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15
+ID_RELOAD_GUNS k21
+ID_REPAIR_TANK k22
+ID_REPAIR_TRACKS k66
+ID_ROCKETS k29 m4
+ID_TARGET_CAMERA k56
+ID_TOGGLE_VIEW_GM k47
+ID_TOGGLE_VIEW_SHIP k42
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE m1
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k209
+elevator_rangeMin k201
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k17 k200
+throttle_rangeMin k31 k208
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.7 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_shooter_ver1 base.keyboard_ma
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS k57 m3
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_GM_SPECIAL_GUN k29 m4
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_REPAIR_TRACKS k66
+ID_ROCKETS k29 m4
+ID_SHOW_MOUSE_CURSOR k56
+ID_TARGET_CAMERA k42
+ID_TOGGLE_VIEW_GM k42
+ID_TOGGLE_VIEW_SHIP k42
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE m1
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k209
+elevator_rangeMin k201
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k17 k200
+throttle_rangeMin k31 k208
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.7 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_shooter_ver2 base.keyboard_ma
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS k57 m3
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_GM_SPECIAL_GUN k29 m4
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_REPAIR_TRACKS k66
+ID_ROCKETS k29 m4
+ID_SHOW_MOUSE_CURSOR k56
+ID_TARGETING_HOLD_GM m1
+ID_TARGET_CAMERA k42
+ID_TOGGLE_VIEW_GM k42
+ID_TOGGLE_VIEW_SHIP k42
+ID_ZOOM_TOGGLE m1
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k209
+elevator_rangeMin k201
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k17 k200
+throttle_rangeMin k31 k208
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.7 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_shooter_ver3 keyboard_shooter_ver2
+ID_EXIT_SHOOTING_CYCLE_MODE k56+k41
+ID_EXIT_SHOOTING_CYCLE_MODE_HELICOPTER k56+k41
+ID_FIRE_GM_SPECIAL_GUN k19
+ID_RANGEFINDER k56+k45 m4
+ID_RESIZE_SECONDARY_WEAPON_SERIES k56+k4
+ID_RESIZE_SECONDARY_WEAPON_SERIES_HELICOPTER k56+k4
+ID_SELECT_GM_GUN_MACHINEGUN k56+k4
+ID_SELECT_GM_GUN_PRIMARY k56+k2
+ID_SELECT_GM_GUN_RESET k56+k41
+ID_SELECT_GM_GUN_SECONDARY k56+k3
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE k56+k5
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER k56+k5
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY k56+k2
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY_HELICOPTER k56+k2
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY k56+k3
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY_HELICOPTER k56+k3
+ID_TANK_NIGHT_VISION k56+k46 m3
+@keyboard_updates base.keyboard_simulator
+@keyboard_ver0 base.keyboard_simulator
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AIR_BRAKE k35
+ID_ARTILLERY_CANCEL k1
+ID_BAILOUT k36
+ID_BOMBS k57 k4 m3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE k57 k28 j12
+ID_CONTINUE_SETUP k57 j12
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS m0 k3
+ID_FIRE_CANNONS m0 k3
+ID_FIRE_GM_SPECIAL_GUN k19 m4
+ID_FIRE_MGUNS m0 k2
+ID_FLAPS k33
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_FLIGHTMENU k1 j4
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS k21
+ID_REPAIR_TANK k22
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS k5 k19 m4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY m0
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP k50
+ID_TARGET_CAMERA m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_GM k47
+ID_TOGGLE_VIEW_SHIP k42
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE k44
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k31 k208
+elevator_rangeMin k17 k200
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k42 k78 k13
+throttle_rangeMin k29 k74 k12
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.75 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0 relative=True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_ver1 base.keyboard_simulator
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AIR_BRAKE k35
+ID_ARTILLERY_CANCEL k1
+ID_BAILOUT k36
+ID_BOMBS k57 k4 m3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE k57 k28 j12
+ID_CONTINUE_SETUP k57 j12
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS m0 k3
+ID_FIRE_CANNONS m0 k3
+ID_FIRE_GM_SPECIAL_GUN k19 m4
+ID_FIRE_MGUNS m0 k2
+ID_FLAPS k33
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_FLIGHTMENU k1 j4
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR k34
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_LOCK_TARGET m2 k45
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS k5 m4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY m0
+ID_SHOW_MOUSE_CURSOR k56
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP k50
+ID_TARGETING_HOLD_GM m1
+ID_TARGET_CAMERA m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_GM k42
+ID_TOGGLE_VIEW_SHIP k42
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE k44
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+elevator_rangeMax k31 k208
+elevator_rangeMin k17 k200
+rudder_rangeMax k18
+rudder_rangeMin k16
+ship_main_engine_rangeSet k17+k31
+throttle_rangeMax k42 k78 k13
+throttle_rangeMin k29 k74 k12
+.ailerons innerDeadzone=0.0 mouseAxisId=0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.02 kMul=0.55 relSens=0.75 relStep=0.25 relative=True
+.camy innerDeadzone=0.02 kMul=0.95 relSens=0.6 relStep=0.16 relative=True
+.elevator innerDeadzone=0.0 mouseAxisId=1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.ship_main_engine innerDeadzone=0.02 relative=True
+.ship_steering innerDeadzone=0.02
+.throttle innerDeadzone=0.02 mouseAxisId=2 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0 relative=True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 4.0
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick True
+$trackIrZoom True
+$useMouseAim True
+@keyboard_ver2 keyboard_ver1
+ID_EXIT_SHOOTING_CYCLE_MODE k56+k41
+ID_EXIT_SHOOTING_CYCLE_MODE_HELICOPTER k56+k41
+ID_FIRE_GM_SPECIAL_GUN k19
+ID_RANGEFINDER k56+k45 m4
+ID_RESIZE_SECONDARY_WEAPON_SERIES k56+k4
+ID_RESIZE_SECONDARY_WEAPON_SERIES_HELICOPTER k56+k4
+ID_SELECT_GM_GUN_MACHINEGUN k56+k4
+ID_SELECT_GM_GUN_PRIMARY k56+k2
+ID_SELECT_GM_GUN_RESET k56+k41
+ID_SELECT_GM_GUN_SECONDARY k56+k3
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE k56+k5
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER k56+k5
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY k56+k2
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY_HELICOPTER k56+k2
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY k56+k3
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY_HELICOPTER k56+k3
+ID_TANK_NIGHT_VISION k56+k46 m3
+@logitech_attack3 base.keyboard_and_joystick
+ID_BOMBS j2
+ID_CAMERA_NEUTRAL m2
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_GEAR j8
+ID_LOCK_TARGET j7
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j1
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j9
+ID_TARGET_CAMERA j6
+ID_ZOOM_TOGGLE k82 j5
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+rudder_rangeMax j4
+rudder_rangeMin j3
+.ailerons axisId=2 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.brake_right innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.camx kMul=0.5 relSens=0.01
+.camy kMul=0.5 relSens=0.01
+.elevator axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 kMul=0.5 nonlinearity=1.0 relSens=0.01
+.throttle axisId=0 innerDeadzone=0.0 inverse=True kMul=1.1 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.turret_y innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@logitech_extreme3d_pro base.keyboard_and_joystick
+ID_BOMBS j2
+ID_CAMERA_NEUTRAL k211 m2 j3
+ID_CONTINUE_SETUP k57
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j4
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_GEAR j5
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET k22 k15 j9
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j1
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j11
+ID_TARGET_CAMERA k210 m1 j7
+ID_TOGGLE_VIEW j8
+ID_TOGGLE_VIEW_GM k42 j8
+ID_ZOOM_TOGGLE k82 j6
+ailerons_rangeMax k205 k32
+ailerons_rangeMin k203 k30
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet j3
+camy_rangeSet j3
+elevator_rangeMax k200 k17
+elevator_rangeMin k208 k31
+rudder_rangeMax k82 k18
+rudder_rangeMin k157 k16
+throttle_rangeMax k29
+.ailerons axisId=1 innerDeadzone=0.02 nonlinearity=1.0
+.brake_left innerDeadzone=0.02
+.brake_right innerDeadzone=0.02
+.camx axisId=4 innerDeadzone=0.02 kMul=0.55 relSens=0.64
+.camy axisId=5 innerDeadzone=0.02 kMul=0.95 relSens=0.49
+.elevator axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.throttle axisId=3 innerDeadzone=0.02 inverse=True mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.02
+.turret_y axisId=5 innerDeadzone=0.02
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@logitech_force3d_pro base.keyboard_and_joystick
+ID_BOMBS j2
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j4
+ID_GEAR j5
+ID_LOCK_TARGET j9
+ID_MPSTATSCREEN k15 j10
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j1
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j11
+ID_TARGET_CAMERA j7
+ID_TOGGLE_VIEW j8
+ID_TOGGLE_VIEW_GM j8
+ID_ZOOM_TOGGLE k82 j6
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet j3
+camy_rangeSet j3
+turret_x_rangeSet j3
+turret_y_rangeSet j3
+.ailerons axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.brake_right innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.camx axisId=4 kMul=0.55 relSens=0.64
+.camy axisId=5 kMul=0.95 relSens=0.64
+.elevator axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2 innerDeadzone=0.02 inverse=True kMul=1.1 nonlinearity=1.0
+.throttle axisId=3 innerDeadzone=0.0 inverse=True kMul=1.1 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.0 relSens=0.01 relative=True
+.turret_y axisId=5 innerDeadzone=0.0 relSens=0.01 relative=True
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@logitech_g940 base.keyboard_and_joystick
+ID_AIR_BRAKE j19
+ID_BOMBS k57 j1
+ID_CAMERA_BOMBVIEW j10
+ID_CAMERA_FPS j11
+ID_CAMERA_GUNNER j12
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j9
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j8
+ID_FIRE_CANNONS j8
+ID_FIRE_MGUNS j0 j8
+ID_FLAPS_DOWN k27 j20
+ID_FLAPS_UP k26 j24
+ID_GEAR j18
+ID_HELICOPTER_TRIM k201 k20 j13
+ID_HELICOPTER_TRIM_RESET j14
+ID_LOCK_TARGET m2 k45 j4
+ID_MPSTATSCREEN k15 j16
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j2
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j15
+ID_TARGET_CAMERA m1 j6
+ID_TOGGLE_ENGINE j17
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j13
+ID_TRIM_RESET j14
+ID_ZOOM_TOGGLE k82 j5
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j3
+camy_rangeSet k211 k76 j3
+turret_x_rangeSet j3
+turret_y_rangeSet j3
+.ailerons axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left axisId=17 innerDeadzone=0.0 inverse=True kMul=1.1
+.brake_right axisId=18 innerDeadzone=0.0 inverse=True kMul=1.1
+.camx axisId=6 innerDeadzone=0.25 kMul=0.65 relSens=0.75
+.camy axisId=5 innerDeadzone=0.25 inverse=True kMul=0.95 relSens=0.75
+.elevator axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture axisId=15 innerDeadzone=0.0 kMul=1.1 relative=True
+.prop_pitch axisId=16 innerDeadzone=0.0 kMul=1.1 relative=True
+.radiator axisId=12 innerDeadzone=0.0 inverse=True kMul=1.1
+.rudder axisId=19 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=9 innerDeadzone=0.0 inverse=True kMul=1.1 rangeMin=0.0
+.trim_ailerons axisId=3 innerDeadzone=0.02 kMul=1.1
+.trim_elevator axisId=4 innerDeadzone=0.02 inverse=True kMul=1.1
+.trim_rudder axisId=2 innerDeadzone=0.02 kMul=1.1
+.turret_x axisId=6 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=5 innerDeadzone=0.25 inverse=True kMul=1.1 relSens=0.75 relative=True
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@pc_defender_cobra_m5 base.keyboard_and_joystick
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AIR_BRAKE k35
+ID_BAILOUT k36
+ID_BOMBS j9 j17
+ID_CAMERA_BOMBVIEW k65 j19
+ID_CAMERA_DEFAULT k63 j11 j18
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64 j21 j12
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CONTINUE k57 k28
+ID_CONTINUE_SETUP k19 j0
+ID_CONTROL_CAMERA_SHIFT k76
+ID_FIRE_ADDITIONAL_GUNS j1
+ID_FIRE_CANNONS j1
+ID_FIRE_MGUNS j0 j1
+ID_FLAPS k33 j7
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_FLIGHTMENU k1
+ID_GAME_PAUSE k25
+ID_GEAR k34 j5
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k44+k56
+ID_LOCK_TARGET j20 j14 j3
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS k21 j4
+ID_REPAIR_TANK k22
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j10
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP j13 j2 j16
+ID_TARGET_CAMERA m1 j6
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_GM k42
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j15 j8 j22
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+.ailerons axisId=1 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=4 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.camy axisId=5 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.elevator axisId=0 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=2 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.throttle axisId=3 innerDeadzone=0.0 kMul=1.2 rangeMin=0.0 relSens=0.01
+.trim_ailerons innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x axisId=4 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.turret_y axisId=5 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.zoom innerDeadzone=0.0 relative=True
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick False
+$trackIrZoom True
+@pc_defender_cobra_m5_gametrix_ecs base.keyboard_and_joystick
+ID_ACTION_BAR_ITEM_1 k2
+ID_ACTION_BAR_ITEM_10 k11
+ID_ACTION_BAR_ITEM_11 k12
+ID_ACTION_BAR_ITEM_12 k13
+ID_ACTION_BAR_ITEM_2 k3
+ID_ACTION_BAR_ITEM_3 k4
+ID_ACTION_BAR_ITEM_4 k5
+ID_ACTION_BAR_ITEM_5 k6
+ID_ACTION_BAR_ITEM_6 k7
+ID_ACTION_BAR_ITEM_7 k8
+ID_ACTION_BAR_ITEM_8 k9
+ID_ACTION_BAR_ITEM_9 k10
+ID_AIR_BRAKE k35 j35
+ID_BAILOUT k36
+ID_BOMBS j9 j17
+ID_CAMERA_BOMBVIEW k65 j19
+ID_CAMERA_DEFAULT k63 j11 j18
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64 j21 j12
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CONTINUE k57 k28
+ID_CONTINUE_SETUP k19 j0
+ID_CONTROL_CAMERA_SHIFT k76
+ID_FIRE_ADDITIONAL_GUNS j1
+ID_FIRE_CANNONS j1
+ID_FIRE_MGUNS j0 j1
+ID_FLAPS k33 j7 j30
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_FLIGHTMENU k1
+ID_GAME_PAUSE k25
+ID_GEAR k34 j5 j32
+ID_HELICOPTER_TRIM k201 k20 j36
+ID_HELICOPTER_TRIM_RESET j37
+ID_HELP k59
+ID_HIDE_HUD k44+k56
+ID_LOCK_TARGET j20 j14 j3
+ID_MPSTATSCREEN k15 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS k21 j4
+ID_REPAIR_TANK k22
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j10
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57
+ID_TACTICAL_MAP j13 j2 j16
+ID_TARGET_CAMERA m1 j6
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE j34
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_VIEW k47
+ID_TOGGLE_VIEW_GM k42
+ID_TRANS_GEAR_DOWN k16
+ID_TRANS_GEAR_UP k18
+ID_TRIM k201 k20 j36
+ID_TRIM_RESET j37
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j15 j8 j22
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+.ailerons axisId=1 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=4 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.camy axisId=5 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.elevator axisId=0 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=2 innerDeadzone=0.0 kMul=1.2 nonlinearity=1.0 relSens=0.01
+.throttle axisId=6 innerDeadzone=0.0 rangeMin=0.0
+.trim_ailerons axisId=7 innerDeadzone=0.0 relSens=0.01 relative=True
+.trim_elevator axisId=8 innerDeadzone=0.0 relSens=0.01 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x axisId=4 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.turret_y axisId=5 innerDeadzone=0.0 kMul=1.2 relSens=0.01
+.zoom innerDeadzone=0.0 relative=True
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$mouseJoystick False
+$trackIrZoom True
+@pc_ravcore_javelin base.keyboard_and_joystick
+ID_AIR_BRAKE j6
+ID_BAILOUT j12
+ID_BOMBS j5
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j19
+ID_FIRE_GM j13
+ID_FIRE_GM_MACHINE_GUN j13
+ID_FIRE_GM_SECONDARY_GUN j13
+ID_FIRE_GM_SPECIAL_GUN j8
+ID_FIRE_MGUNS j15
+ID_FLAPS_DOWN j0
+ID_FLAPS_UP j1
+ID_GEAR j7
+ID_MPSTATSCREEN k15 j10
+ID_ROCKETS j8
+ID_SHOOT_ARTILLERY j13
+ID_TACTICAL_MAP j9
+ID_TOGGLE_ENGINE j11
+ID_ZOOM_TOGGLE j3
+camx_rangeSet j2
+camy_rangeSet j2
+gm_camx_rangeSet j2
+gm_camy_rangeSet j2
+ship_camx_rangeSet j2
+ship_camy_rangeSet j2
+turret_x_rangeSet j2
+turret_y_rangeSet j2
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=7 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.camy axisId=8 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+.elevator axisId=1 innerDeadzone=0.02 nonlinearity=1
+.gm_camx axisId=7 innerDeadzone=0.25 inverse=True nonlinearity=1 relSens=0.75 relative=True
+.gm_camy axisId=8 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+.rudder axisId=2 innerDeadzone=0.02 nonlinearity=1
+.ship_camx axisId=7 innerDeadzone=0.25 inverse=True nonlinearity=1 relSens=0.75 relative=True
+.ship_camy axisId=8 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+.throttle axisId=3 innerDeadzone=0 kAdd=-0.0 kMul=1.1
+.turret_x axisId=7 innerDeadzone=0.25 inverse=True nonlinearity=1 relSens=0.75 relative=True
+.turret_y axisId=8 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+@pc_vkb_gladiator_fcs base.keyboard_and_joystick
+ID_AIR_BRAKE j7
+ID_BAILOUT j12
+ID_BOMBS k57 j5
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_GM_SPECIAL_GUN k56
+ID_FIRE_MGUNS j13
+ID_FLAPS_DOWN j0
+ID_FLAPS_UP j1
+ID_GEAR j6
+ID_MPSTATSCREEN k15 j9
+ID_ROCKETS k56 j8
+ID_SHOOT_ARTILLERY j13
+ID_TACTICAL_MAP j10
+ID_TOGGLE_ENGINE j11
+ID_ZOOM_TOGGLE j3
+camx_rangeSet j2
+camy_rangeSet j2
+gm_camx_rangeSet j2
+gm_camy_rangeSet j2
+ship_camx_rangeSet j2
+ship_camy_rangeSet j2
+turret_x_rangeSet j4
+turret_y_rangeSet j4
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=7 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.camy axisId=8 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.elevator axisId=1 innerDeadzone=0.02 nonlinearity=1
+.gm_camx axisId=7 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.gm_camy axisId=8 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.rudder axisId=2 innerDeadzone=0.0
+.ship_camx axisId=7 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.ship_camy axisId=8 innerDeadzone=0.25 nonlinearity=1.0 relSens=0.64 relative=True
+.throttle axisId=3 innerDeadzone=0 kAdd=-0.0 kMul=1.1
+.turret_x axisId=7 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+.turret_y axisId=8 innerDeadzone=0.25 nonlinearity=1 relSens=0.75 relative=True
+@pc_xinput base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 k2 j0
+ID_ACTION_BAR_ITEM_2 k3 j3
+ID_ACTION_BAR_ITEM_3 k4 j1
+ID_ACTION_BAR_ITEM_4 k5 j2
+ID_ACTION_BAR_ITEM_6 k7 j12
+ID_AIR_BRAKE k35 j2+j7
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9 k3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k211 m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12 k57 k28
+ID_CONTINUE_SETUP j12 k57
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j17 m0
+ID_FIRE_CANNONS j17 m0
+ID_FIRE_GM j17
+ID_FIRE_GM_MACHINE_GUN j17
+ID_FIRE_GM_SECONDARY_GUN j17
+ID_FIRE_MGUNS j17 m0
+ID_FLAPS k33 j3+j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_FLIGHTMENU k1
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR j0 k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 k22 k15
+ID_MPSTATSCREEN j5 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK k22 j12
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE j14 k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j8 k4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21 j6
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57 j12
+ID_TACTICAL_MAP j13 k50
+ID_TARGET_CAMERA j16 k210 m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_VIEW j15 k47
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN k16 j1+j8
+ID_TRANS_GEAR_UP k18 j0+j8
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j14 k82
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+camx j1
+camx_rangeSet k211
+camy j1
+camy_rangeSet k211
+gm_steering_rangeMax k30
+gm_steering_rangeMin k32
+gm_throttle_rangeMax k17
+gm_throttle_rangeMin k31
+ship_camx j1
+ship_camx_rangeSet k211
+ship_camy j1
+ship_camy_rangeSet k211
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=2.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.0
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=3 innerDeadzone=0.1 mouseAxisId=2 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@pc_xinput_ma base.gamepad_ma
+ID_ACTION_BAR_ITEM_1 k2 j0
+ID_ACTION_BAR_ITEM_2 k3 j3
+ID_ACTION_BAR_ITEM_3 k4 j1
+ID_ACTION_BAR_ITEM_4 k5 j2
+ID_ACTION_BAR_ITEM_6 k7 j12
+ID_AIR_BRAKE k35 j2+j7
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9 k3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k211 m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12 k57 k28
+ID_CONTINUE_SETUP j12 k57
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j17 m0
+ID_FIRE_CANNONS j17 m0
+ID_FIRE_GM j17
+ID_FIRE_GM_MACHINE_GUN j17
+ID_FIRE_GM_SECONDARY_GUN j17
+ID_FIRE_MGUNS j17 m0
+ID_FLAPS k33 j3+j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_FLIGHTMENU k1
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR j0 k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 k22 k15
+ID_MPSTATSCREEN j5 k49
+ID_NEXT_PLANE k7
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK k22 j12
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE j14 k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j8 k4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21 j6
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57 j12
+ID_TACTICAL_MAP j13 k50
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16 k210 m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_VIEW j15 k47
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN k16 j1+j8
+ID_TRANS_GEAR_UP k18 j0+j8
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j14 k82
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+camx j1
+camx_rangeSet k211
+camy j1
+camy_rangeSet k211
+gm_steering_rangeMax k30
+gm_steering_rangeMin k32
+gm_throttle_rangeMax k17
+gm_throttle_rangeMin k31
+ship_camx j1
+ship_camx_rangeSet k211
+ship_camy j1
+ship_camy_rangeSet k211
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator innerDeadzone=0.0 relSens=0.01
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.0
+.mixture innerDeadzone=0.02
+.mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 relSens=0.01
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=1 innerDeadzone=0.1 mouseAxisId=2 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim True
+$useMouseAim True
+@pc_xinput_ma_ver1 base.gamepad_ma
+ID_ACTION_BAR_ITEM_1 k2 j0
+ID_ACTION_BAR_ITEM_2 k3 j3
+ID_ACTION_BAR_ITEM_3 k4 j1
+ID_ACTION_BAR_ITEM_4 k5 j2
+ID_ACTION_BAR_ITEM_6 k7 j12
+ID_AIR_BRAKE k35 j2+j7
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9 k3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k211 m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12 k57 k28
+ID_CONTINUE_SETUP j12 k57
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j17 m0
+ID_FIRE_CANNONS j17 m0
+ID_FIRE_GM j17 m0
+ID_FIRE_GM_MACHINE_GUN j17 m0
+ID_FIRE_GM_SECONDARY_GUN j17 m0
+ID_FIRE_MGUNS j17 m0
+ID_FLAPS k33 j3+j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_FLIGHTMENU k1
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR j0 k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 k22 k15
+ID_MPSTATSCREEN j5 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK k22 j12
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE j14 k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j8 k4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21 j6
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57 j12
+ID_TACTICAL_MAP j13 k50
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16 k210 m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_VIEW j15 k47
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN k16 j1+j8
+ID_TRANS_GEAR_UP k18 j0+j8
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j14 k82
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+camx j1
+camx_rangeSet k211
+camy j1
+camy_rangeSet k211
+gm_camx j1
+gm_camx_rangeSet k211
+gm_camy j1
+gm_camy_rangeSet k211
+gm_steering_rangeMax k30
+gm_steering_rangeMin k32
+gm_throttle_rangeMax k17
+gm_throttle_rangeMin k31
+ship_camx j1
+ship_camx_rangeSet k211
+ship_camy j1
+ship_camy_rangeSet k211
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator innerDeadzone=0.0 relSens=0.01
+.fire axisId=5 innerDeadzone=0.02
+.gm_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.gm_camy axisId=3 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.0
+.mixture innerDeadzone=0.02
+.mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder innerDeadzone=0.0 relSens=0.01
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=1 innerDeadzone=0.35 mouseAxisId=2 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$USEROPT_MOUSE_AIM_SENSE 25
+$USEROPT_MOUSE_SENSE 25
+$USEROPT_ZOOM_SENSE 50
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim True
+$useMouseAim True
+@pc_xinput_modern_air_ma pc_xinput_ma_ver1
+ID_AAM j8+j17
+ID_AGM j8+j9
+ID_AGM_LOCK j8+j14
+ID_AGM_LOCK_HELICOPTER j8+j14
+ID_AIR_BRAKE j2+j9
+ID_BOMBS j8+j16
+ID_CAMERA_BOMBVIEW -
+ID_CAMERA_DEFAULT -
+ID_CAMERA_FPS -
+ID_CAMERA_GUNNER -
+ID_CAMERA_TPS -
+ID_CAMERA_VIRTUAL_FPS -
+ID_CHUTE -
+ID_CONTINUE j12
+ID_FIRE_ADDITIONAL_GUNS j17
+ID_FIRE_CANNONS j17
+ID_FIRE_MGUNS j17
+ID_FIRE_SECONDARY j9
+ID_FLAPS j2+j8
+ID_FLAPS_DOWN -
+ID_FLAPS_UP -
+ID_FLARES j8
+ID_FLARES_HELICOPTER j0+j8
+ID_GEAR j2+j12
+ID_GUIDED_BOMBS j8+j16
+ID_GUIDED_BOMBS_LOCK j8+j13
+ID_GUIDED_BOMBS_LOCK_HELICOPTER j8+j13
+ID_IRCM_SWITCH_PLANE j0+j2+j8
+ID_LOCK_TARGETING j3+j9
+ID_LOCK_TARGETING_AT_POINT_HELICOPTER j3+j12
+ID_PTT k157
+ID_RELOAD_GUNS -
+ID_ROCKETS j8+j9
+ID_SCREENSHOT k42+k183
+ID_SENSOR_ACM_SWITCH j0+j13
+ID_SENSOR_MODE_SWITCH j0+j15
+ID_SENSOR_RANGE_SWITCH j0+j9
+ID_SENSOR_SCAN_PATTERN_SWITCH j0+j8
+ID_SENSOR_SWITCH j0+j3+j12
+ID_SENSOR_TARGET_SWITCH j0+j12
+ID_SENSOR_TYPE_SWITCH j0+j14
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE j26+j8
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY j1+j16
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY j1+j9
+ID_TARGET_CAMERA j16
+ID_TOGGLE_ENGINE j2+j15
+ID_TOGGLE_LASER_DESIGNATOR j3+j15
+ID_TOGGLE_VIEW j15
+ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION j7
+ID_WEAPON_LOCK j8+j12
+ID_AIM_MEM_POINT_SEL_NEXT j2+j24
+ID_AIM_MEM_POINT_SEL_PREV j2+j25
+ID_AIM_MEM_POINT_ADD j2+j7
+ID_AIM_MEM_POINT_DEL j2+j13
+ID_AIM_MEM_POINT_LINK_WEAPON j3+j14
+ID_AIM_MEM_POINT_UNLINK_WEAPON j3+j13
+ID_AIM_MEM_POINT_EDIT_SEL_TOGGLE j2+j17
+ID_AIM_MEM_POINT_SALVO_FIRE j16+j17
+camx_rangeSet -
+camy_rangeSet -
+sensor_cue_x j0
+sensor_cue_y j0
+.camx kMul=1.0
+.elevator axisId=3 innerDeadzone=0.05 relSens=1.0
+.gm_sight_distance relative=True
+.sensor_cue_x axisId=2
+.sensor_cue_y axisId=3
+.ship_shoot_direction relative=True
+.weapon_aim_pitch inverse=True
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 100
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 100
+$USEROPT_FIX_GUN_IN_MOUSE_LOOK False
+$USEROPT_FREE_CAMERA_ZOOM_SPEED 50
+$USEROPT_GUNNER_INVERTY True
+$USEROPT_GUNNER_VIEW_SENSE 100
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 100
+$USEROPT_INVERTCAMERAY 0
+$USEROPT_INVERTY_HELICOPTER False
+$USEROPT_INVERTY_HELICOPTER_GUNNER False
+$USEROPT_INVERTY_SHIP False
+$USEROPT_INVERTY_SPECTATOR False
+$USEROPT_INVERTY_SUBMARINE False
+$USEROPT_MOUSE_USAGE_NO_AIM 0
+$USEROPT_SHIP_COMBINE_PRI_SEC_TRIGGERS True
+$USEROPT_SINGLE_SHOT_BY_TURRET True
+$USEROPT_WHEEL_CONTROL_SHIP False
+$USEROPT_ZOOM_SENSE 100
+$holdThrottleForWEP False
+$zoomSens -0.0
+$mouseSens 0.5
+$mouseAimSens 0.5
+$gunnerViewSens 1.0
+$gunnerViewZoomSens 1.0
+$atgmAimSensHelicopter 1.0
+$atgmAimZoomSensHelicopter 1.0
+$mouseSmooth False
+$mouseJoyMode 0
+$helicopterMouseJoyMode 0
+$invertY False
+$invertX False
+$invertT False
+$invertYTank False
+$invertYShip False
+$invertYHelicopter False
+$invertYHelicopterGunner False
+$invertYWalker False
+$invertYSpectator False
+$invertYSubmarine False
+$cameraInvertY False
+$isXChgSticks False
+$secondaryInvert True
+$secondaryXChgSticks False
+$zoomForTurret False
+@pc_xinput_ver1 base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 k2 j0
+ID_ACTION_BAR_ITEM_2 k3 j3
+ID_ACTION_BAR_ITEM_3 k4 j1
+ID_ACTION_BAR_ITEM_4 k5 j2
+ID_ACTION_BAR_ITEM_6 k7 j12
+ID_AIR_BRAKE k35 j2+j7
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9 k3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k211 m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12 k57 k28
+ID_CONTINUE_SETUP j12 k57
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j17 m0
+ID_FIRE_CANNONS j17 m0
+ID_FIRE_GM j17
+ID_FIRE_GM_MACHINE_GUN j17
+ID_FIRE_GM_SECONDARY_GUN j17
+ID_FIRE_MGUNS j17 m0
+ID_FLAPS k33 j3+j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_FLIGHTMENU k1
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR j0 k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 k22 k15
+ID_MPSTATSCREEN j5 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK k22 j12
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE j14 k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j8 k4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21 j6
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57 j12
+ID_TACTICAL_MAP j13 k50
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16 k210 m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_VIEW j15 k47
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN k16 j1+j8
+ID_TRANS_GEAR_UP k18 j0+j8
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j14 k82
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+camx j1
+camx_rangeSet k211
+camy j1
+camy_rangeSet k211
+gm_steering_rangeMax k30
+gm_steering_rangeMin k32
+gm_throttle_rangeMax k17
+gm_throttle_rangeMin k31
+ship_camx j1
+ship_camx_rangeSet k211
+ship_camy j1
+ship_camy_rangeSet k211
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=2.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire axisId=5 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.0
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=3 innerDeadzone=0.1 mouseAxisId=2 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@pc_xinput_ver2 base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 k2 j0
+ID_ACTION_BAR_ITEM_2 k3 j3
+ID_ACTION_BAR_ITEM_3 k4 j1
+ID_ACTION_BAR_ITEM_4 k5 j2
+ID_ACTION_BAR_ITEM_6 k7 j12
+ID_AIR_BRAKE k35 j2+j7
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j9 k3
+ID_CAMERA_BOMBVIEW k65
+ID_CAMERA_DEFAULT k63
+ID_CAMERA_FPS k60
+ID_CAMERA_GUNNER k64
+ID_CAMERA_NEUTRAL k211 m2
+ID_CAMERA_TPS k61
+ID_CAMERA_VIRTUAL_FPS k62 k42+k59
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12 k57 k28
+ID_CONTINUE_SETUP j12 k57
+ID_CONTROL_CAMERA_SHIFT k76
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j17 m0
+ID_FIRE_CANNONS j17 m0
+ID_FIRE_GM j17 m0
+ID_FIRE_GM_MACHINE_GUN j17 m0
+ID_FIRE_GM_SECONDARY_GUN j17 m0
+ID_FIRE_MGUNS j17 m0
+ID_FLAPS k33 j3+j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_FLIGHTMENU k1
+ID_FLIGHTMENU_SETUP j4
+ID_GAME_PAUSE k25
+ID_GEAR j0 k34
+ID_HELICOPTER_TRIM k201 k20
+ID_HELP k59
+ID_HIDE_HUD k56+k44
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 k22 k15
+ID_MPSTATSCREEN j5 k49
+ID_NEXT_PLANE k27
+ID_PREV_PLANE k26
+ID_PROP_PITCH_AUTO k42+k55 k42+k181
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK k22 j12
+ID_REPLAY_CAMERA_FLYBY k29+k61
+ID_REPLAY_CAMERA_FREE k29+k63
+ID_REPLAY_CAMERA_GUN k29+k59
+ID_REPLAY_CAMERA_OPERATOR k29+k62
+ID_REPLAY_CAMERA_RANDOMIZE k29+k64
+ID_REPLAY_CAMERA_WING k29+k60
+ID_REPLAY_CAMERA_ZOOM_IN k210
+ID_REPLAY_CAMERA_ZOOM_OUT k211
+ID_REPLAY_FASTER k201
+ID_REPLAY_PAUSE j14 k57
+ID_REPLAY_SHOW_MARKERS k52
+ID_REPLAY_SLOWER k209
+ID_ROCKETS j8 k4
+ID_SCREENSHOT k183 k42+k183
+ID_SCREENSHOT_WO_HUD k88
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU k21 j6
+ID_SHOW_VOICE_MESSAGE_LIST k20
+ID_SHOW_VOICE_MESSAGE_LIST_SQUAD k37
+ID_SKIP_CUTSCENE k57 j12
+ID_TACTICAL_MAP j13 k50
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16 k210 m1
+ID_TOGGLE_CHAT k28+k42 k28+k54
+ID_TOGGLE_CHAT_MODE k15
+ID_TOGGLE_CHAT_TEAM k28 k156
+ID_TOGGLE_COLLIMATOR k40
+ID_TOGGLE_ENGINE k23
+ID_TOGGLE_FOLLOWING_CAMERA k39
+ID_TOGGLE_NEURAL_RENDERING k67
+ID_TOGGLE_VIEW j15 k47
+ID_TOGGLE_VIEW_GM j15
+ID_TOGGLE_VIEW_SHIP j15
+ID_TRANS_GEAR_DOWN k16 j1+j8
+ID_TRANS_GEAR_UP k18 j0+j8
+ID_TRIM k201 k20
+ID_VOICE_MESSAGE_1 k2 k79
+ID_VOICE_MESSAGE_10 k11 k82
+ID_VOICE_MESSAGE_11 k12 k74
+ID_VOICE_MESSAGE_12 k13 k78
+ID_VOICE_MESSAGE_2 k3 k80
+ID_VOICE_MESSAGE_3 k4 k81
+ID_VOICE_MESSAGE_4 k5 k75
+ID_VOICE_MESSAGE_5 k6 k76
+ID_VOICE_MESSAGE_6 k7 k77
+ID_VOICE_MESSAGE_7 k8 k71
+ID_VOICE_MESSAGE_8 k9 k72
+ID_VOICE_MESSAGE_9 k10 k73
+ID_ZOOM_TOGGLE j14 k82
+brake_left_rangeMax k48
+brake_right_rangeMax k48
+camx j1
+camx_rangeSet k211
+camy j1
+camy_rangeSet k211
+gm_camx j1
+gm_camx_rangeSet k211
+gm_camy j1
+gm_camy_rangeSet k211
+gm_steering_rangeMax k30
+gm_steering_rangeMin k32
+gm_throttle_rangeMax k17
+gm_throttle_rangeMin k31
+ship_camx j1
+ship_camx_rangeSet k211
+ship_camy j1
+ship_camy_rangeSet k211
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=2.0
+.camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.camy axisId=3 innerDeadzone=0.02
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire axisId=5 innerDeadzone=0.02
+.gm_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.gm_camy axisId=3 innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.0
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=2
+.ship_camx axisId=2 innerDeadzone=0.02 kMul=0.8
+.ship_camy axisId=3 innerDeadzone=0.02
+.ship_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.ship_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.ship_port_engine axisId=1 innerDeadzone=0.25
+.ship_star_engine axisId=1 innerDeadzone=0.25
+.ship_steering axisId=0 innerDeadzone=0.25 inverse=True
+.throttle axisId=3 innerDeadzone=0.1 mouseAxisId=2 nonlinearity=1.0 rangeMin=0.0 relative=True
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_ATGM_AIM_SENS_HELICOPTER 40
+$USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER 10
+$USEROPT_AUTOMATIC_TRANSMISSION_TANK True
+$USEROPT_GUNNER_VIEW_SENSE 80
+$USEROPT_GUNNER_VIEW_ZOOM_SENS 50
+$USEROPT_MOUSE_AIM_SENSE 25
+$USEROPT_MOUSE_SENSE 25
+$USEROPT_ZOOM_SENSE 50
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP True
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@saitek_av8r_02 base.keyboard_and_joystick
+ID_AIR_BRAKE j3
+ID_BOMBS j13
+ID_CAMERA_NEUTRAL k211 m2
+ID_CONTINUE_SETUP k57
+ID_FIRE_ADDITIONAL_GUNS j12
+ID_FIRE_CANNONS j12
+ID_FIRE_MGUNS j12
+ID_FLAPS j1
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_GEAR j0
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET k22 k15 j15
+ID_MPSTATSCREEN j4
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j14
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j5
+ID_TARGET_CAMERA k210 m1 j8
+ID_TOGGLE_ENGINE j9
+ID_TOGGLE_VIEW j2
+ID_TOGGLE_VIEW_GM k42 j2
+ID_ZOOM_TOGGLE k82 j6
+ailerons_rangeMax k205 k32
+ailerons_rangeMin k203 k30
+camx_rangeSet k211 k76 j7
+camy_rangeSet k211 k76 j7
+elevator_rangeMax k200 k17
+elevator_rangeMin k208 k31
+rudder_rangeMax k82 k18
+rudder_rangeMin k157 k16
+throttle_rangeMax k29
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.brake_left innerDeadzone=0.02
+.brake_right innerDeadzone=0.02
+.camx axisId=2 innerDeadzone=0.02 kMul=0.65 relSens=0.75
+.camy axisId=3 innerDeadzone=0.02 kMul=0.95 relSens=0.49
+.elevator axisId=1 innerDeadzone=0.02 inverse=True nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=4 innerDeadzone=0.02 kAdd=-0.8 kMul=2.0 nonlinearity=1.0
+.throttle axisId=5 innerDeadzone=0.02 kAdd=-1.0 kMul=2.0 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=2 innerDeadzone=0.02
+.turret_y axisId=3 innerDeadzone=0.02
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@saitek_evo_force base.keyboard_and_joystick
+ID_BOMBS j1
+ID_CAMERA_NEUTRAL m2
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j5
+ID_GEAR j4
+ID_LOCK_TARGET j3
+ID_MPSTATSCREEN k15 j9
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j2
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA j7
+ID_TOGGLE_VIEW j11
+ID_TOGGLE_VIEW_GM j11
+ID_ZOOM_TOGGLE k82 j6
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet j10
+camy_rangeSet j10
+turret_x_rangeSet j10
+turret_y_rangeSet j10
+.ailerons axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.brake_right innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.camx axisId=4 innerDeadzone=0.25 kAdd=-0.2 kMul=2.0 relSens=0.64 relative=True
+.camy axisId=5 innerDeadzone=0.25 kMul=1.1 relSens=0.64 relative=True
+.elevator axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=3 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.0 inverse=True kMul=1.1 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.25 kAdd=-0.1 kMul=2.0 relSens=0.64 relative=True
+.turret_y axisId=5 innerDeadzone=0.25 kMul=1.1 relSens=0.64 relative=True
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@saitek_x52 base.keyboard_and_joystick
+ID_AIR_BRAKE j11
+ID_BOMBS k57 j2
+ID_CAMERA_BOMBVIEW j16
+ID_CAMERA_FPS j17
+ID_CAMERA_GUNNER j18
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j15
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j14
+ID_FIRE_CANNONS j14
+ID_FIRE_MGUNS j0 j14
+ID_FLAPS_DOWN k27 j21
+ID_FLAPS_UP k26 j19
+ID_GEAR j8
+ID_HELICOPTER_TRIM k201 k20 j22
+ID_HELICOPTER_TRIM_RESET j20
+ID_LOCK_TARGET m2 k45 j4
+ID_MPSTATSCREEN k15 j12
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j1
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j13
+ID_TARGET_CAMERA m1 j5
+ID_TOGGLE_ENGINE j9
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j22
+ID_TRIM_RESET j20
+ID_ZOOM_TOGGLE k82
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j3
+camy_rangeSet k211 k76 j3
+turret_x_rangeSet j3
+turret_y_rangeSet j3
+.ailerons axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=7 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.camy axisId=8 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.elevator axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture axisId=5 innerDeadzone=0.0
+.prop_pitch axisId=4 innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=2 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=6 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.trim_elevator innerDeadzone=0.0 kMul=0.5 relSens=0.01
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=7 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=8 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=3 innerDeadzone=0.0 kMul=1.1
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@saitek_x52_pro base.keyboard_and_joystick
+ID_AEROBATICS_SMOKE j20
+ID_AIR_BRAKE j5+j26
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS j1
+ID_CAMERA_BOMBVIEW j15
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_COMPLEX_ENGINE j33
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j3 j14
+ID_FIRE_CANNONS j14 j3
+ID_FIRE_MGUNS j0 j14
+ID_FLAPS_DOWN k27 j26
+ID_FLAPS_UP k26 j24
+ID_GEAR j8
+ID_KILLSTREAK_WHEEL_MENU k6
+ID_LOCK_TARGET k45 j0
+ID_MPSTATSCREEN k15 j22
+ID_NEXT_TARGET j20
+ID_PREV_TARGET j22
+ID_PTT j6
+ID_RELOAD_GUNS k22 j3
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j2
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j21
+ID_TARGET_CAMERA m1 j5
+ID_TOGGLE_COCKPIT_DOOR j10
+ID_TOGGLE_COCKPIT_LIGHTS j11
+ID_TOGGLE_ENGINE j32
+ID_TOGGLE_VIEW j30
+ID_TOGGLE_VIEW_GM k42
+ID_ZOOM_TOGGLE k82 j4+j5
+brake_left_rangeMax j7
+brake_right_rangeMax j7
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet j4
+camy_rangeSet j4
+mixture_rangeMax j34
+mixture_rangeMin j35
+mixture_rangeSet j31
+radiator_rangeMax j36
+radiator_rangeMin j37
+trim_elevator_rangeMax j17
+trim_elevator_rangeMin j16
+trim_elevator_rangeSet j18
+turret_x_rangeSet j4
+turret_y_rangeSet j4
+zoom_rangeMax j25
+zoom_rangeMin j23
+.ailerons axisId=1 innerDeadzone=0.02 nonlinearity=0.3
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=7 innerDeadzone=0.25 kMul=1.1 relSens=0.64 relative=True
+.camy axisId=8 innerDeadzone=0.0 kMul=1.1 mouseAxisId=3 relSens=0.64 relative=True
+.elevator axisId=0 innerDeadzone=0.02 nonlinearity=0.3
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.0 relative=True
+.prop_pitch axisId=3 innerDeadzone=0.0
+.radiator innerDeadzone=0.0 relative=True
+.rudder axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.throttle axisId=6 innerDeadzone=0.0 inverse=True kMul=1.1 rangeMin=0.0
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons axisId=4 innerDeadzone=0.11 nonlinearity=1.3 relSens=0.01
+.trim_elevator innerDeadzone=0.0 relSens=0.25 relative=True
+.trim_rudder axisId=5 innerDeadzone=0.055 nonlinearity=1.3
+.turret_x axisId=7 innerDeadzone=0.25 kMul=1.1 relSens=0.64 relative=True
+.turret_y axisId=8 innerDeadzone=0.25 kMul=1.1 relSens=0.64 relative=True
+.zoom innerDeadzone=0.0 kMul=1.38 relative=True
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@saitek_x55 base.keyboard_and_joystick
+ID_AEROBATICS_SMOKE j7 j39
+ID_AIR_BRAKE j24
+ID_BAILOUT j38
+ID_BOMBS k57 m3
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CONTINUE j12
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j3
+ID_FIRE_CANNONS j3
+ID_FIRE_MGUNS j0
+ID_FLAPS_DOWN k27 j49
+ID_FLAPS_UP k26 j48
+ID_FLIGHTMENU j4
+ID_GEAR j25
+ID_HELICOPTER_TRIM k201 k20 j32
+ID_HELICOPTER_TRIM_RESET j33
+ID_IGNITE_BOOSTERS j10
+ID_LOCK_TARGET m2 k45
+ID_MAGNETO_DECREASE j29
+ID_MAGNETO_INCREASE j28
+ID_MPSTATSCREEN k15
+ID_PROP_PITCH_AUTO j30
+ID_RADIATOR_AUTO j26
+ID_RELOAD_GUNS k21 j11
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 m4 j4
+ID_SCHRAEGE_MUSIK j13
+ID_SUPERCHARGER j27
+ID_TACTICAL_MAP j9
+ID_TARGET_CAMERA m1
+ID_TOGGLE_COLLIMATOR j2
+ID_TOGGLE_ENGINE j21
+ID_TOGGLE_PROP_FEATHERING j31
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j32
+ID_TRIM_RESET j33
+ID_ZOOM_TOGGLE k82 k1
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+brake_left_rangeMax j12
+brake_right_rangeMax j12
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeMax k73 k81 j18
+camx_rangeMin k71 k79 j20
+camx_rangeSet k76 k211 j1
+camy_rangeMax k71 k73 j17
+camy_rangeMin k79 k81 j19
+camy_rangeSet k76 k211 j1
+elevator_rangeMax k31 k208
+elevator_rangeMin k17 k200
+mixture_rangeMax j22
+mixture_rangeMin j23
+mixture_rangeSet j22+j23
+rudder_rangeMax k18
+rudder_rangeMin k16
+throttle_rangeMax k42 k78 k13
+throttle_rangeMin k29 k74 k12
+trim_elevator_rangeMax j50
+trim_elevator_rangeMin j51
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+zoom_rangeMax j6
+zoom_rangeMin j8
+zoom_rangeSet j1
+.ailerons axisId=1 innerDeadzone=0.0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx innerDeadzone=0.0 relStep=0.3 relative=True
+.camy innerDeadzone=0.0 mouseAxisId=3 relStep=0.3 relative=True
+.elevator axisId=0 innerDeadzone=0.0 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.0 kMul=0.2 relStep=0.1 relative=True
+.prop_pitch axisId=9 innerDeadzone=0.0
+.radiator axisId=10 innerDeadzone=0.0
+.rudder axisId=2 innerDeadzone=0.0 nonlinearity=1.0
+.throttle axisId=6 innerDeadzone=0.02 inverse=True mouseAxisId=2 rangeMin=0.0
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons axisId=7 innerDeadzone=0.1 relSens=0.16 relative=True
+.trim_elevator innerDeadzone=0.01 relSens=0.16 relative=True
+.trim_rudder axisId=8 innerDeadzone=0.1 relSens=0.16 relative=True
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0 relStep=0.3 relative=True
+$holdThrottleForWEP False
+$isExchangeSticksAvailable False
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput False
+$mouseJoystick False
+$trackIrAsHeadInTPS False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage False
+$useJoystickOnMouseAim False
+$useJoystickOnTankMouseAim False
+$useMouseAim False
+$useMouseForVoiceMessage False
+@speedlink_blackwidow base.keyboard_and_joystick
+ID_BOMBS j2
+ID_CAMERA_NEUTRAL k211 m2
+ID_CONTINUE_SETUP k57
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0 j0
+ID_FIRE_MGUNS j0
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_GEAR j6
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET k22 k15 j1
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j3
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j7
+ID_TARGET_CAMERA k210 m1 j4
+ID_TOGGLE_VIEW_GM k42
+ID_ZOOM_TOGGLE k82 j5
+ailerons_rangeMax k205 k32
+ailerons_rangeMin k203 k30
+camx_rangeSet k211 k76
+camy_rangeSet k211 k76
+elevator_rangeMax k200 k17
+elevator_rangeMin k208 k31
+rudder_rangeMax k82 k18
+rudder_rangeMin k157 k16
+throttle_rangeMax k29
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=3 innerDeadzone=0.02 nonlinearity=1.0
+.brake_left innerDeadzone=0.02
+.brake_right innerDeadzone=0.02
+.camx axisId=4 innerDeadzone=0.02 kMul=0.65 relSens=0.75
+.camy axisId=5 innerDeadzone=0.0 kMul=0.95 relSens=0.01
+.elevator axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.throttle axisId=1 innerDeadzone=0.02 inverse=True mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.0 relSens=0.01
+.turret_y axisId=5 innerDeadzone=0.02
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP True
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@speedlink_darktornado speedlink_blackWidow
+ID_CONTINUE k57
+ID_FIRE_ADDITIONAL_GUNS k3 m0 j1
+ID_FIRE_CANNONS k3 m0 j1
+ID_FLAPS k33 j4
+ID_GEAR k34 j5
+ID_LOCK_TARGET k22 k15
+ID_PTT k157
+ID_SCREENSHOT k42+k183
+ID_TARGET_CAMERA k210 m1
+ID_ZOOM_TOGGLE k44 k82 j6
+.ailerons axisId=1
+.elevator axisId=0
+.rudder axisId=-1
+.ship_sight_distance relative=True
+.throttle axisId=2
+@thrustmaster_cougar base.keyboard_and_joystick
+ID_AIR_BRAKE j11
+ID_BOMBS k57 j10
+ID_CAMERA_BOMBVIEW j7
+ID_CAMERA_FPS j8
+ID_CAMERA_GUNNER j9
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j6
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j5
+ID_FIRE_CANNONS j5
+ID_FIRE_MGUNS j0 j5
+ID_FLAPS_DOWN k27 j17
+ID_FLAPS_UP k26 j15
+ID_GEAR j13
+ID_HELICOPTER_TRIM k201 k20 j14
+ID_HELICOPTER_TRIM_RESET j16
+ID_LOCK_TARGET m2 k45 j4
+ID_MPSTATSCREEN k15 j19
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j12
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j20
+ID_TARGET_CAMERA m1 j3
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j14
+ID_TRIM_RESET j16
+ID_ZOOM_TOGGLE k82 j2
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j1
+camy_rangeSet k211 k76 j1
+rudder_rangeMax k18
+rudder_rangeMin k16
+turret_x_rangeSet j1
+turret_y_rangeSet j1
+.ailerons axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=8 innerDeadzone=0.25 kMul=0.65 relSens=0.75
+.camy axisId=9 innerDeadzone=0.25 kMul=0.95 relSens=0.75
+.elevator axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture axisId=3 innerDeadzone=0.0 inverse=True kAdd=0.1 kMul=1.2
+.prop_pitch axisId=4 innerDeadzone=0.0 kMul=1.1
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=8 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=9 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@thrustmaster_hotas4 base.gamepad_simulator
+ID_ACTION_BAR_ITEM_1 j0
+ID_ACTION_BAR_ITEM_2 j3
+ID_ACTION_BAR_ITEM_3 j1
+ID_ACTION_BAR_ITEM_4 j2
+ID_ACTION_BAR_ITEM_6 j12
+ID_AIR_BRAKE j2
+ID_ARTILLERY_CANCEL j13
+ID_BOMBS j36
+ID_CHANGE_ARTILLERY_TARGETING_MODE j15
+ID_CONTINUE j12
+ID_CONTINUE_SETUP j12 j40
+ID_FIRE_ADDITIONAL_GUNS j17 j37
+ID_FIRE_CANNONS j17 j37
+ID_FIRE_GM m0 j17
+ID_FIRE_GM_MACHINE_GUN m0 j17
+ID_FIRE_GM_SPECIAL_GUN j8
+ID_FIRE_MGUNS j17 j37
+ID_FLAPS j3
+ID_FLAPS_DOWN j35+j42
+ID_FLAPS_UP j35+j40
+ID_FLIGHTMENU_SETUP j4 j32
+ID_GEAR j0 j35+j41
+ID_KILLSTREAK_WHEEL_MENU j9
+ID_LOCK_TARGET j12 j40
+ID_MPSTATSCREEN j5 j44
+ID_RELOAD_GUNS j7
+ID_REPAIR_TANK j12
+ID_REPLAY_PAUSE j14
+ID_ROCKETS j34
+ID_SHOOT_ARTILLERY j12
+ID_SHOW_MULTIFUNC_WHEEL_MENU j6
+ID_SKIP_CUTSCENE j12 j40
+ID_TACTICAL_MAP j13 j45
+ID_TARGETING_HOLD_GM j16
+ID_TARGET_CAMERA j16 j41
+ID_TOGGLE_VIEW j15 j43
+ID_TOGGLE_VIEW_GM j15
+ID_TRANS_GEAR_DOWN j1+j8
+ID_TRANS_GEAR_UP j0+j8
+ID_ZOOM_TOGGLE j14 j42
+camx_rangeMax j31
+camx_rangeMin j30
+camx_rangeSet j35
+camy_rangeMax j28
+camy_rangeMin j29
+camy_rangeSet j35
+turret_x_rangeMax j31
+turret_x_rangeMin j30
+turret_y_rangeMax j29
+turret_y_rangeMin j28
+.ailerons axisId=10 innerDeadzone=0.02 nonlinearity=1.0
+.camx innerDeadzone=0.0 relSens=0.25 relative=True
+.camy innerDeadzone=0.0 relSens=0.25 relative=True
+.decal_move_x axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.decal_move_y axisId=1 innerDeadzone=0.25
+.elevator axisId=11 innerDeadzone=0.0 relSens=0.01
+.fire innerDeadzone=0.02
+.gm_mouse_aim_x axisId=2 innerDeadzone=0.01 nonlinearity=1.0
+.gm_mouse_aim_y axisId=3 innerDeadzone=0.01 nonlinearity=1.0
+.gm_steering axisId=0 innerDeadzone=0.25 inverse=True
+.gm_throttle axisId=1 innerDeadzone=0.25
+.gm_turret_x axisId=2 innerDeadzone=0.02 kMul=0.02
+.gm_turret_y axisId=3 innerDeadzone=0.02 inverse=True kMul=0.02
+.hangar_camera_x axisId=2 innerDeadzone=0.02 kMul=0.8
+.hangar_camera_y axisId=3 innerDeadzone=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.02
+.mouse_aim_x innerDeadzone=0.01 nonlinearity=1.0
+.mouse_aim_y innerDeadzone=0.01 nonlinearity=1.0
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=12 relSens=0.01
+.target_camera innerDeadzone=0.02
+.throttle axisId=13 innerDeadzone=0.0 inverse=True rangeMin=0.0 relSens=0.01
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.02 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.02 relSens=0.2 relative=True
+.turret_x innerDeadzone=0.02 kMul=0.2 relSens=0.04 relStep=0.1
+.turret_y innerDeadzone=0.02 kMul=0.2
+.zoom innerDeadzone=0.02 nonlinearity=2.0
+$USEROPT_INVERTY False
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 2.0
+$holdThrottleForWEP False
+$isExchangeSticksAvailable True
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput True
+$mouseJoystick False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage True
+$useJoystickOnTankMouseAim True
+@thrustmaster_hotas4_pc base.keyboard_and_joystick
+ID_ARTILLERY_CANCEL k1
+ID_BOMBS m3 j1
+ID_CAMERA_FOLLOW_OBJECT k22
+ID_CAMERA_NEUTRAL k46 k83
+ID_CHANGE_ARTILLERY_TARGETING_MODE m2
+ID_CONTINUE j12
+ID_CONTINUE_SETUP k57
+ID_DUMP_FPS_LOG k87
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS_DOWN k27 j2+j4
+ID_FLAPS_UP k26 j2+j5
+ID_FLIGHTMENU_SETUP j11
+ID_GEAR j2+j6
+ID_HELICOPTER_TRIM k201 k20
+ID_KILLSTREAK_WHEEL_MENU k6
+ID_LOCK_TARGET m2 k45 j5
+ID_MPSTATSCREEN k15 j9
+ID_RELOAD_GUNS k19
+ID_REPAIR_TANK k33
+ID_ROCKETS m4 j3
+ID_SHOW_MOUSE_CURSOR k56
+ID_TACTICAL_MAP j8
+ID_TARGET_CAMERA m1 j6
+ID_TOGGLE_VIEW j7
+ID_TOGGLE_VIEW_GM k42
+ID_ZOOM_HOLD_GM m1
+ID_ZOOM_TOGGLE j4
+ailerons_rangeMax k32 k205
+ailerons_rangeMin k30 k203
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet j2
+camy_rangeSet j2
+elevator_rangeMax k31 k208
+elevator_rangeMin k17 k200
+rudder_rangeMax k18
+rudder_rangeMin k16
+throttle_rangeMax k42 k78 k13
+throttle_rangeMin k29 k74 k12
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=1 innerDeadzone=0.0 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=8 innerDeadzone=0.02 relSens=0.64 relStep=0.25 relative=True
+.camy axisId=9 innerDeadzone=0.02 mouseAxisId=2 relSens=0.49 relStep=0.16 relative=True
+.elevator axisId=0 innerDeadzone=0.0 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_steering innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.head_pos_x rangeMin=0.0 relative=True
+.head_pos_y relative=True
+.head_pos_z relative=True
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=2 innerDeadzone=0.0 nonlinearity=1.0
+.throttle axisId=7 innerDeadzone=0.02 inverse=True rangeMin=0.0
+.tracker_camx innerDeadzone=0.0 relSens=0.01
+.tracker_camy innerDeadzone=0.0 inverse=True relSens=0.01
+.trim_ailerons innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_elevator innerDeadzone=0.0 relSens=0.2 relative=True
+.trim_rudder innerDeadzone=0.0 relSens=0.2 relative=True
+.turret_x innerDeadzone=0.02
+.turret_y innerDeadzone=0.02
+.zoom innerDeadzone=0.0 relative=True
+$holdThrottleForWEP False
+$isExchangeSticksAvailable False
+$isHatViewMouse True
+$isMouseLookHold True
+$isXInput False
+$mouseJoystick False
+$trackIrAsHeadInTPS False
+$trackIrZoom True
+$useJoystickMouseForVoiceMessage False
+$useJoystickOnMouseAim True
+$useJoystickOnTankMouseAim False
+$useMouseForVoiceMessage False
+@thrustmaster_hotas4_pc_pedals thrustmaster_hotas4_PC
+.brake_left axisId=4 innerDeadzone=0.1
+.brake_right axisId=5 innerDeadzone=0.1
+.rudder axisId=3 innerDeadzone=0.0 nonlinearity=1.0
+@thrustmaster_hotas4_pedals thrustmaster_hotas4
+.brake_left axisId=16 rangeMin=0.0
+.brake_right axisId=17 rangeMin=0.0
+.rudder axisId=15 relSens=0.01
+@thrustmaster_hotasx base.keyboard_and_joystick
+ID_BOMBS k57 j3
+ID_CAMERA_NEUTRAL k46 k83
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j9
+ID_FLAPS_DOWN k27
+ID_FLAPS_UP k26
+ID_GEAR j8
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET m2 k45 j7
+ID_MPSTATSCREEN k15 j11
+ID_RELOAD_GUNS k21
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j2
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j10
+ID_TARGET_CAMERA m1 j5
+ID_TOGGLE_VIEW j4
+ID_TOGGLE_VIEW_GM k42 j4
+ID_ZOOM_TOGGLE k82 j6
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j1
+camy_rangeSet k211 k76 j1
+turret_x_rangeSet j1
+turret_y_rangeSet j1
+.ailerons axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=5 innerDeadzone=0.1 kMul=0.65 relSens=0.75
+.camy axisId=6 innerDeadzone=0.1 kMul=0.95 relSens=0.75
+.elevator axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0
+.prop_pitch innerDeadzone=0.0
+.radiator innerDeadzone=0.0
+.rudder axisId=3 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.throttle axisId=4 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=5 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=6 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom innerDeadzone=0.0
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@thrustmaster_stickx base.keyboard_and_joystick
+ID_BOMBS j1
+ID_CAMERA_NEUTRAL k211 m2
+ID_CONTINUE_SETUP k57
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j7
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_GEAR j6
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET k22 k15 j2
+ID_MPSTATSCREEN j11
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j3
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j10
+ID_TARGET_CAMERA k210 m1 j8
+ID_TOGGLE_VIEW j5
+ID_TOGGLE_VIEW_GM k42 j5
+ID_ZOOM_TOGGLE k82 j9
+ailerons_rangeMax k205 k32
+ailerons_rangeMin k203 k30
+camx_rangeSet j4
+camy_rangeSet j4
+elevator_rangeMax k208 k31
+elevator_rangeMin k200 k17
+rudder_rangeMax k82 k18
+rudder_rangeMin k157 k16
+throttle_rangeMax k29
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=3 innerDeadzone=0.02 nonlinearity=1.0
+.brake_left innerDeadzone=0.02
+.brake_right innerDeadzone=0.02
+.camx axisId=4 innerDeadzone=0.02 kMul=0.7 relSens=0.64
+.camy axisId=5 innerDeadzone=0.02 kMul=0.9 relSens=0.49
+.decal_move_x axisId=3
+.decal_move_y axisId=2
+.elevator axisId=2 innerDeadzone=0.02 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.hangar_camera_x axisId=3
+.hangar_camera_y axisId=2
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=1 innerDeadzone=0.02 nonlinearity=1.0
+.throttle axisId=0 innerDeadzone=0.02 inverse=True mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.02
+.turret_y axisId=5 innerDeadzone=0.02
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@thrustmaster_t16000m base.keyboard_and_joystick
+ID_AIR_BRAKE j15
+ID_BOMBS j1
+ID_CAMERA_NEUTRAL k211 m2
+ID_CONTINUE_SETUP k57
+ID_FIRE_ADDITIONAL_GUNS j0
+ID_FIRE_CANNONS j0
+ID_FIRE_MGUNS j0
+ID_FLAPS j4
+ID_FLAPS_DOWN k45
+ID_FLAPS_UP k46
+ID_GEAR j9
+ID_HELICOPTER_TRIM k201 k20
+ID_LOCK_TARGET k22 k15 j6
+ID_MPSTATSCREEN j14
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS j2
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j13
+ID_TARGET_CAMERA k210 m1 j7
+ID_TOGGLE_ENGINE j12
+ID_TOGGLE_VIEW j5
+ID_TOGGLE_VIEW_GM k42 j5
+ID_ZOOM_TOGGLE k82 j8
+ailerons_rangeMax k205 k32
+ailerons_rangeMin k203 k30
+camx_rangeSet j3
+camy_rangeSet j3
+elevator_rangeMax k200 k17
+elevator_rangeMin k208 k31
+rudder_rangeMax k82 k18
+rudder_rangeMin k157 k16
+throttle_rangeMax k29
+turret_x_rangeMax k205
+turret_x_rangeMin k203
+turret_y_rangeMax k208
+turret_y_rangeMin k200
+.ailerons axisId=0 innerDeadzone=0.02 nonlinearity=1.0
+.brake_left innerDeadzone=0.02
+.brake_right innerDeadzone=0.02
+.camx axisId=4 innerDeadzone=0.02 kMul=0.65 relSens=0.75
+.camy axisId=5 innerDeadzone=0.02 kMul=0.95 relSens=0.49
+.elevator axisId=1 innerDeadzone=0.02 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.02
+.prop_pitch innerDeadzone=0.02
+.radiator innerDeadzone=0.02
+.rudder axisId=3 innerDeadzone=0.02 nonlinearity=1.0
+.throttle axisId=2 innerDeadzone=0.02 inverse=True mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.02
+.trim_elevator innerDeadzone=0.02
+.trim_rudder innerDeadzone=0.02
+.turret_x axisId=4 innerDeadzone=0.02
+.turret_y axisId=5 innerDeadzone=0.02
+.zoom innerDeadzone=0.02
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True
+@thrustmaster_warthog base.keyboard_and_joystick
+ID_AIR_BRAKE j11
+ID_BOMBS k57 j12
+ID_CAMERA_BOMBVIEW j7
+ID_CAMERA_FPS j8
+ID_CAMERA_GUNNER j9
+ID_CAMERA_NEUTRAL k46 k83
+ID_CAMERA_TPS j6
+ID_CONTINUE_SETUP k19
+ID_FIRE_ADDITIONAL_GUNS j5
+ID_FIRE_CANNONS j5
+ID_FIRE_MGUNS j0 j5
+ID_FLAPS_DOWN k27 j17
+ID_FLAPS_UP k26 j15
+ID_GEAR j13
+ID_HELICOPTER_TRIM k201 k20 j14
+ID_HELICOPTER_TRIM_RESET j16
+ID_LOCK_TARGET m2 k45 j4
+ID_MPSTATSCREEN k15 j57
+ID_RELOAD_GUNS k22
+ID_REPAIR_TANK k22
+ID_ROCKETS k19 j10
+ID_SKIP_CUTSCENE j1
+ID_TACTICAL_MAP j55
+ID_TARGET_CAMERA m1 j3
+ID_TOGGLE_ENGINE j37
+ID_TOGGLE_VIEW_GM k42
+ID_TRIM j14
+ID_TRIM_RESET j16
+ID_ZOOM_TOGGLE k82 j2
+cam_fwd_rangeMax k17 k42
+cam_fwd_rangeMin k31 k29
+cam_strafe_rangeMax k32
+cam_strafe_rangeMin k30
+cam_vert_rangeMax k18
+cam_vert_rangeMin k16
+camx_rangeSet k211 k76 j1
+camy_rangeSet k211 k76 j1
+mixture_rangeMax j26
+mixture_rangeMin j28
+prop_pitch_rangeMax j25
+prop_pitch_rangeMin j27
+rudder_rangeMax k18
+rudder_rangeMin k16
+turret_x_rangeSet j1
+turret_y_rangeSet j1
+.ailerons axisId=1 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.brake_left innerDeadzone=0.1
+.brake_right innerDeadzone=0.1
+.camx axisId=2 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.camy axisId=3 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.elevator axisId=0 innerDeadzone=0.02 kMul=1.1 nonlinearity=1.0
+.fire innerDeadzone=0.02
+.gm_throttle innerDeadzone=0.02
+.gm_turret_x innerDeadzone=0.02 kMul=0.02
+.gm_turret_y innerDeadzone=0.02 kMul=0.02
+.mixture innerDeadzone=0.0 relative=True
+.prop_pitch innerDeadzone=0.0 relative=True
+.radiator innerDeadzone=0.0
+.rudder innerDeadzone=0.0 nonlinearity=1.0
+.throttle axisId=7 innerDeadzone=0.0 inverse=True kMul=1.1 mouseAxisId=2 rangeMin=0.0
+.trim_ailerons innerDeadzone=0.0
+.trim_elevator innerDeadzone=0.0
+.trim_rudder innerDeadzone=0.0
+.turret_x axisId=2 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.turret_y axisId=3 innerDeadzone=0.25 kMul=1.1 relSens=0.75 relative=True
+.zoom axisId=6 innerDeadzone=0.0 inverse=True kMul=1.1
+$cameraMouseSpeed 4.0
+$cameraSmooth 0.0
+$cameraSpeed 1.13
+$holdThrottleForWEP False
+$isHatViewMouse True
+$isMouseLookHold True
+$trackIrZoom True

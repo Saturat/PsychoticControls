@@ -1,0 +1,148 @@
+@heli|Вертолёт|Helicopter
+#Режим управления|Control mode
+ID_TOGGLE_INSTRUCTOR_HELICOPTER|Сменить режим управления|Switch control mode|Переключает между прицеливанием мышью и прямым управлением ручкой. Роль мыши и инструктор задаются общими настройками в разделе «Самолёт».|Switches between mouse aim and direct stick control. The mouse role and the instructor are shared settings in the Plane section.
+ID_CONTROL_MODE_HELICOPTER|Режим висения|Hover mode|Вертолёт сам держится на месте и на высоте, а ручка смещает его в стороны. Удобно для стрельбы ракетами из-за укрытия.|The helicopter holds position and height by itself while the stick moves it sideways. Handy for launching missiles from behind cover.
+ID_FBW_MODE_HELICOPTER|Режим системы устойчивости|Stability system mode|Переключает автоматику устойчивости (SAS): демпфирование, удержание положения или выключено. В симуляторных боях без неё вертолёт очень вёрткий.|Cycles the stability system (SAS): damping, attitude hold or off. Without it the helicopter is very twitchy in simulator battles.
+ID_MANEUVERABILITY_MODE_HELICOPTER=ID_MANEUVERABILITY_MODE
+ID_MOUSE_AIM_OVERRIDE_ROLL_HELICOPTER|Ручной крен при прицеливании мышью|Manual roll with mouse aim|Пока держите кнопку, креном управляете вы, а не прицеливание мышью. Помогает смещаться боком, не уводя нос.|While held, you control the roll instead of mouse aim. Helps to slide sideways with the nose on target.
+#Полёт|Flight
+.helicopter_collective|Общий шаг|Collective|Выше/Ниже|Up/Down|Подъёмная сила винта: главный рычаг высоты и скорости. Около 60-70 % вертолёт висит, больше поднимается.|Rotor lift, the main lever of height and speed. Around 60-70% the helicopter hovers, above that it climbs.
+.helicopter_cyclic_roll|Крен|Roll|Крен вправо/Крен влево|Roll right/Roll left|Наклон винта вбок: вертолёт смещается и поворачивает в сторону наклона.|Tilts the rotor sideways: the helicopter slides and turns that way.
+.helicopter_cyclic_pitch|Тангаж|Pitch|Нос вверх/Нос вниз|Nose up/Nose down|Наклон винта вперёд и назад. Нос вниз разгоняет, нос вверх тормозит и поднимает.|Tilts the rotor forward and back. Nose down accelerates, nose up brakes and climbs.
+.helicopter_pedals|Рыскание|Yaw|Поворот вправо/Поворот влево|Turn right/Turn left|Поворот на месте хвостовым винтом. На скорости работает слабее.|Turns on the spot with the tail rotor. Weaker at speed.
+=helicopterCyclicRollMultiplier|Чувствительность крена|Roll sensitivity|r 0 1 .01 100 % 1|Как быстро вертолёт накреняется от клавиш и мыши.|How fast the helicopter rolls with keys and mouse.
+=helicopterCyclicPitchMultiplier|Чувствительность тангажа|Pitch sensitivity|r 0 1 .01 100 % 1|Как быстро вертолёт наклоняет нос от клавиш и мыши.|How fast the helicopter pitches with keys and mouse.
+=helicopterPedalsMultiplier|Чувствительность рыскания|Yaw sensitivity|r 0 1 .01 100 % 1|Как быстро вертолёт поворачивается от клавиш и мыши.|How fast the helicopter yaws with keys and mouse.
+.helicopter_climb|Высота в режиме висения|Hover height|Выше/Ниже|Higher/Lower|Подъём и снижение, когда включён режим висения. Общий шаг в это время держит автоматика.|Climb and descent in hover mode, while automation holds the collective.
+.helicopter_buoyancy=.buoyancy
+=invertYHelicopter|Инверсия по вертикали|Invert vertical|b no p=USEROPT_INVERTY_HELICOPTER|Меняет местами «вверх» и «вниз» при управлении вертолётом мышью и стиком.|Swaps up and down when flying a helicopter with the mouse or stick.
+=invertYHelicopterGunner|Инверсия в камере стрелка|Invert in gunner view|b no p=USEROPT_INVERTY_HELICOPTER_GUNNER|Меняет местами «вверх» и «вниз» в камере стрелка-оператора.|Swaps up and down in the gunner camera.
+#Оружие|Weapons
+ID_FIRE_MGUNS_HELICOPTER=ID_FIRE_MGUNS
+ID_FIRE_CANNONS_HELICOPTER=ID_FIRE_CANNONS
+ID_FIRE_ADDITIONAL_GUNS_HELICOPTER=ID_FIRE_ADDITIONAL_GUNS
+.helicopter_fire=.fire
+ID_FIRE_PRIMARY_HELICOPTER=ID_FIRE_PRIMARY
+ID_FIRE_SECONDARY_HELICOPTER=ID_FIRE_SECONDARY
+ID_SWITCH_SHOOTING_CYCLE_PRIMARY_HELICOPTER=ID_SWITCH_SHOOTING_CYCLE_PRIMARY
+ID_SWITCH_SHOOTING_CYCLE_SECONDARY_HELICOPTER=ID_SWITCH_SHOOTING_CYCLE_SECONDARY
+ID_EXIT_SHOOTING_CYCLE_MODE_HELICOPTER=ID_EXIT_SHOOTING_CYCLE_MODE
+ID_RESIZE_SECONDARY_WEAPON_SERIES_HELICOPTER=ID_RESIZE_SECONDARY_WEAPON_SERIES
+ID_ATGM_HELICOPTER|Пуск ракеты «воздух-земля»|Fire air-to-ground missile|Пускает противотанковую ракету. Ракету с лазерным или командным наведением ведите прицелом до попадания, самонаводящейся нужен захват до пуска.|Launches an anti-tank missile. Laser or command guided ones must be guided with the sight until impact, homing ones need a lock first.
+ID_AAM_HELICOPTER=ID_AAM
+ID_ROCKETS_HELICOPTER=ID_ROCKETS
+ID_ROCKETS_SERIES_HELICOPTER=ID_ROCKETS_SERIES
+ID_BOMBS_HELICOPTER=ID_BOMBS
+ID_BOMBS_SERIES_HELICOPTER=ID_BOMBS_SERIES
+ID_GUIDED_BOMBS_HELICOPTER=ID_GUIDED_BOMBS
+ID_JETTISON_SECONDARY_HELICOPTER=ID_JETTISON_SECONDARY
+ID_WEAPON_LOCK_HELICOPTER=ID_WEAPON_LOCK
+ID_AGM_LOCK_HELICOPTER=ID_AGM_LOCK
+ID_GUIDED_BOMBS_LOCK_HELICOPTER=ID_GUIDED_BOMBS_LOCK
+ID_TOGGLE_LOCK_SHELL_FPV_HELICOPTER=ID_TOGGLE_LOCK_SHELL_FPV
+ID_TOGGLE_BOMBS_AUTO_RELEASE_HELICOPTER=ID_TOGGLE_BOMBS_AUTO_RELEASE
+ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER=ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER
+ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER=ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER
+ID_SWITCH_COCKPIT_SIGHT_MODE_HELICOPTER=ID_SWITCH_COCKPIT_SIGHT_MODE
+ID_CHANGE_SHOT_FREQ_HELICOPTER|Темп стрельбы|Rate of fire|Переключает высокий и низкий темп стрельбы пушки. Низкий экономит снаряды и точнее вдаль.|Switches the cannon between high and low rate of fire. Low saves ammunition and is steadier at range.
+ID_TOGGLE_LASER_DESIGNATOR_HELICOPTER=ID_TOGGLE_LASER_DESIGNATOR
+.helicopter_atgm_aim_x|Наведение ракеты по горизонтали|Missile guidance: horizontal|Правее/Левее|Right/Left|Управление ракетой в полёте стиком или клавишами, если мышь занята.|Steers the missile in flight with a stick or keys when the mouse is busy.
+.helicopter_atgm_aim_y|Наведение ракеты по вертикали|Missile guidance: vertical|Выше/Ниже|Up/Down|Управление ракетой в полёте вверх и вниз.|Steers the missile up and down in flight.
+=atgmAimSensHelicopter|Чувствительность наведения ракеты|Missile guidance sensitivity|r 0 1 .01 100 % 1 p=USEROPT_ATGM_AIM_SENS_HELICOPTER*100|Скорость движения прицела при наведении ракеты без увеличения.|Sight speed while guiding a missile without zoom.
+=atgmAimZoomSensHelicopter|Чувствительность ракеты при зуме|Missile sensitivity when zoomed|r 0 1 .01 100 % 1 p=USEROPT_ATGM_AIM_ZOOM_SENS_HELICOPTER*100|То же при максимальном увеличении. Меньшее значение помогает удержать марку на далёкой цели.|The same at maximum zoom. A lower value helps to hold the mark on a distant target.
+#Защита|Defense
+ID_FLARES_HELICOPTER=ID_FLARES
+ID_FLARES_SERIES_HELICOPTER|Серия ловушек|Countermeasure series|Выпускает подряд несколько ловушек за одно нажатие. Надёжнее одиночных, если ракета уже близко.|Releases several countermeasures per press. More reliable than single ones when the missile is close.
+ID_COUNTERMEASURE_FLARES_HELICOPTER=ID_COUNTERMEASURES_FLARES
+ID_COUNTERMEASURE_CHAFF_HELICOPTER=ID_COUNTERMEASURES_CHAFF
+ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER=ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE
+ID_TOGGLE_PERIODIC_FLARES_HELICOPTER=ID_TOGGLE_PERIODIC_FLARES
+ID_TOGGLE_MLWS_FLARES_SLAVING_HELICOPTER=ID_TOGGLE_MLWS_FLARES_SLAVING
+ID_IRCM_SWITCH_HELICOPTER=ID_IRCM_SWITCH_PLANE
+#Прицел и камеры|Sight and cameras
+ID_LOCK_TARGETING_AT_POINT_HELICOPTER|Стабилизация прицела|Sight stabilization|Закрепляет камеру прицела на точке или цели. Повторное нажатие на технике обычно берёт её на автоматическое сопровождение, если машина это умеет.|Fixes the sight camera on a point or target. Pressing again on a vehicle usually starts automatic tracking if the helicopter supports it.
+ID_UNLOCK_TARGETING_AT_POINT_HELICOPTER=ID_UNLOCK_TARGETING
+ID_TOGGLE_VIEW_HELICOPTER=ID_TOGGLE_VIEW
+ID_CAMERA_FPS_HELICOPTER=ID_CAMERA_FPS
+ID_CAMERA_TPS_HELICOPTER=ID_CAMERA_TPS
+ID_CAMERA_VIRTUAL_FPS_HELICOPTER=ID_CAMERA_VIRTUAL_FPS
+ID_CAMERA_VIRTUAL_TARGET_FPS_HELICOPTER|Камера ракет|Missile gunner view|Вид с места оператора ракет: прицел с большим увеличением для наведения противотанковых ракет.|View from the missile operator seat: a high zoom sight for guiding anti-tank missiles.
+ID_CAMERA_GUNNER_HELICOPTER=ID_CAMERA_GUNNER
+ID_CAMERA_OPTICS_HELICOPTER=ID_CAMERA_OPTICS
+ID_CAMERA_SEEKER_HELICOPTER=ID_CAMERA_SEEKER
+ID_CAMERA_SHELL_FPV_HELICOPTER=ID_CAMERA_SHELL_FPV
+ID_TARGET_CAMERA_HELICOPTER=ID_TARGET_CAMERA
+ID_AIM_CAMERA_HELICOPTER=ID_AIM_CAMERA
+.helicopter_camx=.camx
+.helicopter_camy=.camy
+.helicopter_zoom=.zoom
+.helicopter_mouse_aim_x=.mouse_aim_x
+.helicopter_mouse_aim_y=.mouse_aim_y
+=aimTimeNonlinearityHelicopter=aimTimeNonlinearityAir
+=aimAccelerationDelayHelicopter=aimAccelerationDelayAir
+=mouseZMultHelicopter|Скорость колеса в вертолёте|Wheel speed in a helicopter|r 0.05 1 .01 100 % 1|Насколько один щелчок колеса меняет общий шаг, высоту висения или зум. Само назначение колеса выбирается у соответствующей оси.|How much one wheel click changes the collective, hover height or zoom. The wheel itself is assigned in that axis.
+#Радар и датчики|Radar and sensors
+ID_SENSOR_SWITCH_HELICOPTER=ID_SENSOR_SWITCH
+ID_SENSOR_TARGET_SWITCH_HELICOPTER=ID_SENSOR_TARGET_SWITCH
+ID_SENSOR_TARGET_LOCK_HELICOPTER=ID_SENSOR_TARGET_LOCK
+ID_SENSOR_MODE_SWITCH_HELICOPTER=ID_SENSOR_MODE_SWITCH
+ID_SENSOR_ACM_SWITCH_HELICOPTER=ID_SENSOR_ACM_SWITCH
+ID_SENSOR_SCAN_PATTERN_SWITCH_HELICOPTER=ID_SENSOR_SCAN_PATTERN_SWITCH
+ID_SENSOR_RANGE_SWITCH_HELICOPTER=ID_SENSOR_RANGE_SWITCH
+ID_SENSOR_TYPE_SWITCH_HELICOPTER=ID_SENSOR_TYPE_SWITCH
+ID_SENSOR_MODES_SWITCH_HELICOPTER=ID_SENSOR_MODES_SWITCH
+ID_SENSOR_STABILIZATION_SWITCH_HELICOPTER=ID_SENSOR_STABILIZATION_SWITCH
+ID_SENSOR_DIRECTION_AXES_RESET_HELICOPTER=ID_SENSOR_DIRECTION_AXES_RESET
+.helicopter_sensor_cue_x=.sensor_cue_x
+.helicopter_sensor_cue_y=.sensor_cue_y
+.helicopter_sensor_cue_z=.sensor_cue_z
+ID_RADAR_NEXT_IFF_FILTER_MODE_HELICOPTER=ID_RADAR_NEXT_IFF_FILTER_MODE
+ID_TOGGLE_AIR_RADAR_NCTR_NAVIGATION_HELICOPTER=ID_TOGGLE_AIR_RADAR_NCTR_NAVIGATION
+ID_TOGGLE_AIR_RADAR_NCTR_APPLY_HELICOPTER=ID_TOGGLE_AIR_RADAR_NCTR_APPLY
+ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE_HELICOPTER=ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE
+ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION_HELICOPTER=ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION
+#Механизация и двигатель|Mechanization and engine
+ID_TOGGLE_ENGINE_HELICOPTER|Запуск и остановка двигателя|Start and stop engine|Глушит и запускает двигатели. На земле снижает заметность, в воздухе вертолёт перейдёт на авторотацию и начнёт падать.|Stops and starts the engines. On the ground it lowers your visibility, in the air the helicopter autorotates and descends.
+ID_TOGGLE_EXTINGUISHER_HELICOPTER=ID_TOGGLE_EXTINGUISHER
+ID_GEAR_HELICOPTER|Шасси|Landing gear|Выпускает и убирает шасси у вертолётов, где оно убирается.|Extends and retracts the landing gear on helicopters where it is retractable.
+ID_FLAPS_HELICOPTER=ID_FLAPS
+ID_FLAPS_DOWN_HELICOPTER=ID_FLAPS_DOWN
+ID_FLAPS_UP_HELICOPTER=ID_FLAPS_UP
+ID_AIR_BRAKE_HELICOPTER=ID_AIR_BRAKE
+#Триммеры|Trims
+ID_HELICOPTER_TRIM|Сбалансировать вертолёт|Trim the helicopter|Запоминает текущее положение ручки как новый центр. Выставьте ровный полёт, нажмите, и ручку можно отпустить.|Stores the current stick position as the new center. Set steady flight, press, and release the stick.
+ID_HELICOPTER_TRIM_RESET=ID_TRIM_RESET
+ID_HELICOPTER_TRIM_SAVE=ID_TRIM_SAVE
+.helicopter_trim_elevator|Триммер тангажа|Pitch trim|Нос вверх/Нос вниз|Nose up/Nose down|Тонкая балансировка по тангажу, чтобы вертолёт сам не разгонялся и не пятился.|Fine pitch balance so that the helicopter does not drift forward or back.
+.helicopter_trim_ailerons|Триммер крена|Roll trim|Вправо/Влево|Right/Left|Тонкая балансировка по крену, чтобы вертолёт не сносило вбок.|Fine roll balance so that the helicopter does not drift sideways.
+.helicopter_trim_rudder|Триммер рыскания|Yaw trim|Вправо/Влево|Right/Left|Тонкая балансировка по рысканию, чтобы нос не уводило винтом.|Fine yaw balance against rotor torque.
+#Мышь как ручка|Mouse as a stick
+=helicopterMouseJoyMode=mouseJoyMode
+=helicopterMouseJoystickSensitivity=mouseJoystickSensitivity
+=helicopterMouseJoystickDeadZone=mouseJoystickDeadZone
+=helicopterMouseJoystickScreenSize=mouseJoystickScreenSize
+=helicopterMouseJoystickScreenPlace=mouseJoystickScreenPlace
+=helicopterMouseAileronAileronFactor|Доля крена от мыши|Roll share of the mouse|r 0 1 .01 100 % 1|Насколько горизонтальное движение мыши кренит вертолёт.|How much horizontal mouse movement rolls the helicopter.
+=helicopterMouseAileronRudderFactor|Доля рыскания от мыши|Yaw share of the mouse|r 0 1 .01 100 % 0.5|Насколько горизонтальное движение мыши поворачивает вертолёт.|How much horizontal mouse movement yaws the helicopter.
+=helicopterMouseJoystickSquare=mouseJoystickSquare
+ID_HELICOPTER_CENTER_MOUSE_JOYSTICK=ID_CENTER_MOUSE_JOYSTICK
+#Кабина и прочее|Cockpit and other
+ID_TOGGLE_HMD_HELI=ID_TOGGLE_HMD
+ID_INC_HMD_BRIGHTNESS_HELI=ID_INC_HMD_BRIGHTNESS
+ID_DEC_HMD_BRIGHTNESS_HELI=ID_DEC_HMD_BRIGHTNESS
+ID_MFD_1_PAGE=ID_MFD_1_PAGE_PLANE
+ID_MFD_2_PAGE=ID_MFD_2_PAGE_PLANE
+ID_MFD_3_PAGE=ID_MFD_3_PAGE_PLANE
+ID_MFD_4_PAGE|Дисплей 4: страница|Display 4: page|Переключает страницу четвёртого дисплея в кабине.|Changes the page of cockpit display 4.
+ID_MFD_ZOOM=ID_MFD_ZOOM_PLANE
+ID_INC_MFD_BRIGHTNESS_HELI=ID_INC_MFD_BRIGHTNESS
+ID_DEC_MFD_BRIGHTNESS_HELI=ID_DEC_MFD_BRIGHTNESS
+ID_HELI_GUNNER_NIGHT_VISION|Тепловизор и ночное видение|Thermal and night vision|Переключает режимы камеры стрелка: обычный, тепловизор, ночное видение. Техника в тепловизоре видна через дым и ночью.|Cycles gunner camera modes: normal, thermal, night vision. Vehicles stand out in thermal at night and through haze.
+ID_THERMAL_WHITE_IS_HOT_HELI|Цвета тепловизора|Thermal color scheme|Меняет раскраску тепловизора: тёплое белым или тёплое чёрным. Выберите ту, где цели заметнее на текущем фоне.|Switches between white-hot and black-hot. Choose the one where targets stand out.
+ID_REQUEST_DETECT_ALLY_HELI|Показать союзников|Request allies' location|Запрашивает положение союзников и отмечает их, чтобы не попасть по своим.|Requests the position of allies and marks them to avoid friendly fire.
+ID_TOGGLE_COLLIMATOR_HELICOPTER=ID_TOGGLE_COLLIMATOR
+ID_TOGGLE_COCKPIT_LIGHTS_HELICOPTER=ID_TOGGLE_COCKPIT_LIGHTS
+ID_TOGGLE_COCKPIT_DOOR_HELICOPTER|Дверь кабины|Cockpit door|Открывает и закрывает дверь или фонарь кабины.|Opens and closes the cockpit door or canopy.
+ID_HELICOPTER_KILLSTREAK_WHEEL_MENU=ID_PLANE_KILLSTREAK_WHEEL_MENU
+.helicopter_wheelmenu_x=.wheelmenu_x
+.helicopter_wheelmenu_y=.wheelmenu_y

@@ -1,12 +1,11 @@
 using System;using System.Collections.Generic;using System.Diagnostics;using System.IO;using System.Linq;using System.Runtime.Serialization;using System.Text;using System.Threading.Tasks;using System.Windows;using System.Windows.Controls;using System.Windows.Media;
 namespace Psychotic{
 [DataContract]class PresetInfo{[DataMember]public string path,name,date;[DataMember]public bool active;}
-[DataContract]class Job{[DataMember]public string path,name,mode;}
 /// Ответ скрипта: последняя строка «RESULT {json}»
-[DataContract]class ScriptResult{[DataMember]public bool ok,installed,running,profile,udp;[DataMember]public string error,exe,config,game;[DataMember]public string[] files;[DataMember]public int skipped;[DataMember]public PresetInfo[] presets;}
+[DataContract]class ScriptResult{[DataMember]public bool ok,installed,running,profile,udp;[DataMember]public string error,exe,config,game;public string[] files;[DataMember]public PresetInfo[] presets;}
 /// Вкладка Setup Wizard: показывает шаги и запускает скрипты из папки setup рядом с программой
 partial class MainWindow{
- ScriptResult bus,ds4;List<PresetInfo> presets;ScriptResult made;readonly StringBuilder log=new StringBuilder();TextBlock logView,busyView;string busy;int busyCard;bool setupSeen,checkedAll;public bool Frozen;
+ ScriptResult bus,ds4;List<PresetInfo> presets;readonly StringBuilder log=new StringBuilder();TextBlock logView,busyView;string busy;int busyCard;bool setupSeen,checkedAll;public bool Frozen;
  static string Dir{get{return System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"setup");}}
  static string Q(string s){return"\""+s.TrimEnd('\\')+"\"";}
  void Log(string s){log.AppendLine(s);if(logView!=null)logView.Text=log.ToString().TrimEnd();}
@@ -18,12 +17,12 @@ partial class MainWindow{
   catch(System.ComponentModel.Win32Exception e){Log(e.Message);}catch(SerializationException e){Log(e.Message);}
   return r??new ScriptResult{error="?"};}
  /// Одновременно работает один скрипт; на это время кнопки выключены
- async Task Work(int card,string what,Func<Task> f){if(busy!=null)return;busy=what;busyCard=card;if(!Quiet&&Tab=="setup"&&checkedAll)Build();try{await f();}finally{busy=null;}if(!Quiet&&Tab=="setup")Build();}
+ async Task Work(int card,string what,Func<Task> f){if(busy!=null)return;busy=what;busyCard=card;if(!Quiet&&(Tab=="setup"&&checkedAll||Tab=="wt"))Build();try{await f();}finally{busy=null;}if(!Quiet&&(Tab=="setup"||Tab=="wt"))Build();}
  /// Сменить подпись под анимацией, не трогая саму анимацию
  void Now(string s){busy=s;if(busyView!=null)busyView.Text=s;}
  /// Анимация с подписью внутри карточки, пока работает её скрипт
  UIElement Wait(){busyView=Txt(busy,13.5);busyView.VerticalAlignment=VerticalAlignment.Center;var l=Put(Line(new Loader(26),Put(busyView,12)),0,14);l.Loaded+=(o,e)=>l.BringIntoView();return l;}
- async Task Look1(){try{Now(T("Проверка драйвера ViGEmBus…","Checking the ViGEmBus driver…"));bus=await Script("vigembus.ps1","",false);Now(T("Поиск DS4Windows и его настроек…","Looking for DS4Windows and its settings…"));ds4=await Script("ds4windows.ps1",Ds4Args(),false);if(S.GamePath==""){Now(T("Поиск War Thunder…","Looking for War Thunder…"));var g=await Script("warthunder.ps1","-Action find",false);if(!string.IsNullOrEmpty(g.game)){S.GamePath=g.game;Changed();}}Now(T("Чтение пресетов управления…","Reading control presets…"));await Scan();}finally{checkedAll=true;}}
+ async Task Look1(){try{Now(T("Проверка драйвера ViGEmBus…","Checking the ViGEmBus driver…"));bus=await Script("vigembus.ps1","",false);Now(T("Поиск DS4Windows и его настроек…","Looking for DS4Windows and its settings…"));ds4=await Script("ds4windows.ps1",Ds4Args(),false);await FindGame();}finally{checkedAll=true;}}
  // ---------- запуск DS4Windows ----------
  int ds4Start;bool ds4Known,ds4Finding;
  string Ds4Exe{get{if(S.Ds4Path!=""&&File.Exists(S.Ds4Path))return S.Ds4Path;return ds4!=null&&!string.IsNullOrEmpty(ds4.exe)&&File.Exists(ds4.exe)?ds4.exe:"";}}
@@ -34,9 +33,6 @@ partial class MainWindow{
   if(eng.Pad.Dry&&Environment.GetEnvironmentVariable("PSYCHOTIC_DS4")!=x)return;
   try{Process.Start(new ProcessStartInfo(x,"-m"){WorkingDirectory=System.IO.Path.GetDirectoryName(x),UseShellExecute=true});ds4Start=Environment.TickCount|1;}catch(System.ComponentModel.Win32Exception e){Log("DS4Windows: "+e.Message);}}
  string Ds4Args(){return"-Port "+S.Port+(S.Ds4Path==""?"":" -Exe "+Q(S.Ds4Path));}
- async Task Scan(){presets=null;if(S.GamePath=="")return;var r=await Script("warthunder.ps1","-Action scan -Game "+Q(S.GamePath),false);if(r.ok)presets=(r.presets??new PresetInfo[0]).ToList();else Log(r.error);if(presets!=null)picked=presets.FirstOrDefault(p=>picked!=null&&p.path==picked.path)??presets.FirstOrDefault();}
- // ---------- шаг 5: один файл управления, одно действие, описание результата ----------
- PresetInfo picked;string gameMode="axes";bool allPresets;
  StackPanel SetupPage(){if(!setupSeen&&!Frozen){setupSeen=true;if(Quiet)Work(0,"",Look1).Wait();// через очередь окна: при первом запуске страница строится до начала его работы, и ожидание не вернулось бы в поток окна
    else Dispatcher.BeginInvoke(new Action(()=>{var t=Work(0,T("Проверка установленных компонентов…","Checking what is already installed…"),Look1);}));}
   if(!checkedAll){busyView=Txt(busy??T("Проверка установленных компонентов…","Checking what is already installed…"),15);busyView.TextAlignment=TextAlignment.Center;var l=new Loader(96){HorizontalAlignment=HorizontalAlignment.Center};return Put(Col(l,Put(busyView,0,22)),0,150);}
@@ -89,62 +85,8 @@ partial class MainWindow{
   return Card(Col(Head("3","DS4Windows",ds4==null?(bool?)null:ok,ds4==null?"":ok?T("Настроен","Ready"):has?T("Требуется настройка","Needs setup"):T("Не найден","Not found")),
    Put(Txt(T("Программа включает передачу данных гироскопа и добавляет профиль «WT Air Sim» для самолётов и вертолётов. Остальные профили не изменяются, для прежних настроек создаётся резервная копия. На время настройки геймпад отключается на несколько секунд.","The app turns on gyro output and adds the “WT Air Sim” profile for planes and helicopters. Other profiles are not changed and the previous settings are backed up. The controller disconnects for a few seconds during the setup."),13,Look.Soft),0,6),
    busy!=null&&busyCard==3?Wait():b==null?null:Put(Line(b,has?null:Put(Do(T("Указать установленный DS4Windows…","Locate an installed DS4Windows…"),pick,"Link"),14)),0,12)));}
- /// Имя нового файла: так же его называет warthunder.ps1
- static string OutFile(PresetInfo p){return"Psycho_controls_"+System.Text.RegularExpressions.Regex.Replace(p.name,"[\\\\/:*?\"<>|]","_")+".blk";}
- string PresetTitle(PresetInfo p){return p.active?T("Текущее управление в игре","Current in-game controls"):p.name+".blk";}
- RadioButton Pick(UIElement content,string name,string group,bool on,Action f){var r=new RadioButton{Content=content,GroupName=group,IsChecked=on,IsEnabled=busy==null,Style=(Style)Resources["Pick"]};System.Windows.Automation.AutomationProperties.SetName(r,name);r.Checked+=(a,b)=>f();return r;}
- /// Строка описания: слева что это, справа пункты
- UIElement Fact(string title,params string[] lines){var g=new Grid{Margin=new Thickness(0,0,0,12)};g.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(112)});g.ColumnDefinitions.Add(new ColumnDefinition());
-  g.Children.Add(Txt(title,13,Look.Soft));var c=new StackPanel();foreach(var l in lines.Where(x=>x!=null))c.Children.Add(Put(Txt(l,13),0,0,0,4));Grid.SetColumn(c,1);g.Children.Add(c);return g;}
- UIElement GameFacts(){var f=OutFile(picked);bool full=gameMode=="full",old=File.Exists(System.IO.Path.Combine(S.GamePath,f));var c=new StackPanel();
-  c.Children.Add(Put(Txt(T("Что будет сделано","What will be done"),15,null,true),0,0,0,10));
-  c.Children.Add(Fact(T("Новый файл","New file"),f,T("Создаётся в папке игры. Исходный файл не изменяется.","Created in the game folder. The original file is not changed."),old?T("Такой файл уже есть: он будет заменён, прежний сохранится как ","This file already exists: it will be replaced and the previous one kept as ")+f+".old.":null));
-  if(!full){c.Children.Add(Fact(T("Изменится","Changes"),
-    T("Самолёт и вертолёт: крен, тангаж и рыскание управляются наклоном и поворотом геймпада. Прежние оси джойстика и мыши для этих движений отключаются.","Plane and helicopter: roll, pitch and yaw follow the tilt and turn of the controller. Previous joystick and mouse axes for these movements are turned off."),
-    T("Мышь: режим «мышь-джойстик» выключается. Без прицеливания мышью она только поворачивает камеру.","Mouse: the mouse joystick mode is turned off. Without mouse aim the mouse only moves the camera.")));
-   c.Children.Add(Fact(T("Сохранится","Stays the same"),T("Все клавиши и кнопки, управление танками и кораблями, чувствительность, звук и графика.","All keys and buttons, tank and ship controls, sensitivity, sound and graphics.")));}
-  else{c.Children.Add(Fact(T("Изменится","Changes"),
-    T("Все назначения клавиатуры, мыши и геймпада для всей техники заменяются готовой раскладкой. Ваши назначения в новый файл не попадут.","All keyboard, mouse and controller bindings for every vehicle type are replaced with the ready-made layout. Your bindings are not included in the new file."),
-    T("Чувствительность и инверсия мыши и камеры также берутся из готовой раскладки.","Mouse and camera sensitivity and inversion also come from the ready-made layout."),
-    T("Крен, тангаж и рыскание самолёта и вертолёта управляются гироскопом.","Plane and helicopter roll, pitch and yaw follow the gyro.")));
-   c.Children.Add(Fact(T("Основное","Main controls"),
-    T("Огонь: левая кнопка мыши или R2. Ракеты и бомбы: правая кнопка мыши или L2.","Fire: left mouse button or R2. Missiles and bombs: right mouse button or L2."),
-    T("Зум: Z или крестик. Захват цели для ракет: пробел или L1.","Zoom: Z or Cross. Target lock for missiles: Space or L1."),
-    T("Авиация, оружие по типам: F3 бомбы, F4 неуправляемые ракеты, F5 «воздух-земля», F6 «воздух-воздух», F7 управляемые бомбы.","Aircraft weapons by type: F3 bombs, F4 rockets, F5 air-to-ground, F6 air-to-air, F7 guided bombs."),
-    T("Танк: F ремонт, G дымовая завеса, N ночное видение, Q и E передачи.","Tank: F repair, G smoke screen, N night vision, Q and E gears.")));
-   c.Children.Add(Fact(T("Сохранится","Stays the same"),T("Звук, графика и цвета из исходного файла.","Sound, graphics and colors from the original file.")));}
-  c.Children.Add(Put(Fact(T("В игре","In the game"),T("Ничего не изменится, пока вы не загрузите новый файл: Управление → Импорт из файла.","Nothing changes until you load the new file: Controls → Import from file.")),0));
-  return new Border{Background=(Brush)Resources["Bg"],CornerRadius=new CornerRadius(6),Padding=new Thickness(16,14,16,4),Child=c};}
- UIElement GameCard(){bool ok=presets!=null;var c=new StackPanel();
-  c.Children.Add(Head("5",T("Управление War Thunder","War Thunder controls"),S.GamePath==""?(bool?)false:ok?true:(bool?)null,S.GamePath==""?T("Укажите папку игры","Choose the game folder"):ok?T("Игра найдена","Game found"):""));
-  c.Children.Add(Put(Txt(T("Чтобы игра слушалась гироскопа, ей нужен файл управления. Программа создаст его на основе вашего.","The game needs a controls file to follow the gyro. The app creates one based on yours."),13,Look.Soft),0,6,0,12));
-  var path=new TextBox{Text=S.GamePath,VerticalContentAlignment=VerticalAlignment.Center};System.Windows.Automation.AutomationProperties.SetName(path,T("Папка игры","Game folder"));
-  Action<string> set=v=>{v=v.Trim().Trim('"');if(v==S.GamePath)return;S.GamePath=v;made=null;picked=null;Changed();var t=Work(5,T("Поиск пресетов…","Looking for presets…"),Scan);};
-  path.LostKeyboardFocus+=(a,b)=>set(path.Text);path.KeyDown+=(a,b)=>{if(b.Key==System.Windows.Input.Key.Enter)set(path.Text);};
-  var br=Do(T("Выбрать папку…","Choose folder…"),()=>{using(var d=new System.Windows.Forms.FolderBrowserDialog{Description=T("Папка War Thunder, содержащая launcher.exe","The War Thunder folder that contains launcher.exe"),SelectedPath=S.GamePath,ShowNewFolderButton=false})if(d.ShowDialog()==System.Windows.Forms.DialogResult.OK)set(d.SelectedPath);});
-  var pr=new DockPanel();Put(br,8);DockPanel.SetDock(br,Dock.Right);pr.Children.Add(br);pr.Children.Add(path);c.Children.Add(pr);
-  if(presets!=null&&presets.Count==0)c.Children.Add(Put(Txt(T("Пресеты не найдены. Запустите игру хотя бы один раз и повторите поиск.","No presets found. Start the game at least once and search again.")),0,12));
-  if(picked!=null&&presets!=null&&presets.Count>0){const int Few=5;var facts=new ContentControl{Focusable=false};var after=new ContentControl{Focusable=false};
-   Action upd=()=>{facts.Content=GameFacts();after.Content=made==null?null:MadeView();};Action change=()=>{made=null;upd();};
-   Func<string,UIElement> sub=t=>Put(Txt(t,15,null,true),0,18,0,8);
-   c.Children.Add(sub(T("Выберите исходное управление","Select the original controls")));
-   var show=allPresets||presets.IndexOf(picked)>=Few?presets:presets.Take(Few).ToList();var files=new StackPanel();
-   foreach(var p in show){var q=p;var n=Txt(PresetTitle(p));n.TextWrapping=TextWrapping.NoWrap;n.TextTrimming=TextTrimming.CharacterEllipsis;
-    files.Children.Add(Put(Pick(Col(n,Txt((p.active?T("То, чем вы играете сейчас. Изменено ","What you play with now. Changed "):T("Файл в папке игры. Изменён ","File in the game folder. Changed "))+p.date,12,Look.Soft)),PresetTitle(p),"wt-file",p==picked,()=>{picked=q;change();}),0,0,0,6));}
-   if(show.Count<presets.Count)files.Children.Add(Do(T("Показать остальные: ","Show the rest: ")+(presets.Count-show.Count),()=>{allPresets=true;Build();},"Link"));c.Children.Add(files);
-   c.Children.Add(sub(T("Выберите действие","Select what to do")));var acts=new Grid();acts.ColumnDefinitions.Add(new ColumnDefinition());acts.ColumnDefinitions.Add(new ColumnDefinition());
-   Action<int,string,string,string> act=(col,m,t,d)=>{var r=Pick(Col(Txt(t),Put(Txt(d,12.5,Look.Soft),0,2)),t,"wt-mode",gameMode==m,()=>{gameMode=m;change();});r.VerticalAlignment=VerticalAlignment.Stretch;Put(r,col==0?0:4,0,col==0?4:0);Grid.SetColumn(r,col);acts.Children.Add(r);};
-   act(0,"axes",T("Добавить гироскоп","Add the gyro"),T("Ваши клавиши остаются, самолёт и вертолёт управляются наклоном геймпада. Подходит, если управление уже настроено.","Your keys stay, planes and helicopters follow the controller tilt. Best if your controls are already set up."));
-   act(1,"full",T("Заменить готовой раскладкой","Replace with the ready-made layout"),T("Все клавиши и кнопки заменяются. Подходит, если вы начинаете с нуля.","All keys and buttons are replaced. Best if you are starting from scratch."));
-   c.Children.Add(acts);c.Children.Add(Put(facts,0,14,0,14));
-   if(busy!=null&&busyCard==5)c.Children.Add(Wait());else c.Children.Add(Do(T("Создать файл управления","Create the controls file"),()=>{var t=Work(5,T("Создание файла…","Creating the file…"),Make);},"Primary"));
-   c.Children.Add(after);upd();}
-  else if(busy!=null&&busyCard==5)c.Children.Add(Wait());
-  return Card(c);}
- UIElement MadeView(){bool ok=made.files!=null&&made.files.Length>0;if(!ok)return Put(Txt(T("Файл не создан: ","The file was not created: ")+(made.error??"?"),13.5,Look.Bad),0,12);
-  return Put(Col(Txt(T("Файл создан: ","File created: ")+made.files[0],13.5,Look.Good),Put(Txt(T("1. Запустите Psychotic Controls до запуска игры.\n2. В игре откройте Управление → Импорт из файла.\n3. Выберите этот файл.","1. Start Psychotic Controls before the game.\n2. In the game, open Controls → Import from file.\n3. Select this file."),13.5),0,6),
-   Do(T("Показать файл в папке","Show the file in its folder"),()=>{using(Process.Start("explorer.exe","/select,\""+System.IO.Path.Combine(S.GamePath,made.files[0])+"\"")){}},"Link")),0,12);}
- async Task Make(){var f=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"psychotic-jobs-"+Guid.NewGuid().ToString("N")+".json");
-  try{File.WriteAllText(f,Json.Text(new[]{new Job{path=picked.path,name=picked.name,mode=gameMode}}),new UTF8Encoding(false));made=await Script("warthunder.ps1","-Action run -Game "+Q(S.GamePath)+" -Jobs "+Q(f),true);
-   if(made.files!=null&&made.files.Length>0&&S.Controller!="ds4"){S.Controller="ds4";Changed();}}finally{File.Delete(f);}}
+ UIElement GameCard(){bool ok=presets!=null;
+  return Card(Col(Head("5",T("Управление War Thunder","War Thunder controls"),S.GamePath==""?(bool?)false:ok?true:(bool?)null,S.GamePath==""?T("Укажите папку игры","Choose the game folder"):ok?T("Игра найдена","Game found"):""),
+   Put(Txt(T("Чтобы игра слушалась гироскопа, ей нужен файл управления. Создайте его в редакторе: он добавит гироскоп к вашему управлению, а при желании позволит изменить любую кнопку и ось.","The game needs a controls file to follow the gyro. Create it in the editor: it adds the gyro to your controls and lets you change any button or axis."),13,Look.Soft),0,6,0,12),
+   busy!=null&&busyCard==5?Wait():Col(GameFolder(),Put(Do(T("Открыть редактор управления","Open the controls editor"),()=>{Tab="wt";Build();},"Primary"),0,12))));}
 }}

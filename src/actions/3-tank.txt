@@ -1,0 +1,125 @@
+@tank|Наземная техника|Ground vehicle
+#Движение|Movement
+.gm_throttle|Газ|Throttle|Вперёд/Назад|Forward/Reverse|Движение вперёд и назад. На клавишах это полный газ, на стике скорость зависит от отклонения.|Drives forward and backward. Keys give full throttle, a stick sets the speed by deflection.
+.gm_steering|Поворот|Steering|Вправо/Влево|Right/Left|Поворот корпуса. Если на стике танк поворачивает не туда, включите инверсию этой оси.|Turns the hull. If the tank turns the wrong way on a stick, turn on inversion for this axis.
+ID_SHORT_BRAKE|Тормоз|Brake|Резко останавливает машину, пока вы держите кнопку. Точный выстрел получается только с места, поэтому держите под рукой.|Stops the vehicle quickly while held. Accurate shots need a full stop, so keep it handy.
+.gm_brake_left|Тормоз левого борта|Left side brake|Тормозить/Отпустить|Brake/Release|Притормаживает левую гусеницу. Нужен только для ручного управления рычагами.|Brakes the left track. Only for lever style control.
+.gm_brake_right|Тормоз правого борта|Right side brake|Тормозить/Отпустить|Brake/Release|Притормаживает правую гусеницу. Нужен только для ручного управления рычагами.|Brakes the right track. Only for lever style control.
+ID_TRANS_GEAR_UP|Передача выше или круиз вперёд|Gear up or cruise forward|С ручной коробкой включает следующую передачу. С автоматической работает как круиз-контроль: танк едет сам.|With manual transmission shifts up. With automatic it acts as cruise control and the tank drives by itself.
+ID_TRANS_GEAR_DOWN|Передача ниже или круиз назад|Gear down or cruise back|С ручной коробкой включает передачу ниже. С автоматической убавляет круиз-контроль до заднего хода.|With manual transmission shifts down. With automatic it lowers the cruise control down to reverse.
+ID_TRANS_GEAR_NEUTRAL|Нейтральная передача|Neutral gear|Отключает двигатель от гусениц. Танк катится по инерции, круиз-контроль сбрасывается.|Disconnects the engine from the tracks. The tank coasts and cruise control is cleared.
+ID_TOGGLE_TRANSMISSION_MODE_GM|Режим коробки передач|Transmission mode|Переключает между автоматической и ручной коробкой. Ручная помогает на подъёмах, где автомат не вовремя повышает передачу.|Switches between automatic and manual transmission. Manual helps on slopes where automatic shifts up too early.
+=automatic_transmission|Автоматическая коробка|Automatic transmission|b yes P=USEROPT_AUTOMATIC_TRANSMISSION_TANK|С какой коробкой начинать бой. Автоматическая подходит большинству игроков.|Which transmission the battle starts with. Automatic suits most players.
+ID_ENABLE_GM_DIRECTION_DRIVING|Движение по направлению камеры|Drive toward the camera|Танк сам поворачивает туда, куда вы наклонили стик относительно камеры. Удобно на геймпаде.|The tank turns by itself to where the stick points relative to the camera. Handy on a gamepad.
+ID_TOGGLE_GM_ENGINE|Двигатель|Engine|Глушит и запускает двигатель. С заглушенным слышно противника, а вас не слышно.|Stops and starts the engine. With it off you hear enemies and they do not hear you.
+ID_TOGGLE_APU_AUTO|Вспомогательная установка|Auxiliary power unit|Включает автоматический запуск вспомогательного двигателя. Он питает прицел и привод башни при заглушенном основном.|Turns automatic start of the auxiliary engine on or off. It powers the sights and turret while the main engine is off.
+=apu_auto|Автозапуск вспомогательной установки|Start the APU automatically|b no P=USEROPT_APU_AUTO_DEFAULT_TANK|С начала боя вспомогательный двигатель сам включается, когда основной заглушен.|From the start of the battle the auxiliary engine turns on by itself when the main one is off.
+#Огонь|Fire
+ID_FIRE_GM|Огонь из основного орудия|Fire main gun|Выстрел выбранным снарядом. На машинах с несколькими пушками стреляет главным калибром.|Fires the selected shell from the main gun.
+ID_FIRE_GM_SECONDARY_GUN|Огонь из второго орудия|Fire secondary gun|Стреляет второй пушкой, если она есть, например автоматической на боевой машине пехоты.|Fires the second gun if there is one, for example an autocannon on an IFV.
+ID_FIRE_GM_MACHINE_GUN|Огонь из пулемёта|Fire machine gun|Стреляет пулемётами. Они сбивают заборы, поражают открытый экипаж и помогают пристреляться.|Fires the machine guns. They clear fences, hit exposed crews and help with ranging.
+ID_FIRE_GM_SPECIAL_GUN|Пуск ракеты|Fire missile|Пускает управляемую ракету с танка, боевой машины или зенитного комплекса. Ракету ведите прицелом до попадания, если она не наводится сама.|Launches a guided missile from a tank, IFV or anti-air vehicle. Keep the sight on target unless the missile homes by itself.
+ID_SELECT_GM_GUN_PRIMARY|Выбрать основное орудие|Select main gun|Прицел и общая кнопка огня переключаются на главную пушку.|Switches the sight and the common fire button to the main gun.
+ID_SELECT_GM_GUN_SECONDARY|Выбрать второе орудие|Select secondary gun|Прицел и общая кнопка огня переключаются на вторую пушку.|Switches the sight and the common fire button to the second gun.
+ID_SELECT_GM_GUN_MACHINEGUN|Выбрать пулемёт|Select machine gun|Прицел и общая кнопка огня переключаются на пулемёт.|Switches the sight and the common fire button to the machine gun.
+ID_SELECT_GM_GUN_SPECIAL|Выбрать ракеты|Select missiles|Прицел и общая кнопка огня переключаются на ракеты или другое особое оружие.|Switches the sight and the common fire button to missiles or other special weapons.
+ID_SELECT_GM_GUN_RESET|Сбросить выбор оружия|Reset weapon selection|Возвращает обычный режим, где у каждого оружия своя кнопка огня.|Returns to the normal mode where every weapon has its own fire button.
+ID_NEXT_BULLET_TYPE|Следующий тип снаряда|Next shell type|Выбирает следующий тип снаряда для перезарядки. Уже заряженный снаряд останется в стволе до выстрела.|Selects the next shell type to load. The loaded shell stays in the barrel until fired.
+ID_ACTION_BAR_ITEM_1|Снаряд 1|Shell 1|Выбирает первый тип снарядов из набора. Нажмите заранее: действует со следующей зарядки.|Selects the first shell type. Press ahead of time: it applies to the next reload.
+ID_ACTION_BAR_ITEM_2|Снаряд 2|Shell 2|Выбирает второй тип снарядов из набора.|Selects the second shell type.
+ID_ACTION_BAR_ITEM_3|Снаряд 3|Shell 3|Выбирает третий тип снарядов из набора.|Selects the third shell type.
+ID_ACTION_BAR_ITEM_4|Снаряд 4|Shell 4|Выбирает четвёртый тип снарядов из набора.|Selects the fourth shell type.
+ID_CHANGE_SHOT_FREQ|Темп стрельбы|Rate of fire|Переключает высокий и низкий темп автоматической пушки. Низкий меньше греет ствол и бережёт снаряды.|Switches an autocannon between high and low rate. Low heats the barrel less and saves shells.
+ID_TANK_SWITCH_FUSE_MODE|Режим взрывателя|Fuze mode|Переключает взрыватель снаряда: мгновенный, с задержкой или с подрывом на дистанции.|Switches the shell fuze: instant, delayed or airburst.
+ID_SMOKE_SCREEN|Дымовые гранаты|Smoke grenades|Отстреливает дымовые гранаты перед машиной. Прикрывает отход и ремонт.|Launches smoke grenades in front of the vehicle. Covers retreat and repairs.
+ID_SMOKE_SCREEN_GENERATOR|Дымовая завеса двигателем|Engine smoke screen|Ставит дым за машиной с помощью двигателя. Прикрывает союзников и перекрывает обзор на открытом поле.|Lays smoke behind the vehicle with the engine. Covers allies and open ground.
+ID_WEAPON_LOCK_TANK|Захват цели ракетой|Missile target lock|Захватывает цель головкой ракеты. Нужен самонаводящимся ракетам зениток и машин с вертикальным пуском.|Locks the target with the missile seeker. Needed for homing missiles.
+ID_WEAPON_LEAD_TANK|Способ наведения ракеты|Missile guidance method|Переключает способ наведения, например прямо на цель или с упреждением либо сверху.|Switches the guidance method, for example direct, with lead or top attack.
+ID_TOGGLE_LASER_DESIGNATOR_TANK=ID_TOGGLE_LASER_DESIGNATOR
+ID_IRCM_SWITCH_TANK|Станция оптических помех|Optical jammer|Включает установку, которая сбивает с курса противотанковые ракеты. Работает только в направлении излучателя.|Turns on the jammer that throws anti-tank missiles off course. Works only in the direction it faces.
+ID_TOGGLE_AUTOTURRET_TARGETS|Цели автоматической турели|Autoturret targets|Выбирает, по каким целям автоматическая турель стреляет сама.|Selects which targets the automatic turret engages by itself.
+ID_SELECT_AUTOTURRET_TARGET|Указать цель турели|Assign autoturret target|Заставляет автоматическую турель стрелять по той цели, на которую вы смотрите.|Makes the automatic turret fire at the target you are looking at.
+#Прицел и наблюдение|Sight and view
+ID_TOGGLE_VIEW_GM|Прицел наводчика|Gunner sight|Переключает между видом снаружи и прицелом наводчика. Самое частое действие в танке.|Switches between the external view and the gunner sight. The most used action in a tank.
+ID_ZOOM_HOLD_GM|Зум удержанием|Hold to zoom|Приближает, пока вы держите кнопку. Общая кнопка «Зум» из раздела «Общее» работает переключением.|Zooms while held. The common “Zoom” action works as a toggle.
+.gm_zoom|Плавный зум|Zoom axis|Приблизить/Отдалить|Zoom in/Zoom out|Плавное приближение прицела колесом мыши или осью.|Smooth sight zoom with the mouse wheel or an axis.
+ID_RANGEFINDER|Дальномер|Rangefinder|Измеряет расстояние до точки прицела и на многих машинах сам ставит поправку. Нажмите перед дальним выстрелом.|Measures the range to the aim point and sets the correction on many vehicles. Press before a long shot.
+.gm_sight_distance|Дальность прицела|Sight distance|Дальше/Ближе|Further/Closer|Ручная поправка на дальность: шкала прицела поднимается под расстояние до цели.|Manual range correction: the sight mark moves to match the target distance.
+ID_TARGETING_HOLD_GM|Сопровождение цели|Target tracking|Прицел сам удерживает выбранную цель или точку. Есть у современных танков и зениток.|The sight keeps the chosen target or point by itself. Available on modern tanks and anti-air vehicles.
+ID_ENABLE_GUN_STABILIZER_GM|Стабилизатор орудия|Gun stabilizer|Включает и отключает стабилизацию орудия на ходу. Обычно оставляют включённой.|Turns gun stabilization on the move on and off. Normally left on.
+ID_ENABLE_GM_HULL_AIMING|Прицеливание корпусом|Hull aiming|У машин без башни корпус сам доворачивается за прицелом. Отключите, чтобы стоять под углом.|On turretless vehicles the hull follows the sight. Turn off to stay angled.
+ID_COMMANDER_AIM_MODE|Управление огнём командиром|Commander fire control|Передаёт наведение орудия командиру. Выручает, если наводчик выбит.|Hands gun control to the commander. Saves you when the gunner is knocked out.
+ID_CAMERA_COMMANDER|Прицел командира|Commander sight|Вид через прибор командира. Можно осматриваться, не поворачивая башню.|View through the commander's sight. Look around without turning the turret.
+ID_CAMERA_BINOCULARS|Бинокль|Binoculars|Осмотр в бинокль с увеличением. Позволяет выглянуть из-за укрытия и отметить цель, не показывая танк.|Look through binoculars with zoom. Peek from cover and mark targets without exposing the tank.
+ID_CAMERA_DRIVER|Вид механика-водителя|Driver view|Вид из прибора механика. Помогает точно проехать в узком месте.|View from the driver's vision device. Helps in tight places.
+ID_TANK_NIGHT_VISION|Ночное видение и тепловизор|Night vision and thermal|Переключает режимы прицела: обычный, ночной, тепловизор. В тепловизоре техника видна сквозь листву и дымку.|Cycles sight modes: normal, night, thermal. In thermal vehicles stand out through foliage and haze.
+ID_THERMAL_WHITE_IS_HOT=ID_THERMAL_WHITE_IS_HOT_HELI
+ID_IR_PROJECTOR|Инфракрасный прожектор|Infrared spotlight|Подсвечивает местность для старых приборов ночного видения. Противнику с таким же прибором вас будет видно.|Lights the ground for older night vision. Enemies with similar devices will see you.
+ID_TOGGLE_GM_CROSSHAIR_LIGHTING|Подсветка прицела|Crosshair lighting|Подсвечивает сетку прицела, чтобы она не терялась на тёмном фоне.|Lights the reticle so that it stays visible on dark background.
+ID_RELOAD_USER_SIGHT_GM|Обновить свой прицел|Reload custom sight|Заново читает файл пользовательского прицела. Нужно тем, кто редактирует прицелы.|Reads the custom sight file again. For people who edit their sights.
+.gm_camx|Осмотр по горизонтали|Look: horizontal|Смотреть вправо/Смотреть влево|Look right/Look left|Поворот камеры вокруг танка стиком, без поворота башни.|Turns the camera around the tank with a stick without turning the turret.
+.gm_camy|Осмотр по вертикали|Look: vertical|Смотреть вверх/Смотреть вниз|Look up/Look down|Поворот камеры вверх и вниз стиком.|Turns the camera up and down with a stick.
+.gm_mouse_aim_x|Наводка по горизонтали|Aim: horizontal|Правее/Левее|Right/Left|Поворот башни стиком геймпада. Мышь наводит и без этой оси. Для точности добавьте нелинейность.|Turns the turret with a controller stick. The mouse works without this axis. Add nonlinearity for precision.
+.gm_mouse_aim_y|Наводка по вертикали|Aim: vertical|Выше/Ниже|Up/Down|Подъём и опускание орудия стиком геймпада.|Raises and lowers the gun with a controller stick.
+.gm_target_camera=.target_camera
+=aimTimeNonlinearityTank=aimTimeNonlinearityAir
+=aimAccelerationDelayTank=aimAccelerationDelayAir
+=invertYTank|Инверсия наводки по вертикали|Invert vertical aim|b no p=USEROPT_INVERTY_TANK|Меняет местами «вверх» и «вниз» при наводке в наземной технике.|Swaps up and down when aiming in ground vehicles.
+=mouseZMultTank|Скорость колеса в танке|Wheel speed in a tank|r 0.05 1 .01 100 % 0.5|Насколько один щелчок колеса меняет зум или дальность прицела. Само назначение колеса выбирается у соответствующей оси.|How much one wheel click changes the zoom or sight distance. The wheel itself is assigned in that axis.
+=useJoystickOnTankMouseAim|Наводка джойстиком|Joystick aiming|b yes P=useJoystickOnTankMouseAim|Разрешает наводить башню осями джойстика и геймпада вместе с мышью.|Allows joystick and gamepad axes to aim the turret along with the mouse.
+#Радар зенитки|Anti-air radar
+ID_TOGGLE_AA_COMPLEX_MENU|Экран управления комплексом|Radar control screen|Открывает большой экран зенитного комплекса с отметками целей и выбором ракет.|Opens the large screen of an anti-air system with contacts and missile selection.
+ID_SENSOR_SWITCH_TANK=ID_SENSOR_SWITCH
+ID_SENSOR_TARGET_SWITCH_TANK=ID_SENSOR_TARGET_SWITCH
+ID_SENSOR_TARGET_LOCK_TANK=ID_SENSOR_TARGET_LOCK
+ID_SENSOR_MODE_SWITCH_TANK=ID_SENSOR_MODE_SWITCH
+ID_SENSOR_ACM_SWITCH_TANK=ID_SENSOR_ACM_SWITCH
+ID_SENSOR_SCAN_PATTERN_SWITCH_TANK=ID_SENSOR_SCAN_PATTERN_SWITCH
+ID_SENSOR_RANGE_SWITCH_TANK=ID_SENSOR_RANGE_SWITCH
+ID_SENSOR_TYPE_SWITCH_TANK=ID_SENSOR_TYPE_SWITCH
+ID_SENSOR_MODES_SWITCH_TANK=ID_SENSOR_MODES_SWITCH
+ID_GROUP_SENSORS_MODE_TANK|Общие данные датчиков|Shared sensor data|Объединяет данные радаров вашей группы машин: видны цели, найденные соседями.|Combines radar data of your vehicle group, so you see contacts found by others.
+.gm_sensor_cue_x=.sensor_cue_x
+.gm_sensor_cue_y=.sensor_cue_y
+.gm_sensor_cue_z=.sensor_cue_z
+ID_RADAR_NEXT_IFF_FILTER_MODE_TANK=ID_RADAR_NEXT_IFF_FILTER_MODE
+ID_SLAVE_UNIT_SPAWN|Развернуть пусковую установку|Deploy auxiliary vehicle|Ставит вспомогательную машину комплекса, например отдельную пусковую установку.|Places the auxiliary vehicle of a system, for example a separate launcher.
+ID_SLAVE_UNIT_SWITCH|Перейти в другую машину комплекса|Switch to auxiliary vehicle|Переключает управление между машинами одного зенитного комплекса.|Switches control between the vehicles of one anti-air system.
+ID_SLAVE_UNIT_PROHIBIT_0|Запрет пуска: установка 1|Hold fire: launcher 1|Запрещает или разрешает первой пусковой установке тратить ракеты.|Forbids or allows the first launcher to fire.
+ID_SLAVE_UNIT_PROHIBIT_1|Запрет пуска: установка 2|Hold fire: launcher 2|Запрещает или разрешает второй пусковой установке тратить ракеты.|Forbids or allows the second launcher to fire.
+#Выживание и помощь|Survival and support
+ID_REPAIR_TANK|Ремонт|Repair|Начинает полевой ремонт повреждённых модулей. Держите кнопку. Ехать во время ремонта нельзя.|Starts field repairs of damaged modules. Hold the button. You cannot drive meanwhile.
+ID_ACTION_BAR_ITEM_6|Огнетушитель|Fire extinguisher|Тушит пожар в машине. Нажимайте сразу: огонь быстро выбивает экипаж и боеукладку.|Puts out a fire. Press at once: fire quickly kills the crew and ammunition.
+ID_ACTION_BAR_ITEM_12|Пополнить экипаж|Replenish crew|Вызывает замену выбитому члену экипажа. Делайте это в укрытии, машина в это время стоит.|Calls a replacement for a lost crew member. Do it in cover, the vehicle has to stay still.
+ID_ACTION_BAR_ITEM_10|Буксировочный трос|Towing cable|Цепляет трос к союзнику или обломку, чтобы вытащить его.|Hooks a cable to an ally or wreck to pull it.
+ID_ACTION_BAR_ITEM_5|Артиллерийский удар|Artillery strike|Открывает карту для вызова артиллерии. Выгоняет противника из укрытия и сбивает ремонт.|Opens the map to call artillery. Forces enemies out of cover and stops repairs.
+ID_SCOUT|Разведка цели|Scouting|Лёгкий танк передаёт союзникам точное положение противника и получает за это награду.|A light tank shares the exact enemy position with allies and is rewarded for it.
+ID_DESIGNATE_TARGET|Указать цель команде|Mark target for the team|Ставит метку на противнике или точке, чтобы её увидели союзники.|Puts a mark on an enemy or point for allies to see.
+ID_ACTION_BAR_ITEM_7|Самолёт за заслуги 1|Reward aircraft 1|Вызов первого самолёта в аркадных боях, заработанного уничтожением техники.|Calls the first aircraft earned in arcade battles.
+ID_ACTION_BAR_ITEM_8|Самолёт за заслуги 2|Reward aircraft 2|Вызов второго заработанного самолёта в аркадных боях.|Calls the second aircraft earned in arcade battles.
+ID_ACTION_BAR_ITEM_9|Самолёт за заслуги 3|Reward aircraft 3|Вызов третьего заработанного самолёта в аркадных боях.|Calls the third aircraft earned in arcade battles.
+ID_ACTION_BAR_ITEM_11|Дополнительное действие|Extra action|Запасная ячейка панели действий. Что она делает, зависит от машины или события.|A spare action bar slot. Its function depends on the vehicle or event.
+ID_KILLSTREAK_WHEEL_MENU=ID_PLANE_KILLSTREAK_WHEEL_MENU
+ID_GM_TERRAFORM_TOGGLE|Окапывание|Entrenching|Опускает отвал и начинает рыть укрытие. Есть у машин с бульдозерным оборудованием.|Lowers the blade and starts digging cover. For vehicles with a dozer blade.
+ID_TOGGLE_CONSTRUCTION_MODE|Строительство|Construction|Включает режим постройки укреплений инженерной машиной.|Turns on building of fortifications by engineering vehicles.
+ID_TOGGLE_STEALTH|Маскировка|Camouflage system|Включает систему маскировки у событийной техники.|Turns on the camouflage system of event vehicles.
+ID_MINE_DETONATION|Подрыв мины|Mine detonation|Подрывает установленную мину или заряд. Используется в событиях.|Detonates a placed mine or charge. Used in events.
+#Подвеска|Suspension
+ID_SUSPENSION_PITCH_UP|Наклон назад|Tilt backward|Опускает корму и поднимает нос. Орудие поднимается выше обычного.|Lowers the rear and raises the front, so the gun elevates more.
+ID_SUSPENSION_PITCH_DOWN|Наклон вперёд|Tilt forward|Опускает нос и поднимает корму. Помогает стрелять вниз из-за гребня холма.|Lowers the front and raises the rear. Helps to shoot down over a ridge.
+ID_SUSPENSION_ROLL_UP|Наклон вправо|Tilt right|Наклоняет корпус вправо, чтобы выровняться на склоне.|Tilts the hull right to level it on a slope.
+ID_SUSPENSION_ROLL_DOWN|Наклон влево|Tilt left|Наклоняет корпус влево, чтобы выровняться на склоне.|Tilts the hull left to level it on a slope.
+ID_SUSPENSION_CLEARANCE_UP|Уменьшить клиренс|Lower the hull|Опускает корпус ниже: танк труднее заметить и пробить из-за укрытия.|Lowers the hull, making the tank harder to spot and hit behind cover.
+ID_SUSPENSION_CLEARANCE_DOWN|Увеличить клиренс|Raise the hull|Поднимает корпус выше, чтобы проехать препятствие или стрелять поверх него.|Raises the hull to pass or shoot over an obstacle.
+ID_SUSPENSION_RESET|Подвеска в обычное положение|Reset suspension|Возвращает подвеску в среднее положение.|Returns the suspension to the middle position.
+#Беспилотник|Drone
+ID_START_SUPPORT_PLANE|Запустить беспилотник|Launch drone|Запускает разведывательный беспилотник и переключает на его камеру. Танк в это время стоит без вас.|Launches the scout drone and switches to its camera. The tank stands still meanwhile.
+ID_START_UGV|Выпустить наземного робота|Deploy ground robot|Выпускает наземного робота, если он есть на машине.|Deploys the ground robot if the vehicle has one.
+ID_TOGGLE_UAV_CAMERA|Карта или камера беспилотника|Map or drone camera|Показывает камеру беспилотника вместо тактической карты и обратно.|Shows the drone camera instead of the tactical map and back.
+ID_SUPPORT_PLANE_ORBITING|Полёт по кругу|Fly in orbit|Беспилотник сам летает кругами, а вы управляете только камерой.|The drone circles by itself while you control only the camera.
+ID_SCOUT_UAV|Разведка с беспилотника|Scouting from the drone|Отмечает противника для союзников с камеры беспилотника.|Marks an enemy for allies from the drone camera.
+#Меню и события|Menus and events
+.gm_wheelmenu_x=.wheelmenu_x
+.gm_wheelmenu_y=.wheelmenu_y
+ID_TANK_FOOTBALL_SHOOT|Футбол: удар|Football: kick|Удар по мячу в событии с танковым футболом. В обычных боях не действует.|Kicks the ball in the tank football event. No effect in regular battles.
+ID_TANK_FOOTBALL_JUMP|Футбол: прыжок|Football: jump|Прыжок в событии с танковым футболом. В обычных боях не действует.|Jumps in the tank football event. No effect in regular battles.
