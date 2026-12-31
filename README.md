@@ -13,7 +13,7 @@
 - Сброс центра и пауза гироскопа на любую кнопку, сочетание или клавишу.
 - Профили с сохранением в файл.
 - Setup Wizard: устанавливает ViGEmBus, DS4Windows и HidHide, находит дублирование джойстиков.
-- Редактор управления War Thunder: все кнопки, оси и настройки на схеме клавиатуры, мыши и геймпада, описание каждого действия, поиск и отмена. Добавляет гироскоп к вашему управлению. Исходный файл не изменяется.
+- Редактор управления War Thunder: все кнопки, оси и настройки на схеме клавиатуры, мыши и геймпада, описание каждого действия, список совпадений клавиш, поиск и отмена. Добавляет гироскоп к вашему управлению. Исходный файл не изменяется.
 - Панель состояния: показывает, что не так и что с этим делать.
 - Русский и английский язык.
 
@@ -36,7 +36,7 @@
 
 Controller gyro as a three-axis joystick: roll, pitch and yaw. For War Thunder and flight simulators.
 
-**Features:** three independent axes with tilt, speed or off mode; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, and detects duplicate controllers. War Thunder controls editor: every button, axis and setting on a keyboard, mouse and controller diagram, a description of each action, search and undo; it adds the gyro to your controls without changing the original file.
+**Features:** three independent axes with tilt, speed or off mode; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, and detects duplicate controllers. War Thunder controls editor: every button, axis and setting on a keyboard, mouse and controller diagram, a description of each action, a list of key overlaps, search and undo; it adds the gyro to your controls without changing the original file.
 
 **Install**
 

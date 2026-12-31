@@ -46,6 +46,8 @@ English version below.
 - У осей настраиваются стик, гироскоп или мышь, кнопки, инверсия, мёртвая зона, нелинейность,
   усиление, сдвиг центра и способ действия.
 - «Быстрая настройка»: добавить гироскоп, взять готовую раскладку или поменять стики местами.
+- «Совпадения»: кнопки, на которых сразу несколько действий, отдельно по каждой технике.
+  Лишнее снимается крестиком. Не каждое совпадение является ошибкой.
 - «Сохранить файл управления» создаёт Psycho_controls_{название}.blk в папке игры. Прежний
   файл с этим именем сохраняется с окончанием .old.
 Долгое и двойное нажатие назначаются в самой игре, редактор их сохраняет.
@@ -139,6 +141,8 @@ The War Thunder tab. Choose the original file at the top: the current in-game co
 - Axes: stick, gyro or mouse, buttons, inversion, dead zone, nonlinearity, multiplier,
   center offset and the way the deflection works.
 - "Quick setup": add the gyro, take the ready-made layout or swap the sticks.
+- "Overlaps": buttons with several actions at once, listed for each vehicle type. The cross
+  removes a binding. Not every overlap is a mistake.
 - "Save the controls file" creates Psycho_controls_{name}.blk in the game folder. The previous
   file with this name is kept with the .old ending.
 Long and double presses are assigned in the game itself, the editor keeps them.

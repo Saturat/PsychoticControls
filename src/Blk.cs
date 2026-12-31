@@ -162,6 +162,16 @@ public class Act{
  /// Кнопки, которые относятся к оси: к максимуму, к минимуму, сброс и включение самой оси
  public string[] Parts{get{return Kind=='a'?new[]{Id+"_rangeMax",Id+"_rangeMin",Id+"_rangeSet",Id}:Kind=='k'?new[]{Id}:new string[0];}}
  public string Name(bool ru){return ru?Ru:En;}public string Text(bool ru){return ru?TextRu:TextEn;}public string Group(bool ru){return ru?GroupRu:GroupEn;}
+ // ---------- совпадения ----------
+ /// Действует только в ангаре, на карте удара или в открытом списке: с боевыми кнопками не пересекается
+ public bool Aside{get{return Id.StartsWith("decal_")||Id.StartsWith("hangar_")||Id.StartsWith("ID_EXPO")||Id.StartsWith("ID_VOICE_MESSAGE_")||Id.Contains("ARTILLERY")&&Sect=="common";}}
+ public class Bind{public Act A;public string Part;}
+ /// Одно сочетание у нескольких действий. Usual: так задумано в наборе самой игры
+ public class Clash{public Combo C;public bool Usual;public List<Bind> Who=new List<Bind>();}
+ /// Совпадения раздела: действия раздела между собой и с общими. Общие между собой показываются только в разделе «Общее»
+ public static List<Clash> Clashes(Controls c,List<Section> all,string sect){var r=new Dictionary<string,Clash>();var use=all.Where(s=>s.Id==sect||s.Id=="common"&&sect!="other");
+  foreach(var a in use.SelectMany(s=>s.Items))foreach(var p in a.Parts)foreach(var k in c.Keys(p)){string id=k.Id+(a.Aside?"|"+a.Sect+a.GroupEn:"");Clash h;if(!r.TryGetValue(id,out h))r[id]=h=new Clash{C=k,Usual=true};h.Who.Add(new Bind{A=a,Part=p});if(!c.Default(p).Any(x=>x.Id==k.Id))h.Usual=false;}
+  return r.Values.Where(h=>h.Who.Count>1&&h.Who.Any(w=>w.A.Sect==sect)).ToList();}
  // ---------- все описания ----------
  public class Section{public string Id,Ru,En;public readonly List<Act> Items=new List<Act>();}
  public static List<Section> Read(IEnumerable<string> files){var r=new List<Section>();var all=new Dictionary<string,Act>();var later=new List<KeyValuePair<Act,string>>();Section s=null;string gr="",ge="";
