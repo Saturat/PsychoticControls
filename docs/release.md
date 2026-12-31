@@ -3,6 +3,9 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Исправлено в 1.1.1**
+- Двойной щелчок по Uninstall.exe открывает удаление программы, а не установку.
+
 **Новое в 1.1**
 - Редактор управления War Thunder: клавиатура, мышь и геймпад на схеме, цвет клавиш по назначению, описания действий, оси и настройки.
 - Список совпадений клавиш по каждой технике.
@@ -18,6 +21,9 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Fixed in 1.1.1**
+- Double-clicking Uninstall.exe opens removal instead of setup.
 
 **New in 1.1**
 - War Thunder controls editor: keyboard, mouse and controller diagrams, keys colored by purpose, action descriptions, axes and settings.
