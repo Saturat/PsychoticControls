@@ -14,7 +14,9 @@ abstract class Scene:FrameworkElement{
  static readonly System.Collections.Generic.Dictionary<string,Pen> pens=new System.Collections.Generic.Dictionary<string,Pen>();
  protected struct P3{public double X,Y,Z;public P3(double x,double y,double z){X=x;Y=y;Z=z;}}
  protected static double Clamp(double v){return Math.Max(-1,Math.Min(1,v));}
- static double Depth(P3 p){return(2.6-p.Y)*.516+(p.Z+3.4)*.856;}
+ /// Глаз зрителя: из этой точки построена перспектива
+ protected static readonly P3 Eye=new P3(0,2.6,-3.4);
+ protected static double Depth(P3 p){return(2.6-p.Y)*.516+(p.Z+3.4)*.856;}
  protected double Zoom(P3 p){return F/Depth(p);}
  protected Point At(P3 p){double k=Zoom(p);return new Point(Cx+p.X*k,Cy-((p.Y-2.6)*.856+(p.Z+3.4)*.516)*k);}
  protected Point At(double x,double y,double z){return At(new P3(x,y,z));}
@@ -39,15 +41,28 @@ class StickView:Scene{
   // гофра: стопка колец, которая тянется за ручкой
   for(int i=0;i<7;i++){double h=i*.055,q=.44-i*.045;var c=Mix(L(0,h,0),h,i/7.0);d.DrawGeometry(i%2==0?Fold1:Fold2,null,Disc(c,q));}
   Tube(d,Metal,new[]{L(0,.36,0),L(0,.66,0)},new[]{.06,.06});
-  // рукоятка: силуэт, выдавленный в глубину; сначала дальние и боковые грани, потом лицевая
-  int N=Shape.Length;var f=new Point[N];var e=new Point[N];for(int i=0;i<N;i++){f[i]=At(L(Shape[i].X,Shape[i].Y,-.12));e[i]=At(L(Shape[i].X*.86,Shape[i].Y,.12));}
-  d.DrawGeometry(Side,Soft(Side,3),Poly(e));for(int i=0;i<N;i++){int j=(i+1)%N;var w=Shape[j]-Shape[i];var c=w.X<-.05?Top:Side;d.DrawGeometry(c,Soft(c,3),Poly(f[i],f[j],e[j],e[i]));}
-  d.DrawGeometry(Grip,Soft(GripEdge,1.5),Poly(f));
-  for(int i=0;i<4;i++)d.DrawLine(Soft(Side,2),At(L(-.055,.84+i*.075,-.12)),At(L(.065,.84+i*.075,-.12)));
-  Dot(d,L(-.13,1.44,-.13),.068,Dark,Look.Ink);Dot(d,L(.1,1.48,-.13),.045,Look.Axis[0],null);Dot(d,L(.1,1.33,-.13),.035,Dark,null);d.Pop();}
+  // рукоятка: объёмное тело из четырёх сечений в глубину. Видны только грани, повёрнутые к зрителю, дальние рисуются первыми
+  int N=Shape.Length;var v=new P3[4,N];for(int k=0;k<4;k++)for(int i=0;i<N;i++){var s=k==0||k==3?Inner[i]:Shape[i];v[k,i]=L(s.X,s.Y,Deep[k]);}
+  var faces=new System.Collections.Generic.List<Tuple<double,Brush,Geometry>>();
+  for(int k=0;k<3;k++)for(int i=0;i<N;i++){int j=(i+1)%N;P3 a=v[k,i],b=v[k,j],c=v[k+1,j],e=v[k+1,i];var w=Shape[j]-Shape[i];
+   var nr=Cross(Sub(b,a),Sub(e,a));var o=L(w.Y,-w.X,0);if(Dot3(nr,o)<0)nr=new P3(-nr.X,-nr.Y,-nr.Z);var mid=new P3((a.X+b.X+c.X+e.X)/4,(a.Y+b.Y+c.Y+e.Y)/4,(a.Z+b.Z+c.Z+e.Z)/4);
+   if(Dot3(nr,Sub(Eye,mid))<=0)continue;faces.Add(Tuple.Create(Depth(mid),Lit(nr),Poly(At(a),At(b),At(c),At(e))));}
+  faces.Sort((a,b)=>b.Item1.CompareTo(a.Item1));foreach(var q in faces)d.DrawGeometry(q.Item2,Soft(q.Item2,1),q.Item3);
+  var f=new Point[N];for(int i=0;i<N;i++)f[i]=At(v[0,i]);d.DrawGeometry(Grip,Soft(GripEdge,1),Poly(f));
+  for(int i=0;i<4;i++)d.DrawLine(Soft(Side,2),At(L(-.05,.84+i*.075,Deep[0])),At(L(.055,.84+i*.075,Deep[0])));
+  Dot(d,L(-.13,1.44,-.155),.068,Dark,Look.Ink);Dot(d,L(.1,1.48,-.155),.045,Look.Axis[0],null);Dot(d,L(.09,1.33,-.155),.035,Dark,null);d.Pop();}
  // контур рукоятки со стороны пилота: упор для ладони, хват, широкая головка
  static readonly Point[] Shape={new Point(-.15,.62),new Point(.19,.62),new Point(.25,.68),new Point(.23,.73),new Point(.11,.78),new Point(.10,1.12),new Point(.20,1.26),new Point(.21,1.52),new Point(.14,1.6),new Point(-.17,1.6),new Point(-.26,1.52),new Point(-.26,1.36),new Point(-.12,1.18),new Point(-.10,.78),new Point(-.18,.72),new Point(-.19,.66)};
- static readonly Brush Side=Look.B("#3A3050"),Top=Look.B("#A99BC8"),GripEdge=Look.B("#8C7DAE"),Fold1=Look.B("#3F3553"),Fold2=Look.B("#2B2338");
+ // сечения по глубине: у переднего и заднего контур меньше, отсюда скошенные кромки
+ static readonly double[] Deep={-.15,-.1,.1,.15};static readonly Point[] Inner=Inset(Shape,.03);
+ static Point[] Inset(Point[] a,double k){int n=a.Length;var r=new Point[n];for(int i=0;i<n;i++){Vector p=a[i]-a[(i+n-1)%n],q=a[(i+1)%n]-a[i];p.Normalize();q.Normalize();var m=new Vector(-p.Y-q.Y,p.X+q.X);r[i]=a[i]+m*(k/(1+p.X*q.X+p.Y*q.Y));}return r;}
+ // свет сверху слева, со стороны пилота. Оттенки готовятся заранее: кисти на каждый кадр не создаются
+ static readonly P3 Sun=new P3(-.5,.75,-.43);static readonly Brush[] Tones=MakeTones();
+ static Brush[] MakeTones(){var r=new Brush[33];for(int i=0;i<33;i++){double t=i/32.0;r[i]=new SolidColorBrush(Color.FromRgb((byte)(70+t*113),(byte)(57+t*111),(byte)(98+t*113)));r[i].Freeze();}return r;}
+ static Brush Lit(P3 n){double l=Math.Sqrt(Dot3(n,n));return Tones[l<1e-9?0:(int)Math.Round(32*Math.Max(0,Math.Min(1,.22+.78*Dot3(n,Sun)/l)))];}
+ static P3 Sub(P3 a,P3 b){return new P3(a.X-b.X,a.Y-b.Y,a.Z-b.Z);}static double Dot3(P3 a,P3 b){return a.X*b.X+a.Y*b.Y+a.Z*b.Z;}
+ static P3 Cross(P3 a,P3 b){return new P3(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);}
+ static readonly Brush Side=Look.B("#3A3050"),GripEdge=Look.B("#8C7DAE"),Fold1=Look.B("#3F3553"),Fold2=Look.B("#2B2338");
  Geometry Disc(P3 c,double r){var a=new Point[28];for(int i=0;i<28;i++){double t=i*Math.PI/14;a[i]=At(c.X+r*Math.Cos(t),c.Y,c.Z+r*Math.Sin(t));}return Poly(a);}
  static P3 Mix(P3 a,double y,double k){return new P3(a.X*k,y+(a.Y-y)*k,a.Z*k);}
  void Dot(DrawingContext d,P3 p,double r,Brush b,Brush inner){var c=At(p);double k=r*Zoom(p);d.DrawEllipse(b,null,c,k,k);if(inner!=null)d.DrawEllipse(inner,null,c,k*.45,k*.45);}
