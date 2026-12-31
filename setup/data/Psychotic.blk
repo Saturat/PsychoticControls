@@ -4213,10 +4213,12 @@ controls{
     }
 
     helicopter_camx{
+      mouseAxisId:i=0
       axisId:i=10
     }
 
     helicopter_camy{
+      mouseAxisId:i=1
       axisId:i=11
     }
 
@@ -4506,6 +4508,10 @@ controls{
   }
 
   params{
+    USEROPT_MOUSE_USAGE:i=4
+    USEROPT_AUTOTRIM:b=yes
+    USEROPT_INSTRUCTOR_ENABLED:b=no
+    USEROPT_HELPERS_MODE:i=2
     trackIrZoom:b=no
     mouseJoystick:b=no
     USEROPT_MOUSE_USAGE_NO_AIM:i=3

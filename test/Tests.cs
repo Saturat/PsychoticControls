@@ -44,6 +44,7 @@ static class Tests{
   c=Controls.Read("content{\n controls{\n  version:i=5\n }\n settings{\n }\n gui_options{\n  OPTIONS_MODE_GAMEPLAY{\n   USEROPT_HELPERS_MODE:i=0\n   USEROPT_MOUSE_USAGE:i=2\n   USEROPT_MOUSE_USAGE_NO_AIM:i=16\n   USEROPT_LOAD_FUEL_AMOUNT:i=36\n  }\n }\n machineId:t=\"x\"\n}\n");
   Ok("профиль игры: роль мыши перенесена, лишнее нет",c.Param("USEROPT_MOUSE_USAGE")=="1"&&c.Param("USEROPT_MOUSE_USAGE_NO_AIM")=="3"&&!c.Text().Contains("FUEL")&&!c.Text().Contains("machineId"),flat(c.Text()));
   c.Param("USEROPT_MOUSE_USAGE","i","3");c.Role("USEROPT_MOUSE_USAGE");Ok("роль мыши меняет помощь и оси",c.Param("USEROPT_HELPERS_MODE")=="1"&&c.Param("USEROPT_MOUSE_USAGE_NO_AIM")=="2"&&c.Axis("elevator","mouseAxisId")=="1"&&c.Axis("camy","mouseAxisId")=="-1");
+  var rd=Controls.Read(ready);Ok("готовая раскладка: инструктор выключен, мышь осматривается",rd.Param("USEROPT_INSTRUCTOR_ENABLED")=="no"&&rd.Param("USEROPT_HELPERS_MODE")=="2"&&rd.Param("USEROPT_MOUSE_USAGE")=="4"&&rd.Axis("camx","mouseAxisId")=="0"&&rd.Axis("helicopter_camx","mouseAxisId")=="0"&&rd.Axis("elevator","mouseAxisId")=="-1");
   c.Param("USEROPT_HELPERS_MODE","i","3");c.Role("USEROPT_HELPERS_MODE");Ok("полный реализм выключает помощь",c.Param("USEROPT_INSTRUCTOR_ENABLED")=="no"&&c.Param("USEROPT_AUTOTRIM")=="no"&&c.Param("USEROPT_MOUSE_USAGE")=="3");
  }
  static void Main(string[] args){
