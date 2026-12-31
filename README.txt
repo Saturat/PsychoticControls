@@ -1,0 +1,147 @@
+﻿PSYCHOTIC CONTROLS 1.0
+Гироскоп геймпада в качестве джойстика с тремя осями: крен, тангаж, рыскание.
+English version below.
+
+ТРЕБОВАНИЯ
+- Windows 10 или 11, 64 бита
+- геймпад с гироскопом: DualSense, DualShock 4 или другой, поддерживаемый DS4Windows
+Драйверы ViGEmBus и HidHide и программу DS4Windows устанавливает Setup Wizard.
+
+ПЕРВЫЙ ЗАПУСК
+1. Запустите PsychoticControls-Setup.exe и установите программу. Без установки: распакуйте
+   архив целиком и запустите PsychoticControls.exe. Windows может предупредить
+   о неизвестном издателе: программа не имеет платной цифровой подписи.
+2. Выполните шаги вкладки Setup Wizard по порядку:
+   1) Виртуальный геймпад Steam. Отключите Steam Input: он создаёт собственный геймпад
+      и нарушает работу управления. Снимок экрана: setup\data\steam-input.png
+      - Steam -> Settings (Настройки) -> Controller (Контроллер) -> Advanced Settings
+        (Дополнительные настройки)
+      - Enable Steam Input for Xbox controllers: отключить
+      - PlayStation Controller Support: Not Enabled (Не включено)
+      - переключатели для Switch Pro и generic controllers: отключить
+      - если War Thunder запускается через Steam: Библиотека -> War Thunder -> Свойства ->
+        Контроллер -> отключить Steam Input для игры
+   2) Драйвер ViGEmBus. Загружается с официальной страницы и проверяется.
+   3) DS4Windows. Устанавливается при отсутствии, включается передача данных гироскопа,
+      добавляется профиль «WT Air Sim». Прежние настройки сохраняются в папке
+      psychotic_backup_... рядом с настройками DS4Windows.
+   4) Дублирование джойстиков. Программа определяет, видит ли игра физический геймпад
+      вместе с виртуальным, и скрывает физический с помощью драйвера HidHide.
+   5) Управление War Thunder. Укажите папку игры и выберите для каждого пресета
+      «Добавить три оси» или «Полное управление». Создаются новые файлы
+      Psycho_controls_{название}.blk, исходные пресеты не изменяются.
+3. В игре откройте Управление -> Импорт из файла и выберите Psycho_controls_....blk
+4. Наклоните геймпад: ручка и педали в левой панели должны двигаться. Запускайте
+   программу до запуска игры.
+
+В других играх назначьте оси вручную. Кнопка «Определить ось в игре» двигает только одну ось.
+Действия Setup Wizard описаны в скриптах папки setup и доступны для проверки.
+
+РЕЖИМЫ ОСИ
+Наклон    отклонение соответствует углу наклона и сохраняется, пока геймпад наклонён.
+Скорость  отклонение соответствует скорости поворота геймпада.
+Выкл      ось не используется.
+
+СБРОС В ЦЕНТР
+По умолчанию: нажатие тачпада до щелчка. Изменяется на вкладке «Кнопки».
+
+ПРОФИЛИ
+Список профилей находится справа вверху. «Создать базовый пресет» добавляет профиль
+«Самолёт: наклон» со значениями по умолчанию, существующие профили сохраняются.
+Язык переключается рядом: RU / EN.
+
+ДИАГНОСТИКА
+Панель «Состояние» слева показывает каждый компонент и необходимое действие.
+- Виртуальный джойстик: драйвер не установлен. Выполните шаг 2, затем перезагрузите компьютер.
+- DS4Windows: не запущен. Нажмите «Запустить DS4Windows». Программа также запускает его
+  при старте, это отключается на вкладке «Настройки».
+- DS4Windows: выбран другой профиль. Для полётов выберите «WT Air Sim».
+- Гироскоп: нет данных. Повторите шаг 3.
+- Дублирование: обнаружено. Выполните шаг 4 и перезапустите игру.
+- War Thunder: нужен перезапуск. Состав джойстиков изменился после запуска игры.
+- Рыскание постепенно смещается. Положите геймпад на стол на несколько секунд
+  и установите центр повторно.
+
+УДАЛЕНИЕ
+Установленная программа удаляется в параметрах Windows (Приложения). Видимость геймпада
+восстанавливается автоматически. DS4Windows, ViGEmBus и HidHide удаляются отдельно.
+Версия без установки:
+1. На шаге 4 нажмите «Вернуть видимость геймпада»: без этого геймпад останется скрытым
+   от игр.
+2. Отключите «Запускать при входе в Windows», закройте программу и удалите папку.
+По умолчанию программа запускается свёрнутой и при закрытии окна остаётся в области
+уведомлений: двойной щелчок по значку открывает окно. Изменяется на вкладке «Настройки».
+Настройки хранятся в файле settings.json рядом с программой.
+
+------------------------------------------------------------------------------
+
+Controller gyro as a three-axis joystick: roll, pitch, yaw.
+
+REQUIREMENTS
+- Windows 10 or 11, 64-bit
+- a controller with a gyro: DualSense, DualShock 4 or another one supported by DS4Windows
+Setup Wizard installs the ViGEmBus and HidHide drivers and DS4Windows.
+
+FIRST RUN
+1. Run PsychoticControls-Setup.exe and install the app. Without installation: unpack the
+   whole archive and run PsychoticControls.exe. Windows may warn about an unknown
+   publisher: the app has no paid code signature.
+2. Complete the steps on the Setup Wizard tab in order:
+   1) Steam virtual controller. Turn off Steam Input: it creates its own controller and
+      interferes with the controls. Screenshot: setup\data\steam-input.png
+      - Steam -> Settings -> Controller -> Advanced Settings
+      - Enable Steam Input for Xbox controllers: off
+      - PlayStation Controller Support: Not Enabled
+      - switches for Switch Pro and generic controllers: off
+      - if War Thunder is started through Steam: Library -> War Thunder -> Properties ->
+        Controller -> disable Steam Input for the game
+   2) ViGEmBus driver. Downloaded from the official page and verified.
+   3) DS4Windows. Installed if missing, gyro output is turned on and the "WT Air Sim"
+      profile is added. The previous settings are kept in a psychotic_backup_... folder
+      next to the DS4Windows settings.
+   4) Duplicate controllers. The app detects whether the game sees the physical controller
+      along with the virtual one and hides the physical one with the HidHide driver.
+   5) War Thunder controls. Select the game folder and choose "Add three axes" or
+      "Full controls" for each preset. New Psycho_controls_{name}.blk files are created,
+      the original presets are not changed.
+3. In the game, open Controls -> Import from file and select Psycho_controls_....blk
+4. Tilt the controller: the stick and pedals in the left panel should move. Start the app
+   before starting the game.
+
+In other games, bind the axes manually. "Identify axis in game" moves one axis only.
+The setup actions are plain scripts in the setup folder and can be reviewed.
+
+AXIS MODES
+Tilt    deflection follows the tilt angle and is held while the controller is tilted.
+Speed   deflection follows the rotation speed of the controller.
+Off     the axis is not used.
+
+RE-CENTER
+Default: press the touchpad until it clicks. Change it on the Buttons tab.
+
+PROFILES
+The profile list is at the top right. "Create basic preset" adds the "Aircraft: tilt"
+profile with default values, existing profiles are kept.
+The language switch is next to it: RU / EN.
+
+DIAGNOSTICS
+The Status panel on the left shows every component and the action required.
+- Virtual controller: no driver. Complete step 2, then restart the computer.
+- DS4Windows: not running. Press "Start DS4Windows". The app also starts it at launch,
+  this can be turned off on the Settings tab.
+- DS4Windows: another profile is selected. Select "WT Air Sim" for flying.
+- Gyro: no data. Repeat step 3.
+- Duplicates: detected. Complete step 4 and restart the game.
+- War Thunder: restart needed. The set of controllers changed after the game started.
+- Yaw drifts gradually. Leave the controller on a table for a few seconds and re-center.
+
+REMOVAL
+The installed app is removed in Windows settings (Apps). The controller becomes visible
+again automatically. DS4Windows, ViGEmBus and HidHide are removed separately.
+Version without installation:
+1. In step 4, press "Make the controller visible again": otherwise the controller stays
+   hidden from games.
+2. Turn off "Start with Windows", close the app and delete the folder.
+By default the app starts minimized and stays in the tray when the window is closed:
+double-click the icon to open the window. Change it on the Settings tab.
+Settings are stored in settings.json next to the app.

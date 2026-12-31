@@ -1,0 +1,22 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        shell: powershell
+        run: ./test.ps1
+      - name: Build
+        shell: powershell
+        run: ./build.ps1
+      - name: Publish release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME dist/PsychoticControls-Setup.exe dist/PsychoticControls-portable.zip --title "Psychotic Controls $env:GITHUB_REF_NAME" --notes-file docs/release.md

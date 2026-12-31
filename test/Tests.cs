@@ -1,0 +1,68 @@
+using System;using System.IO;using System.Net;using System.Net.Sockets;using System.Threading;using Psychotic;
+static class Tests{
+ static int bad,n;static void Ok(string s,bool v,string info=""){n++;if(!v)bad++;Console.WriteLine((v?"ok   ":"FAIL ")+s+(info==""?"":"  ["+info+"]"));}
+ static bool Near(double a,double b,double e=.03){return Math.Abs(a-b)<=e;}
+ static string V(double[] o){return string.Format(System.Globalization.CultureInfo.InvariantCulture,"{0:0.00} {1:0.00} {2:0.00}",o[0],o[1],o[2]);}
+ // геймпад: матрица «геймпад -> мир»
+ class Sim{public double[,] R=Rot(0,40);public Motion M=new Motion();public Settings S=new Settings();public Profile P=new Profile();public double[] Bias={0,0,0};public Action<double[],double[]> Send;const double D=.004;
+  public static double[,] Rot(int ax,double deg){double a=deg*Math.PI/180,c=Math.Cos(a),s=Math.Sin(a);return ax==0?new[,]{{1,0,0},{0,c,-s},{0,s,c}}:ax==1?new[,]{{c,0,s},{0,1,0},{-s,0,c}}:new[,]{{c,-s,0},{s,c,0},{0,0,1.0}};}
+  static double[,] Mul(double[,] A,double[,] B){var r=new double[3,3];for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++)r[i,j]+=A[i,k]*B[k,j];return r;}
+  public Sim(){S.Fix();P.Fix();Hold(.3);}
+  public double[] Up(){return new[]{R[1,0],R[1,1],R[1,2]};}
+  public void Hold(double t,bool c=false,bool pause=false){for(int i=0;i<t/D;i++)One(new double[3],c,pause);}
+  void One(double[] w,bool c=false,bool pause=false){for(int k=0;k<3;k++)w[k]+=Bias[k];if(Send!=null)Send(Up(),w);else M.Step(Up(),w,D,S,P,c,pause);}
+  // поворот вокруг мировой оси за время t
+  public void World(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];for(int k=0;k<3;k++)w[k]=deg/t*R[ax,k];R=Mul(Rot(ax,deg/c),R);One(w);}}
+  public void Body(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];w[ax]=deg/t;R=Mul(R,Rot(ax,deg/c));One(w);}}}
+ static void Main(){
+  var s=new Sim();Ok("покой = 0",V(s.M.Out)=="0.00 0.00 0.00",V(s.M.Out));
+  s.World(2,-20);Ok("наклон: крен вправо 20",Near(s.M.Out[0],18.5/33.5)&&Near(s.M.Out[1],0)&&Near(s.M.Out[2],0),V(s.M.Out));
+  s.Hold(5);Ok("наклон: крен держится 5 с",Near(s.M.Out[0],18.5/33.5),V(s.M.Out));
+  s=new Sim();s.Body(0,15);Ok("наклон: нос вверх 15",Near(s.M.Out[1],13.5/23.5)&&Near(s.M.Out[0],0),V(s.M.Out));
+  s=new Sim();s.World(1,-20);double y=s.M.Out[2];s.Hold(3);Ok("наклон: рыскание держится",Near(y,16/26.0)&&s.M.Out[2]>y-.05,y.ToString("0.00")+" -> "+V(s.M.Out));
+  s.Hold(.1,true);s.Hold(.2);Ok("сброс центра",V(s.M.Out)=="0.00 0.00 0.00",V(s.M.Out));
+  s=new Sim();s.P.Roll.Sensitivity=2;s.World(2,-10);Ok("чувствительность 200%",Near(s.M.Out[0],8.5/16),V(s.M.Out));
+  s=new Sim();s.P.Roll.Invert=true;s.P.Roll.Limit=.5;s.World(2,-60);Ok("наоборот и предел 50%",Near(s.M.Out[0],-.5),V(s.M.Out));
+  s=new Sim();s.P.Roll.Curve=2;s.World(2,-20);Ok("кривая 2",Near(s.M.Out[0],Math.Pow(18.5/33.5,2)),V(s.M.Out));
+  s=new Sim();s.P.Pitch.Mode="off";s.Body(0,15);Ok("ось выключена",s.M.Out[1]==0,V(s.M.Out));
+  s=new Sim();s.Hold(.2,false,true);s.World(2,-20);var ps=new Sim();ps.World(2,-20);ps.Hold(.1,false,true);Ok("пауза обнуляет",ps.M.Out[0]==0,V(ps.M.Out));
+  // режим скорости
+  for(int ax=0;ax<3;ax++){s=new Sim();for(int i=0;i<3;i++){s.P[i].Mode="speed";s.P[i].FullSpeed=120;}
+   if(ax==0)s.World(2,-30);else if(ax==1)s.Body(0,30);else s.World(1,-30);double mv=s.M.Out[ax];string during=V(s.M.Out);bool cross=true;for(int i=0;i<3;i++)if(i!=ax)cross&=Near(s.M.Out[i],0);
+   s.Hold(1.2);Ok("скорость: ось "+"крен,тангаж,рыскание".Split(',')[ax]+" работает только в движении",Near(mv,57/117.0)&&cross&&s.M.Out[ax]==0,during+" -> стоп -> "+V(s.M.Out));}
+  s=new Sim();s.P.Roll.Mode="speed";s.World(2,-30);s.World(2,30);Ok("скорость: обратное движение даёт минус",s.M.Out[0]<-.45,V(s.M.Out));
+  s=new Sim();s.P.Roll.Mode="speed";s.World(2,-20);s.Body(0,15);Ok("смешанные режимы: крен по скорости, тангаж по наклону",s.M.Out[1]>.4&&Math.Abs(s.M.Out[0])<.12,V(s.M.Out));
+  s=new Sim();s.P.Roll.SmoothMs=200;s.World(2,-20,.02);double q=s.M.Out[0];s.Hold(2);Ok("плавность",q<.15&&Near(s.M.Out[0],18.5/33.5),q.ToString("0.00")+" -> "+V(s.M.Out));
+  s=new Sim();s.Bias=new[]{.4,.5,-.3};s.Hold(8);s.Hold(.1,true);s.Hold(30);Ok("уход датчика убирается сам",V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<1,s.M.Angle[2].ToString("0.00")+"°");
+  // каналы
+  var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
+  P.Yaw.Output="LX";m=VirtualPad.Mix(new[]{.5,0,.2},P);Ok("две оси в один канал складываются, курок отпущен",Near(m[0],.7,1e-9)&&double.IsNaN(m[4]));
+  // кнопки
+  var pk=new byte[100];pk[56]=1;uint touch=Engine.Mask(pk);pk[39]=1;uint press=Engine.Mask(pk);pk[62]=1;uint two=Engine.Mask(pk);var b=new Bind().Set("pad:TouchClick");
+  Ok("касание не сбрасывает, нажатие сбрасывает, двумя пальцами нет",!b.Down(touch)&&b.Down(press)&&!b.Down(two));
+  pk=new byte[100];pk[37]=4;uint l1=Engine.Mask(pk);pk[37]=4|64;uint both=Engine.Mask(pk);b=new Bind().Set("pad:L1+Cross");Ok("сочетание L1+крестик",!b.Down(l1)&&b.Down(both)&&Bind.FromMask(both)=="pad:L1+Cross",Bind.Label("pad:L1+Cross",true));
+  int bit=0;bool map=true;foreach(var nm in "Share L3 R3 Options DpadUp DpadRight DpadDown DpadLeft L2 R2 L1 R1 Triangle Circle Cross Square".Split(' ')){pk=new byte[100];pk[36+bit/8]=(byte)(1<<bit%8);map&=Bind.FromMask(Engine.Mask(pk))=="pad:"+nm;bit++;}Ok("все 16 кнопок на своих местах (протокол DSU)",map);
+  // настройки
+  var dir=Path.Combine(Path.GetTempPath(),"pc-test-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(dir);var file=Path.Combine(dir,"settings.json");
+  var st=new Store(file);st.S.Current.Roll.Sensitivity=1.7;st.S.Current.ResetBind="key:120";st.Save();var s2=new Store(file);Ok("сохранение и чтение",s2.S.Current.Roll.Sensitivity==1.7&&s2.S.Current.ResetBind=="key:120"&&s2.S.Profiles.Count==2);
+  File.WriteAllText(file,"{\"Profiles\":[{\"Name\":\"A\",\"Roll\":{\"Range\":9999,\"Mode\":\"zzz\"}},{\"Name\":\"A\"}]}");s2=new Store(file);Ok("неполный файл: значения по умолчанию и границы",s2.S.Profiles[0].Roll.Range==90&&s2.S.Profiles[0].Roll.Mode=="position"&&s2.S.Profiles[0].Pitch.Range==25&&s2.S.Port==26760&&s2.S.Profiles[0].Name!=s2.S.Profiles[1].Name);
+  File.WriteAllText(file,"{мусор");s2=new Store(file);Ok("испорченный файл не роняет программу",s2.S.Profiles.Count==2&&File.Exists(file+".broken"));
+  // сеть: поддельный DSU-сервер
+  using(var srv=new UdpClient(new IPEndPoint(IPAddress.Loopback,0))){st=new Store(Path.Combine(dir,"net.json"));st.S.Port=((IPEndPoint)srv.Client.LocalEndPoint).Port;var e=new Engine(st,true);double[] last=null;e.Tap=(o,bt)=>last=(double[])o.Clone();e.Start();
+   IPEndPoint cl=new IPEndPoint(IPAddress.Any,0);srv.Client.ReceiveTimeout=4000;var r1=srv.Receive(ref cl);var r2=srv.Receive(ref cl);Ok("запросы к серверу",r1.Length==20&&r2.Length==28);
+   var sm=new Sim();ulong t=1;sm.Send=(up,w)=>{var p=new byte[100];p[0]=68;p[1]=83;p[2]=85;p[3]=83;BitConverter.GetBytes(0x100002u).CopyTo(p,16);p[21]=2;p[30]=5;BitConverter.GetBytes(t+=4000).CopyTo(p,68);
+     var f=new[]{-up[0],-up[1],-up[2],w[0],-w[1],-w[2]};for(int i=0;i<6;i++)BitConverter.GetBytes((float)f[i]).CopyTo(p,76+4*i);srv.Send(p,100,cl);Thread.Sleep(1);};
+   sm.Hold(.4);sm.World(2,-20);Thread.Sleep(60);Ok("пакеты -> оси",last!=null&&Near(last[0],18.5/33.5,.05),last==null?"нет":V(last));
+   Thread.Sleep(900);Ok("датчики пропали -> 0",last[0]==0&&last[1]==0);
+   e.Wiggle(1);Thread.Sleep(Engine.WiggleDelay+700);Ok("показ одной оси игре",Math.Abs(last[1])>.5&&last[0]==0&&last[2]==0,V(last));e.End();}
+  // дублирование джойстиков
+  {GameDevice D(int v,int pid,string id,int idx=-1){return new GameDevice{Vid=v,Pid=pid,Instance=id,Index=idx,Virtual=idx>=0};}
+   string J(string path,string kind,int mine,bool data,params GameDevice[] d){var q=new Snapshot();q.Devices.AddRange(d);Psychotic.Monitor.Judge(q,path,kind,mine,data);return q.Double+(q.Others.Count>0?"+"+q.Others.Count:"");}
+   var me=D(0x54C,0x5C4,"ME",2);var xb=D(0x45E,0x28E,"XB",1);var ds=D(0x54C,0xCE6,"DS");var hotas=D(0x44F,0xB10A,"HOTAS");
+   Ok("обычный набор: дублей нет",J("DS","ds4",2,true,me,xb)=="");Ok("виден физический геймпад",J("DS","ds4",2,true,me,xb,ds)=="physical");
+   Ok("отдельный джойстик не считается дублем",J("DS","ds4",2,true,me,xb,hotas)=="+1");Ok("DS4Windows не ответил: геймпад Sony при живом гироскопе",J("","ds4",2,true,me,xb,ds)=="physical"&&J(null,"ds4",2,false,me,xb,ds)=="+1");
+   Ok("второй виртуальный DualShock 4",J("DS","ds4",2,true,me,D(0x54C,0x5C4,"B",3))=="twin");Ok("лишние виртуальные Xbox",J("DS","ds4",2,true,me,xb,D(0x45E,0x28E,"X2",3))=="many");Ok("режим Xbox 360 вместе с DS4Windows",J("DS","x360",2,true,xb,D(0x45E,0x28E,"ME",2))=="");
+   Ok("путь -> экземпляр",DeviceList.Instance(@"\\?\hid#vid_054c&pid_05c4#2&5&0&0000#{4d1e55b2}")==@"HID\VID_054C&PID_05C4\2&5&0&0000");
+   Ok("Steam Input из файла",Psychotic.Monitor.SteamState("\"SteamController_PSSupport\"\t\t\"0\"")=="off"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"2\"")=="on"&&Psychotic.Monitor.SteamState("")=="unknown"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"0\"\n\"SteamController_XBoxSupport\" \"1\"")=="on"&&Psychotic.Monitor.SteamState("\"SteamController_PSSupport\" \"0\"\n\"SteamController_XBoxSupport\" \"0\"")=="off");}
+  Directory.Delete(dir,true);Console.WriteLine(bad==0?"ВСЕ "+n+" ПРОШЛИ":bad+" из "+n+" НЕ ПРОШЛИ");Environment.Exit(bad);}
+}

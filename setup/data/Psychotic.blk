@@ -1,0 +1,4647 @@
+controls{
+  version:i=5
+  appliedFallbacksVer:i=3
+
+  basePresetPaths{
+    default:t="config/hotkeys/hotkey.keyboard_ver1.blk"
+  }
+
+  hotkeys{
+    ID_CAMERA_GUNNER_HELICOPTER{
+    }
+
+    ID_CAMERA_VIRTUAL_FPS_HELICOPTER{
+    }
+
+    ID_CAMERA_TPS_HELICOPTER{
+    }
+
+    ID_CAMERA_BOMBVIEW{
+    }
+
+    ID_CAMERA_GUNNER{
+    }
+
+    ID_CAMERA_DEFAULT{
+    }
+
+    ID_CAMERA_TPS{
+    }
+
+    ID_SELECT_GM_GUN_SPECIAL{
+      keyboardKey:i=63
+    }
+
+    ID_SELECT_GM_GUN_SPECIAL{
+      keyboardKey:i=56
+      keyboardKey:i=33
+    }
+
+    ID_AAM{
+      mouseButton:i=1
+    }
+
+    ID_AAM{
+      keyboardKey:i=64
+    }
+
+    ID_AAM{
+      joyButton:i=34
+    }
+
+    ID_AAM_HELICOPTER{
+      mouseButton:i=1
+    }
+
+    ID_AAM_HELICOPTER{
+      keyboardKey:i=64
+    }
+
+    ID_AAM_HELICOPTER{
+      joyButton:i=34
+    }
+
+    ID_ACTION_BAR_ITEM_1{
+      keyboardKey:i=2
+    }
+
+    ID_ACTION_BAR_ITEM_1{
+      joyButton:i=18
+    }
+
+    ID_ACTION_BAR_ITEM_2{
+      keyboardKey:i=3
+    }
+
+    ID_ACTION_BAR_ITEM_2{
+      joyButton:i=21
+    }
+
+    ID_ACTION_BAR_ITEM_3{
+      keyboardKey:i=4
+    }
+
+    ID_ACTION_BAR_ITEM_3{
+      joyButton:i=19
+    }
+
+    ID_ACTION_BAR_ITEM_4{
+      keyboardKey:i=5
+    }
+
+    ID_ACTION_BAR_ITEM_4{
+      joyButton:i=20
+    }
+
+    ID_ACTION_BAR_ITEM_5{
+      keyboardKey:i=6
+    }
+
+    ID_ACTION_BAR_ITEM_5{
+      joyButton:i=26
+      joyButton:i=20
+    }
+
+    ID_ACTION_BAR_ITEM_6{
+      keyboardKey:i=7
+    }
+
+    ID_ACTION_BAR_ITEM_6{
+      joyButton:i=26
+      joyButton:i=30
+    }
+
+    ID_AGM{
+      mouseButton:i=1
+    }
+
+    ID_AGM{
+      keyboardKey:i=63
+    }
+
+    ID_AGM{
+      joyButton:i=34
+    }
+
+    ID_AGM_LOCK{
+      keyboardKey:i=57
+    }
+
+    ID_AGM_LOCK{
+      joyButton:i=26
+    }
+
+    ID_AGM_LOCK_HELICOPTER{
+      keyboardKey:i=57
+    }
+
+    ID_AGM_LOCK_HELICOPTER{
+      joyButton:i=26
+    }
+
+    ID_AIM_MEM_POINT_ADD{
+      keyboardKey:i=33
+      keyboardKey:i=4
+    }
+
+    ID_AIM_MEM_POINT_DEL{
+      keyboardKey:i=33
+      keyboardKey:i=5
+    }
+
+    ID_AIM_MEM_POINT_EDIT_SEL_TOGGLE{
+      keyboardKey:i=33
+      keyboardKey:i=8
+    }
+
+    ID_AIM_MEM_POINT_LINK_WEAPON{
+      keyboardKey:i=33
+      keyboardKey:i=6
+    }
+
+    ID_AIM_MEM_POINT_SALVO_FIRE{
+      keyboardKey:i=33
+      keyboardKey:i=9
+    }
+
+    ID_AIM_MEM_POINT_SEL_NEXT{
+      keyboardKey:i=33
+      keyboardKey:i=3
+    }
+
+    ID_AIM_MEM_POINT_SEL_PREV{
+      keyboardKey:i=33
+      keyboardKey:i=2
+    }
+
+    ID_AIM_MEM_POINT_UNLINK_WEAPON{
+      keyboardKey:i=33
+      keyboardKey:i=7
+    }
+
+    ID_AIR_BRAKE{
+      keyboardKey:i=34
+      keyboardKey:i=46
+    }
+
+    ID_AIR_BRAKE{
+      joyButton:i=21
+    }
+
+    ID_AIR_BRAKE_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=46
+    }
+
+    ID_AIR_BRAKE_HELICOPTER{
+      joyButton:i=23
+      joyButton:i=18
+    }
+
+    ID_AIR_DROP{
+      keyboardKey:i=56
+      keyboardKey:i=11
+    }
+
+    ID_AIR_REVERSE{
+      keyboardKey:i=34
+      keyboardKey:i=49
+    }
+
+    ID_AIR_REVERSE{
+      joyButton:i=25
+      joyButton:i=24
+    }
+
+    ID_ARTILLERY_CANCEL{
+      keyboardKey:i=1
+    }
+
+    ID_ARTILLERY_CANCEL{
+      joyButton:i=31
+    }
+
+    ID_ATGM_HELICOPTER{
+      mouseButton:i=1
+    }
+
+    ID_ATGM_HELICOPTER{
+      keyboardKey:i=63
+    }
+
+    ID_ATGM_HELICOPTER{
+      joyButton:i=34
+    }
+
+    ID_BAILOUT{
+      keyboardKey:i=36
+    }
+
+    ID_BAILOUT{
+      joyButton:i=23
+      joyButton:i=26
+    }
+
+    ID_BAY_DOOR{
+      keyboardKey:i=56
+      keyboardKey:i=2
+    }
+
+    ID_BAY_DOOR{
+      joyButton:i=32
+      joyButton:i=35
+    }
+
+    ID_BOMBS{
+      mouseButton:i=1
+    }
+
+    ID_BOMBS{
+      keyboardKey:i=61
+    }
+
+    ID_BOMBS{
+      joyButton:i=34
+    }
+
+    ID_BOMBS_HELICOPTER{
+      keyboardKey:i=61
+    }
+
+    ID_BOMBS_SERIES{
+      keyboardKey:i=56
+      keyboardKey:i=10
+    }
+
+    ID_BOMBS_SERIES_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=10
+    }
+
+    ID_CAMERA_BINOCULARS{
+      keyboardKey:i=48
+    }
+
+    ID_CAMERA_BINOCULARS{
+      joyButton:i=26
+      joyButton:i=32
+    }
+
+    ID_CAMERA_COMMANDER{
+      keyboardKey:i=45
+    }
+
+    ID_CAMERA_COMMANDER{
+      joyButton:i=26
+      joyButton:i=25
+    }
+
+    ID_CAMERA_DRIVER{
+      keyboardKey:i=56
+      keyboardKey:i=24
+    }
+
+    ID_CAMERA_NEUTRAL{
+      keyboardKey:i=46
+    }
+
+    ID_CAMERA_OPTICS{
+      keyboardKey:i=33
+      keyboardKey:i=47
+    }
+
+    ID_CAMERA_OPTICS{
+      joyButton:i=32
+      joyButton:i=34
+    }
+
+    ID_CAMERA_OPTICS_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=47
+    }
+
+    ID_CAMERA_OPTICS_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=34
+    }
+
+    ID_CAMERA_SEEKER{
+      keyboardKey:i=56
+      keyboardKey:i=47
+    }
+
+    ID_CAMERA_SEEKER_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=47
+    }
+
+    ID_CAMERA_SHELL_FPV{
+      keyboardKey:i=53
+    }
+
+    ID_CAMERA_SHELL_FPV_HELICOPTER{
+      keyboardKey:i=53
+    }
+
+    ID_CAMERA_VIEW_BACK{
+      keyboardKey:i=56
+      keyboardKey:i=16
+    }
+
+    ID_CAMERA_VIEW_BACK{
+      keyboardKey:i=52
+    }
+
+    ID_CAMERA_VIEW_BACK{
+      joyButton:i=33
+      joyButton:i=24
+    }
+
+    ID_CAMERA_VIEW_DOWN{
+      keyboardKey:i=56
+      keyboardKey:i=18
+    }
+
+    ID_CAMERA_VIEW_DOWN{
+      keyboardKey:i=39
+    }
+
+    ID_CAMERA_VIRTUAL_FPS{}
+
+    ID_CAMERA_VIRTUAL_TARGET_FPS_HELICOPTER{}
+
+    ID_CENTER_MOUSE_JOYSTICK{
+      keyboardKey:i=56
+      keyboardKey:i=58
+    }
+
+    ID_CENTER_MOUSE_JOYSTICK{
+      keyboardKey:i=207
+    }
+
+    ID_CHANGE_ARTILLERY_TARGETING_MODE{
+      mouseButton:i=2
+    }
+
+    ID_CHANGE_ARTILLERY_TARGETING_MODE{
+      joyButton:i=33
+    }
+
+    ID_CHANGE_SHOT_FREQ{
+      keyboardKey:i=56
+      keyboardKey:i=7
+    }
+
+    ID_CHANGE_SHOT_FREQ_HELICOPTER{
+      keyboardKey:i=9
+    }
+
+    ID_CHUTE{
+      keyboardKey:i=34
+      keyboardKey:i=18
+    }
+
+    ID_CHUTE{
+      joyButton:i=25
+      joyButton:i=35
+    }
+
+    ID_COLLAPSE_ACTION_BAR{
+      keyboardKey:i=56
+      keyboardKey:i=53
+    }
+
+    ID_COMMANDER_AIM_MODE{
+      keyboardKey:i=56
+      keyboardKey:i=43
+    }
+
+    ID_COMPLEX_ENGINE{
+      keyboardKey:i=34
+      keyboardKey:i=11
+    }
+
+    ID_CONTINUE{
+      keyboardKey:i=57
+    }
+
+    ID_CONTINUE_SETUP{
+      keyboardKey:i=57
+    }
+
+    ID_CONTINUE_SETUP{
+      joyButton:i=30
+    }
+
+    ID_CONTROL_MODE{
+      keyboardKey:i=51
+    }
+
+    ID_CONTROL_MODE_HELICOPTER{
+      keyboardKey:i=35
+    }
+
+    ID_CONTROL_MODE_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=35
+    }
+
+    ID_CONTROL_MODE_HUMAN_UAV{
+      keyboardKey:i=35
+    }
+
+    ID_COUNTERMEASURES_CHAFF{
+      keyboardKey:i=56
+      keyboardKey:i=4
+    }
+
+    ID_COUNTERMEASURES_FLARES{
+      keyboardKey:i=56
+      keyboardKey:i=3
+    }
+
+    ID_COUNTERMEASURE_CHAFF_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=4
+    }
+
+    ID_COUNTERMEASURE_FLARES_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=3
+    }
+
+    ID_DEC_HMD_BRIGHTNESS{
+      keyboardKey:i=56
+      keyboardKey:i=36
+    }
+
+    ID_DEC_HMD_BRIGHTNESS_HELI{
+      keyboardKey:i=56
+      keyboardKey:i=36
+    }
+
+    ID_DEC_MFD_BRIGHTNESS{
+      keyboardKey:i=56
+      keyboardKey:i=51
+    }
+
+    ID_DEC_MFD_BRIGHTNESS_HELI{
+      keyboardKey:i=56
+      keyboardKey:i=51
+    }
+
+    ID_DESIGNATE_TARGET{
+      keyboardKey:i=29
+    }
+
+    ID_ENABLE_ALL_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=10
+    }
+
+    ID_ENABLE_GM_DIRECTION_DRIVING{
+      keyboardKey:i=56
+      keyboardKey:i=48
+    }
+
+    ID_ENABLE_GM_HULL_AIMING{
+      keyboardKey:i=56
+      keyboardKey:i=39
+    }
+
+    ID_ENABLE_GUN_STABILIZER_GM{
+      keyboardKey:i=56
+      keyboardKey:i=51
+    }
+
+    ID_EXIT_SHOOTING_CYCLE_MODE{
+      keyboardKey:i=33
+      keyboardKey:i=44
+    }
+
+    ID_EXIT_SHOOTING_CYCLE_MODE_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=44
+    }
+
+    ID_FAST_VOICE_MESSAGE_1{
+      keyboardKey:i=54
+      keyboardKey:i=2
+    }
+
+    ID_FAST_VOICE_MESSAGE_10{
+      keyboardKey:i=54
+      keyboardKey:i=11
+    }
+
+    ID_FAST_VOICE_MESSAGE_11{
+      keyboardKey:i=54
+      keyboardKey:i=12
+    }
+
+    ID_FAST_VOICE_MESSAGE_12{
+      keyboardKey:i=54
+      keyboardKey:i=13
+    }
+
+    ID_FAST_VOICE_MESSAGE_2{
+      keyboardKey:i=54
+      keyboardKey:i=3
+    }
+
+    ID_FAST_VOICE_MESSAGE_3{
+      keyboardKey:i=54
+      keyboardKey:i=4
+    }
+
+    ID_FAST_VOICE_MESSAGE_4{
+      keyboardKey:i=54
+      keyboardKey:i=5
+    }
+
+    ID_FAST_VOICE_MESSAGE_5{
+      keyboardKey:i=54
+      keyboardKey:i=6
+    }
+
+    ID_FAST_VOICE_MESSAGE_6{
+      keyboardKey:i=54
+      keyboardKey:i=7
+    }
+
+    ID_FAST_VOICE_MESSAGE_7{
+      keyboardKey:i=54
+      keyboardKey:i=8
+    }
+
+    ID_FAST_VOICE_MESSAGE_8{
+      keyboardKey:i=54
+      keyboardKey:i=9
+    }
+
+    ID_FAST_VOICE_MESSAGE_9{
+      keyboardKey:i=54
+      keyboardKey:i=10
+    }
+
+    ID_FBW_MODE{
+      keyboardKey:i=34
+      keyboardKey:i=21
+    }
+
+    ID_FBW_MODE_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=21
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS{
+      keyboardKey:i=4
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS{
+      joyButton:i=35
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS_HELICOPTER{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS_HELICOPTER{
+      keyboardKey:i=4
+    }
+
+    ID_FIRE_ADDITIONAL_GUNS_HELICOPTER{
+      joyButton:i=35
+    }
+
+    ID_FIRE_CANNONS{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_CANNONS{
+      keyboardKey:i=3
+    }
+
+    ID_FIRE_CANNONS{
+      joyButton:i=35
+    }
+
+    ID_FIRE_CANNONS_HELICOPTER{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_CANNONS_HELICOPTER{
+      keyboardKey:i=3
+    }
+
+    ID_FIRE_CANNONS_HELICOPTER{
+      joyButton:i=35
+    }
+
+    ID_FIRE_GM{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_GM{
+      joyButton:i=35
+    }
+
+    ID_FIRE_GM_MACHINE_GUN{
+      keyboardKey:i=57
+    }
+
+    ID_FIRE_GM_MACHINE_GUN{
+      joyButton:i=26
+      joyButton:i=35
+    }
+
+    ID_FIRE_GM_SECONDARY_GUN{
+      keyboardKey:i=19
+    }
+
+    ID_FIRE_GM_SECONDARY_GUN{
+      keyboardKey:i=56
+      keyboardKey:i=45
+    }
+
+    ID_FIRE_GM_SECONDARY_GUN{
+      joyButton:i=27
+      joyButton:i=35
+    }
+
+    ID_FIRE_GM_SPECIAL_GUN{
+      keyboardKey:i=19
+    }
+
+    ID_FIRE_GM_SPECIAL_GUN{
+      joyButton:i=26
+      joyButton:i=34
+    }
+
+    ID_FIRE_MGUNS{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_MGUNS{
+      keyboardKey:i=2
+    }
+
+    ID_FIRE_MGUNS{
+      joyButton:i=35
+    }
+
+    ID_FIRE_MGUNS_HELICOPTER{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_MGUNS_HELICOPTER{
+      keyboardKey:i=2
+    }
+
+    ID_FIRE_MGUNS_HELICOPTER{
+      joyButton:i=35
+    }
+
+    ID_FIRE_PRIMARY{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_PRIMARY{
+      joyButton:i=35
+    }
+
+    ID_FIRE_PRIMARY_HELICOPTER{
+      mouseButton:i=0
+    }
+
+    ID_FIRE_PRIMARY_HELICOPTER{
+      joyButton:i=35
+    }
+
+    ID_FIRE_SECONDARY{
+      mouseButton:i=1
+    }
+
+    ID_FIRE_SECONDARY{
+      joyButton:i=34
+    }
+
+    ID_FIRE_SECONDARY_HELICOPTER{
+      mouseButton:i=1
+    }
+
+    ID_FIRE_SECONDARY_HELICOPTER{
+      joyButton:i=34
+    }
+
+    ID_FLAPS{
+      keyboardKey:i=34
+      keyboardKey:i=31
+    }
+
+    ID_FLAPS_DOWN{
+      keyboardKey:i=34
+      keyboardKey:i=44
+    }
+
+    ID_FLAPS_DOWN{
+      joyButton:i=25
+      joyButton:i=19
+    }
+
+    ID_FLAPS_DOWN_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=44
+    }
+
+    ID_FLAPS_DOWN_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=19
+    }
+
+    ID_FLAPS_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=31
+    }
+
+    ID_FLAPS_UP{
+      keyboardKey:i=34
+      keyboardKey:i=45
+    }
+
+    ID_FLAPS_UP{
+      joyButton:i=25
+      joyButton:i=20
+    }
+
+    ID_FLAPS_UP_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=45
+    }
+
+    ID_FLAPS_UP_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=20
+    }
+
+    ID_FLARES{
+      mouseButton:i=2
+    }
+
+    ID_FLARES{
+      joyButton:i=19
+    }
+
+    ID_FLARES_HELICOPTER{
+      mouseButton:i=2
+    }
+
+    ID_FLARES_HELICOPTER{
+      joyButton:i=19
+    }
+
+    ID_FLARES_SERIES_HELICOPTER{
+      keyboardKey:i=56
+      mouseButton:i=2
+    }
+
+    ID_FLIGHTMENU{
+      keyboardKey:i=1
+    }
+
+    ID_FLIGHTMENU_SETUP{
+      joyButton:i=22
+    }
+
+    ID_FUEL_TANKS{
+      keyboardKey:i=34
+      keyboardKey:i=33
+    }
+
+    ID_GAME_PAUSE{
+      keyboardKey:i=40
+    }
+
+    ID_GEAR{
+      keyboardKey:i=34
+      keyboardKey:i=47
+    }
+
+    ID_GEAR{
+      joyButton:i=25
+      joyButton:i=18
+    }
+
+    ID_GEAR_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=47
+    }
+
+    ID_GEAR_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=18
+    }
+
+    ID_GM_TERRAFORM_TOGGLE{
+      keyboardKey:i=56
+      keyboardKey:i=12
+    }
+
+    ID_GROUP_SENSORS_MODE_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=17
+    }
+
+    ID_GROUP_SENSORS_MODE_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=5
+    }
+
+    ID_GUIDED_BOMBS{
+      mouseButton:i=1
+    }
+
+    ID_GUIDED_BOMBS{
+      keyboardKey:i=65
+    }
+
+    ID_GUIDED_BOMBS{
+      joyButton:i=34
+    }
+
+    ID_GUIDED_BOMBS_HELICOPTER{
+      mouseButton:i=1
+    }
+
+    ID_GUIDED_BOMBS_HELICOPTER{
+      keyboardKey:i=65
+    }
+
+    ID_GUIDED_BOMBS_HELICOPTER{
+      joyButton:i=34
+    }
+
+    ID_GUIDED_BOMBS_LOCK{
+      keyboardKey:i=57
+    }
+
+    ID_GUIDED_BOMBS_LOCK{
+      joyButton:i=26
+    }
+
+    ID_GUIDED_BOMBS_LOCK_HELICOPTER{
+      keyboardKey:i=57
+    }
+
+    ID_GUIDED_BOMBS_LOCK_HELICOPTER{
+      joyButton:i=26
+    }
+
+    ID_HELICOPTER_CENTER_MOUSE_JOYSTICK{
+      keyboardKey:i=56
+      keyboardKey:i=58
+    }
+
+    ID_HELICOPTER_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=32
+      joyButton:i=24
+    }
+
+    ID_HELICOPTER_TRIM{
+      keyboardKey:i=43
+    }
+
+    ID_HELICOPTER_TRIM_RESET{
+      keyboardKey:i=56
+      keyboardKey:i=43
+    }
+
+    ID_HELICOPTER_TRIM_SAVE{
+      keyboardKey:i=34
+      keyboardKey:i=43
+    }
+
+    ID_HELI_GUNNER_NIGHT_VISION{
+      keyboardKey:i=33
+      keyboardKey:i=46
+    }
+
+    ID_HELI_GUNNER_NIGHT_VISION{
+      keyboardKey:i=33
+      keyboardKey:i=36
+    }
+
+    ID_HELI_GUNNER_NIGHT_VISION{
+      joyButton:i=25
+      joyButton:i=34
+    }
+
+    ID_HUMAN_AIM{
+      mouseButton:i=1
+    }
+
+    ID_HUMAN_AIM{
+      joyButton:i=34
+    }
+
+    ID_HUMAN_ARTILLERY_STRIKE{
+      keyboardKey:i=6
+    }
+
+    ID_HUMAN_ARTILLERY_STRIKE{
+      joyButton:i=26
+      joyButton:i=20
+    }
+
+    ID_HUMAN_BIPODTOGGLE{
+      keyboardKey:i=48
+    }
+
+    ID_HUMAN_BIPODTOGGLE{
+      joyButton:i=24
+      joyButton:i=25
+    }
+
+    ID_HUMAN_CONTEXT_COMMAND{
+      keyboardKey:i=45
+    }
+
+    ID_HUMAN_CONTEXT_COMMAND{
+      joyButton:i=26
+      joyButton:i=35
+    }
+
+    ID_HUMAN_COOK_GRENADE{
+      mouseButton:i=1
+    }
+
+    ID_HUMAN_COOK_GRENADE{
+      joyButton:i=34
+    }
+
+    ID_HUMAN_CRAWL{
+      keyboardKey:i=44
+    }
+
+    ID_HUMAN_CRAWL{
+      joyButton:i=26
+      joyButton:i=31
+    }
+
+    ID_HUMAN_CROUCH{
+      keyboardKey:i=29
+    }
+
+    ID_HUMAN_CROUCH{
+      joyButton:i=31
+    }
+
+    ID_HUMAN_FIRING_MOD_NEXT{
+      keyboardKey:i=20
+    }
+
+    ID_HUMAN_FIRING_MOD_NEXT{
+      joyButton:i=26
+      joyButton:i=18
+    }
+
+    ID_HUMAN_FLASH_LIGHT_TOGGLE{
+      keyboardKey:i=56
+      keyboardKey:i=33
+    }
+
+    ID_HUMAN_HOLD_BREATH{
+      keyboardKey:i=42
+    }
+
+    ID_HUMAN_HOLD_BREATH{
+      joyButton:i=34
+      joyButton:i=25
+    }
+
+    ID_HUMAN_JUMP{
+      keyboardKey:i=57
+    }
+
+    ID_HUMAN_JUMP{
+      joyButton:i=30
+    }
+
+    ID_HUMAN_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=26
+      joyButton:i=24
+    }
+
+    ID_HUMAN_LASER_TOGGLE{
+      keyboardKey:i=56
+      keyboardKey:i=38
+    }
+
+    ID_HUMAN_MAIN_WEAPON{
+      keyboardKey:i=2
+    }
+
+    ID_HUMAN_MAIN_WEAPON{
+      joyButton:i=18
+    }
+
+    ID_HUMAN_MELEE{
+      keyboardKey:i=9
+    }
+
+    ID_HUMAN_MELEE{
+      joyButton:i=20
+    }
+
+    ID_HUMAN_NEXT_AFTER_DEATH{
+      keyboardKey:i=57
+    }
+
+    ID_HUMAN_NEXT_AFTER_DEATH{
+      joyButton:i=30
+    }
+
+    ID_HUMAN_NIGHT_VISION{
+      keyboardKey:i=49
+    }
+
+    ID_HUMAN_NIGHT_VISION{
+      joyButton:i=26
+      joyButton:i=33
+    }
+
+    ID_HUMAN_ORDERS_MENU{
+      keyboardKey:i=46
+    }
+
+    ID_HUMAN_ORDERS_MENU{
+      joyButton:i=26
+      joyButton:i=27
+    }
+
+    ID_HUMAN_PISTOL{
+      keyboardKey:i=3
+    }
+
+    ID_HUMAN_PISTOL{
+      joyButton:i=21
+    }
+
+    ID_HUMAN_RELOAD{
+      keyboardKey:i=19
+    }
+
+    ID_HUMAN_RELOAD{
+      joyButton:i=32
+    }
+
+    ID_HUMAN_SHOOT{
+      mouseButton:i=0
+    }
+
+    ID_HUMAN_SHOOT{
+      joyButton:i=35
+    }
+
+    ID_HUMAN_SPECIAL_1{
+      keyboardKey:i=4
+    }
+
+    ID_HUMAN_SPECIAL_1{
+      joyButton:i=19
+    }
+
+    ID_HUMAN_SPRINT{
+      keyboardKey:i=42
+    }
+
+    ID_HUMAN_SPRINT{
+      joyButton:i=24
+    }
+
+    ID_HUMAN_THERMAL_WHITE_IS_HOT{
+      keyboardKey:i=56
+      keyboardKey:i=49
+    }
+
+    ID_HUMAN_THROW{
+      keyboardKey:i=34
+    }
+
+    ID_HUMAN_THROW{
+      joyButton:i=27
+    }
+
+    ID_HUMAN_TOGGLE_RANGEFINDER{
+      mouseButton:i=3
+    }
+
+    ID_HUMAN_UAV_NIGHT_VISION{
+      keyboardKey:i=49
+    }
+
+    ID_HUMAN_USE{
+      keyboardKey:i=33
+    }
+
+    ID_HUMAN_USE{
+      joyButton:i=33
+    }
+
+    ID_HUMAN_USE_MEDKIT{
+      keyboardKey:i=5
+    }
+
+    ID_HUMAN_USE_MEDKIT{
+      joyButton:i=26
+      joyButton:i=32
+    }
+
+    ID_HUMAN_WEAPON_MENU{
+      keyboardKey:i=21
+    }
+
+    ID_HUMAN_WEAPON_MENU{
+      joyButton:i=26
+      joyButton:i=25
+    }
+
+    ID_HUMAN_WEAP_AMMO_TOGGLE{
+      keyboardKey:i=56
+      keyboardKey:i=19
+    }
+
+    ID_HUMAN_WEAP_MOD_TOGGLE{
+      keyboardKey:i=56
+      keyboardKey:i=20
+    }
+
+    ID_IGNITE_BOOSTERS{
+      keyboardKey:i=34
+      keyboardKey:i=57
+    }
+
+    ID_INC_HMD_BRIGHTNESS{
+      keyboardKey:i=56
+      keyboardKey:i=37
+    }
+
+    ID_INC_HMD_BRIGHTNESS_HELI{
+      keyboardKey:i=56
+      keyboardKey:i=37
+    }
+
+    ID_INC_MFD_BRIGHTNESS{
+      keyboardKey:i=56
+      keyboardKey:i=52
+    }
+
+    ID_INC_MFD_BRIGHTNESS_HELI{
+      keyboardKey:i=56
+      keyboardKey:i=52
+    }
+
+    ID_IRCM_SWITCH_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=18
+    }
+
+    ID_IRCM_SWITCH_HELICOPTER{
+      keyboardKey:i=52
+    }
+
+    ID_IRCM_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=24
+    }
+
+    ID_IRCM_SWITCH_PLANE{
+      keyboardKey:i=33
+      keyboardKey:i=18
+    }
+
+    ID_IRCM_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=40
+    }
+
+    ID_IR_PROJECTOR{
+      keyboardKey:i=56
+      keyboardKey:i=23
+    }
+
+    ID_JETTISON_SECONDARY{
+      mouseButton:i=4
+    }
+
+    ID_JETTISON_SECONDARY{
+      joyButton:i=32
+      joyButton:i=21
+    }
+
+    ID_JETTISON_SECONDARY_HELICOPTER{
+      keyboardKey:i=56
+      mouseButton:i=4
+    }
+
+    ID_JETTISON_SECONDARY_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=21
+    }
+
+    ID_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=26
+      joyButton:i=27
+    }
+
+    ID_LOCK_TARGET{
+      keyboardKey:i=45
+    }
+
+    ID_LOCK_TARGET{
+      joyButton:i=23
+      joyButton:i=32
+    }
+
+    ID_LOCK_TARGETING{
+      keyboardKey:i=48
+    }
+
+    ID_LOCK_TARGETING{
+      joyButton:i=32
+      joyButton:i=19
+    }
+
+    ID_LOCK_TARGETING_AT_POINT{
+      keyboardKey:i=56
+      keyboardKey:i=48
+    }
+
+    ID_LOCK_TARGETING_AT_POINT_HELICOPTER{
+      keyboardKey:i=33
+    }
+
+    ID_LOCK_TARGETING_AT_POINT_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=19
+    }
+
+    ID_LOCK_TARGETING_AT_POINT_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=48
+    }
+
+    ID_MAGNETO_DECREASE{
+      keyboardKey:i=34
+      keyboardKey:i=209
+    }
+
+    ID_MAGNETO_INCREASE{
+      keyboardKey:i=34
+      keyboardKey:i=201
+    }
+
+    ID_MANEUVERABILITY_MODE{
+      keyboardKey:i=33
+      keyboardKey:i=19
+    }
+
+    ID_MANEUVERABILITY_MODE_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=19
+    }
+
+    ID_MFD_1_PAGE{
+      keyboardKey:i=56
+      keyboardKey:i=22
+    }
+
+    ID_MFD_1_PAGE_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=22
+    }
+
+    ID_MFD_2_PAGE{
+      keyboardKey:i=56
+      keyboardKey:i=23
+    }
+
+    ID_MFD_2_PAGE_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=23
+    }
+
+    ID_MFD_3_PAGE{
+      keyboardKey:i=56
+      keyboardKey:i=24
+    }
+
+    ID_MFD_3_PAGE_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=24
+    }
+
+    ID_MFD_4_PAGE{
+      keyboardKey:i=56
+      keyboardKey:i=26
+    }
+
+    ID_MFD_ZOOM{
+      keyboardKey:i=56
+      keyboardKey:i=25
+    }
+
+    ID_MFD_ZOOM_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=25
+    }
+
+    ID_MIXTURE_AUTO{
+      keyboardKey:i=34
+      keyboardKey:i=14
+    }
+
+    ID_MOUSE_AIM_OVERRIDE_ROLL_HELICOPTER{
+      keyboardKey:i=51
+    }
+
+    ID_MPSTATSCREEN{
+      keyboardKey:i=15
+    }
+
+    ID_MPSTATSCREEN{
+      joyButton:i=23
+    }
+
+    ID_NEXT_BULLET_TYPE{
+      keyboardKey:i=56
+      keyboardKey:i=6
+    }
+
+    ID_NEXT_PLANE{
+      keyboardKey:i=27
+    }
+
+    ID_NEXT_PLANE{
+      joyButton:i=27
+    }
+
+    ID_NEXT_TARGET{
+      keyboardKey:i=27
+    }
+
+    ID_NEXT_TARGET{
+      joyButton:i=23
+      joyButton:i=35
+    }
+
+    ID_PLANE_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=32
+      joyButton:i=24
+    }
+
+    ID_PLANE_NIGHT_VISION{
+      keyboardKey:i=33
+      keyboardKey:i=46
+    }
+
+    ID_PLANE_NIGHT_VISION{
+      keyboardKey:i=33
+      keyboardKey:i=36
+    }
+
+    ID_PLANE_NIGHT_VISION{
+      joyButton:i=25
+      joyButton:i=34
+    }
+
+    ID_PREV_PLANE{
+      keyboardKey:i=26
+    }
+
+    ID_PREV_PLANE{
+      joyButton:i=26
+    }
+
+    ID_PREV_TARGET{
+      keyboardKey:i=26
+    }
+
+    ID_PREV_TARGET{
+      joyButton:i=23
+      joyButton:i=34
+    }
+
+    ID_PROP_PITCH_AUTO{
+      keyboardKey:i=34
+      keyboardKey:i=25
+    }
+
+    ID_RADAR_NEXT_IFF_FILTER_MODE{
+      keyboardKey:i=19
+      keyboardKey:i=4
+    }
+
+    ID_RADAR_NEXT_IFF_FILTER_MODE{
+      joyButton:i=33
+      joyButton:i=26
+    }
+
+    ID_RADAR_NEXT_IFF_FILTER_MODE_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=4
+    }
+
+    ID_RADAR_NEXT_IFF_FILTER_MODE_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=26
+    }
+
+    ID_RADAR_NEXT_IFF_FILTER_MODE_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=4
+    }
+
+    ID_RADIATOR_AUTO{
+      keyboardKey:i=34
+      keyboardKey:i=35
+    }
+
+    ID_RANGEFINDER{
+      mouseButton:i=1
+    }
+
+    ID_RANGEFINDER{
+      joyButton:i=34
+    }
+
+    ID_RELOAD_GUNS{
+      keyboardKey:i=19
+      keyboardKey:i=34
+    }
+
+    ID_REPAIR_BREACHES{
+      keyboardKey:i=9
+    }
+
+    ID_REPAIR_BREACHES{
+      joyButton:i=31
+    }
+
+    ID_REPAIR_HUMAN{
+      keyboardKey:i=22
+    }
+
+    ID_REPAIR_HUMAN{
+      joyButton:i=26
+      joyButton:i=30
+    }
+
+    ID_REPAIR_TANK{
+      keyboardKey:i=33
+    }
+
+    ID_REPAIR_TANK{
+      joyButton:i=25
+    }
+
+    ID_REPLAY_AVI_WRITER{
+      keyboardKey:i=19
+    }
+
+    ID_REPLAY_CAMERA_FREE_ATTACHED{
+      keyboardKey:i=29
+      keyboardKey:i=66
+    }
+
+    ID_REPLAY_CAMERA_FREE_PARENTED{
+      keyboardKey:i=29
+      keyboardKey:i=65
+    }
+
+    ID_REPLAY_CAMERA_HORIZONTAL_LOCK{
+      keyboardKey:i=34
+    }
+
+    ID_REPLAY_CAMERA_HOVER{
+      keyboardKey:i=29
+      keyboardKey:i=67
+    }
+
+    ID_REPLAY_CAMERA_LOCK_SPEED{
+      keyboardKey:i=36
+    }
+
+    ID_REPLAY_CAMERA_LOCK_SPEED_TO_PLANE{
+      keyboardKey:i=37
+    }
+
+    ID_REPLAY_CAMERA_NEXT_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=23
+    }
+
+    ID_REPLAY_CAMERA_TWO_PLANES{
+      keyboardKey:i=23
+    }
+
+    ID_REPLAY_CAMERA_WIGGLE{
+      keyboardKey:i=35
+    }
+
+    ID_REPLAY_CAMERA_ZOOM_IN{
+      mouseButton:i=5
+    }
+
+    ID_REPLAY_CAMERA_ZOOM_OUT{
+      mouseButton:i=6
+    }
+
+    ID_REPLAY_DECREASE_DOF_PLANE{
+      keyboardKey:i=12
+    }
+
+    ID_REPLAY_FASTER{
+      keyboardKey:i=201
+    }
+
+    ID_REPLAY_FASTER{
+      keyboardKey:i=200
+    }
+
+    ID_REPLAY_INCREASE_DOF_PLANE{
+      keyboardKey:i=13
+    }
+
+    ID_REPLAY_PAUSE{
+      keyboardKey:i=57
+    }
+
+    ID_REPLAY_PAUSE{
+      joyButton:i=32
+    }
+
+    ID_REPLAY_RESET_CAMERA_ROLL{
+      keyboardKey:i=33
+    }
+
+    ID_REPLAY_SLOWER{
+      keyboardKey:i=209
+    }
+
+    ID_REPLAY_SLOWER{
+      keyboardKey:i=208
+    }
+
+    ID_REPLAY_SYSTEM_WINDOW{
+      keyboardKey:i=68
+    }
+
+    ID_REPLAY_TOGGLE_DETACHED_MOVE_DIR{
+      keyboardKey:i=37
+    }
+
+    ID_REPLAY_TOGGLE_DOF{
+      keyboardKey:i=10
+    }
+
+    ID_REPLAY_TOGGLE_LERP{
+      keyboardKey:i=22
+    }
+
+    ID_REPLAY_TOGGLE_PLAYER_VISIBILITY{
+      keyboardKey:i=47
+    }
+
+    ID_REPLAY_TOGGLE_SENSOR_VIEW{
+      keyboardKey:i=49
+    }
+
+    ID_REPLAY_TRACK_ADD_KEYFRAME{
+      keyboardKey:i=48
+    }
+
+    ID_REPLAY_TRACK_CLEAR_ALL{
+      keyboardKey:i=29
+      keyboardKey:i=14
+    }
+
+    ID_REPLAY_TRACK_PLAY_STOP{
+      keyboardKey:i=20
+    }
+
+    ID_REPLAY_TRACK_REMOVE_KEYFRAME{
+      keyboardKey:i=14
+    }
+
+    ID_REQUEST_DETECT_ALLY_HELI{
+      keyboardKey:i=34
+      keyboardKey:i=17
+    }
+
+    ID_RESIZE_SECONDARY_WEAPON_SERIES{
+      keyboardKey:i=5
+    }
+
+    ID_RESIZE_SECONDARY_WEAPON_SERIES{
+      joyButton:i=32
+      joyButton:i=27
+    }
+
+    ID_RESIZE_SECONDARY_WEAPON_SERIES_HELICOPTER{
+      keyboardKey:i=5
+    }
+
+    ID_RESIZE_SECONDARY_WEAPON_SERIES_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=27
+    }
+
+    ID_ROCKETS{
+      mouseButton:i=1
+    }
+
+    ID_ROCKETS{
+      keyboardKey:i=62
+    }
+
+    ID_ROCKETS{
+      joyButton:i=34
+    }
+
+    ID_ROCKETS_HELICOPTER{
+      keyboardKey:i=62
+    }
+
+    ID_ROCKETS_SERIES{
+      keyboardKey:i=6
+    }
+
+    ID_ROCKETS_SERIES_HELICOPTER{
+      mouseButton:i=1
+    }
+
+    ID_ROCKETS_SERIES_HELICOPTER{
+      keyboardKey:i=6
+    }
+
+    ID_ROCKETS_SERIES_HELICOPTER{
+      joyButton:i=34
+    }
+
+    ID_SCHRAEGE_MUSIK{
+      keyboardKey:i=56
+      keyboardKey:i=12
+    }
+
+    ID_SCOUT{
+      keyboardKey:i=47
+    }
+
+    ID_SCOUT{
+      joyButton:i=32
+    }
+
+    ID_SCOUT_HUMAN_DRONE{
+      mouseButton:i=0
+    }
+
+    ID_SCOUT_HUMAN_DRONE{
+      joyButton:i=35
+    }
+
+    ID_SCOUT_UAV{
+      keyboardKey:i=56
+      keyboardKey:i=47
+    }
+
+    ID_SCREENSHOT{
+      keyboardKey:i=183
+    }
+
+    ID_SELECT_AUTOTURRET_TARGET{
+      keyboardKey:i=56
+      keyboardKey:i=37
+    }
+
+    ID_SELECT_GM_GUN_MACHINEGUN{
+      keyboardKey:i=62
+    }
+
+    ID_SELECT_GM_GUN_MACHINEGUN{
+      keyboardKey:i=56
+      keyboardKey:i=9
+    }
+
+    ID_SELECT_GM_GUN_PRIMARY{
+      keyboardKey:i=60
+    }
+
+    ID_SELECT_GM_GUN_PRIMARY{
+      keyboardKey:i=56
+      keyboardKey:i=8
+    }
+
+    ID_SELECT_GM_GUN_RESET{
+      keyboardKey:i=64
+    }
+
+    ID_SELECT_GM_GUN_RESET{
+      keyboardKey:i=56
+      mouseButton:i=3
+    }
+
+    ID_SELECT_GM_GUN_SECONDARY{
+      keyboardKey:i=61
+    }
+
+    ID_SELECT_GM_GUN_SECONDARY{
+      mouseButton:i=3
+    }
+
+    ID_SENSOR_ACM_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=31
+    }
+
+    ID_SENSOR_ACM_SWITCH{
+      joyButton:i=31
+      joyButton:i=35
+    }
+
+    ID_SENSOR_ACM_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=31
+    }
+
+    ID_SENSOR_ACM_SWITCH_HELICOPTER{
+      joyButton:i=31
+      joyButton:i=35
+    }
+
+    ID_SENSOR_ACM_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=31
+    }
+
+    ID_SENSOR_ACM_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=31
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET{
+      keyboardKey:i=19
+      keyboardKey:i=46
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET{
+      keyboardKey:i=199
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET{
+      joyButton:i=31
+      joyButton:i=27
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=46
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET_HELICOPTER{
+      keyboardKey:i=199
+    }
+
+    ID_SENSOR_DIRECTION_AXES_RESET_HELICOPTER{
+      joyButton:i=31
+      joyButton:i=27
+    }
+
+    ID_SENSOR_MODES_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=3
+    }
+
+    ID_SENSOR_MODES_SWITCH{
+      joyButton:i=33
+      joyButton:i=34
+    }
+
+    ID_SENSOR_MODES_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=3
+    }
+
+    ID_SENSOR_MODES_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=34
+    }
+
+    ID_SENSOR_MODES_SWITCH_HUMAN{
+      keyboardKey:i=56
+      keyboardKey:i=3
+    }
+
+    ID_SENSOR_MODES_SWITCH_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=16
+    }
+
+    ID_SENSOR_MODES_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=3
+    }
+
+    ID_SENSOR_MODE_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=16
+    }
+
+    ID_SENSOR_MODE_SWITCH{
+      joyButton:i=31
+      joyButton:i=24
+    }
+
+    ID_SENSOR_MODE_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=16
+    }
+
+    ID_SENSOR_MODE_SWITCH_HELICOPTER{
+      joyButton:i=31
+      joyButton:i=24
+    }
+
+    ID_SENSOR_MODE_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=16
+    }
+
+    ID_SENSOR_MODE_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=32
+    }
+
+    ID_SENSOR_RANGE_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=18
+    }
+
+    ID_SENSOR_RANGE_SWITCH{
+      joyButton:i=33
+      joyButton:i=19
+    }
+
+    ID_SENSOR_RANGE_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=18
+    }
+
+    ID_SENSOR_RANGE_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=19
+    }
+
+    ID_SENSOR_RANGE_SWITCH_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=18
+    }
+
+    ID_SENSOR_RANGE_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=18
+    }
+
+    ID_SENSOR_RANGE_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=18
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=17
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH{
+      joyButton:i=33
+      joyButton:i=21
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=17
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=21
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=17
+    }
+
+    ID_SENSOR_SCAN_PATTERN_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=19
+    }
+
+    ID_SENSOR_STABILIZATION_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=32
+    }
+
+    ID_SENSOR_STABILIZATION_SWITCH{
+      joyButton:i=33
+      joyButton:i=27
+    }
+
+    ID_SENSOR_STABILIZATION_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=32
+    }
+
+    ID_SENSOR_STABILIZATION_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=27
+    }
+
+    ID_SENSOR_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=41
+    }
+
+    ID_SENSOR_SWITCH{
+      joyButton:i=33
+      joyButton:i=18
+    }
+
+    ID_SENSOR_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=41
+    }
+
+    ID_SENSOR_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=18
+    }
+
+    ID_SENSOR_SWITCH_HUMAN{
+      keyboardKey:i=56
+      keyboardKey:i=41
+    }
+
+    ID_SENSOR_SWITCH_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=41
+    }
+
+    ID_SENSOR_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=41
+    }
+
+    ID_SENSOR_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=33
+    }
+
+    ID_SENSOR_TARGET_LOCK{
+      keyboardKey:i=20
+    }
+
+    ID_SENSOR_TARGET_LOCK{
+      joyButton:i=31
+      joyButton:i=34
+    }
+
+    ID_SENSOR_TARGET_LOCK_HELICOPTER{
+      keyboardKey:i=20
+    }
+
+    ID_SENSOR_TARGET_LOCK_HELICOPTER{
+      joyButton:i=31
+      joyButton:i=34
+    }
+
+    ID_SENSOR_TARGET_LOCK_HUMAN{
+      keyboardKey:i=56
+      keyboardKey:i=31
+    }
+
+    ID_SENSOR_TARGET_LOCK_SHIP{
+      keyboardKey:i=20
+    }
+
+    ID_SENSOR_TARGET_LOCK_TANK{
+      keyboardKey:i=20
+    }
+
+    ID_SENSOR_TARGET_LOCK_TANK{
+      joyButton:i=27
+      joyButton:i=34
+    }
+
+    ID_SENSOR_TARGET_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=30
+    }
+
+    ID_SENSOR_TARGET_SWITCH{
+      joyButton:i=31
+      joyButton:i=26
+    }
+
+    ID_SENSOR_TARGET_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=30
+    }
+
+    ID_SENSOR_TARGET_SWITCH_HELICOPTER{
+      joyButton:i=31
+      joyButton:i=26
+    }
+
+    ID_SENSOR_TARGET_SWITCH_HUMAN{
+      keyboardKey:i=56
+      keyboardKey:i=30
+    }
+
+    ID_SENSOR_TARGET_SWITCH_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=30
+    }
+
+    ID_SENSOR_TARGET_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=30
+    }
+
+    ID_SENSOR_TARGET_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=30
+    }
+
+    ID_SENSOR_TYPE_SWITCH{
+      keyboardKey:i=19
+      keyboardKey:i=2
+    }
+
+    ID_SENSOR_TYPE_SWITCH{
+      joyButton:i=33
+      joyButton:i=20
+    }
+
+    ID_SENSOR_TYPE_SWITCH_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=2
+    }
+
+    ID_SENSOR_TYPE_SWITCH_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=20
+    }
+
+    ID_SENSOR_TYPE_SWITCH_TANK{
+      keyboardKey:i=56
+      keyboardKey:i=2
+    }
+
+    ID_SENSOR_TYPE_SWITCH_TANK{
+      joyButton:i=27
+      joyButton:i=20
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_1{
+      keyboardKey:i=2
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_1{
+      joyButton:i=18
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_11{
+      keyboardKey:i=8
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_11{
+      keyboardKey:i=33
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_11{
+      joyButton:i=25
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_2{
+      keyboardKey:i=3
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_2{
+      joyButton:i=19
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_3{
+      keyboardKey:i=4
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_3{
+      joyButton:i=20
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_4{
+      keyboardKey:i=5
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_4{
+      joyButton:i=21
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_6{
+      keyboardKey:i=7
+    }
+
+    ID_SHIP_ACTION_BAR_ITEM_6{
+      joyButton:i=32
+    }
+
+    ID_SHIP_COMBINE_PRI_SEC_TRIGGERS{
+      keyboardKey:i=56
+      keyboardKey:i=34
+    }
+
+    ID_SHIP_DAMAGE_CONTROL_PRESET_1{
+      keyboardKey:i=56
+      keyboardKey:i=7
+    }
+
+    ID_SHIP_DAMAGE_CONTROL_PRESET_2{
+      keyboardKey:i=56
+      keyboardKey:i=8
+    }
+
+    ID_SHIP_DAMAGE_CONTROL_PRESET_3{
+      keyboardKey:i=56
+      keyboardKey:i=9
+    }
+
+    ID_SHIP_FULL_STOP{
+      keyboardKey:i=48
+    }
+
+    ID_SHIP_FULL_STOP{
+      joyButton:i=26
+      joyButton:i=39
+    }
+
+    ID_SHIP_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=27
+    }
+
+    ID_SHIP_LOCK_SHOOT_DISTANCE{
+      keyboardKey:i=56
+      keyboardKey:i=32
+    }
+
+    ID_SHIP_NEXT_BULLET_TYPE{
+      keyboardKey:i=56
+      keyboardKey:i=6
+    }
+
+    ID_SHIP_SELECTWEAPON_WHEEL_MENU{
+      keyboardKey:i=58
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_MGUN{
+      keyboardKey:i=56
+      keyboardKey:i=12
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_MGUN{
+      joyButton:i=26
+      joyButton:i=20
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_PRIM{
+      keyboardKey:i=56
+      keyboardKey:i=10
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_PRIM{
+      joyButton:i=26
+      joyButton:i=18
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_SEC{
+      keyboardKey:i=56
+      keyboardKey:i=11
+    }
+
+    ID_SHIP_SELECT_TARGET_AI_SEC{
+      joyButton:i=26
+      joyButton:i=19
+    }
+
+    ID_SHIP_SMOKE_GRENADE{
+      keyboardKey:i=35
+    }
+
+    ID_SHIP_SMOKE_GRENADE{
+      joyButton:i=34
+      joyButton:i=31
+    }
+
+    ID_SHIP_SMOKE_SCREEN_GENERATOR{
+      keyboardKey:i=34
+    }
+
+    ID_SHIP_SMOKE_SCREEN_GENERATOR{
+      joyButton:i=34
+      joyButton:i=30
+    }
+
+    ID_SHIP_SWITCH_TRIGGER_GROUP{
+      keyboardKey:i=56
+      keyboardKey:i=19
+    }
+
+    ID_SHIP_SWITCH_TRIGGER_GROUP{
+      joyButton:i=26
+      joyButton:i=32
+    }
+
+    ID_SHIP_TOGGLE_GUNNERS{
+      keyboardKey:i=18
+    }
+
+    ID_SHIP_TOGGLE_GUNNERS{
+      joyButton:i=26
+      joyButton:i=21
+    }
+
+    ID_SHIP_TOGGLE_HYDROPHONE_MODE{
+      keyboardKey:i=35
+    }
+
+    ID_SHIP_TOGGLE_HYDROPHONE_MODE{
+      joyButton:i=26
+      joyButton:i=33
+    }
+
+    ID_SHIP_TORPEDO_SIGHT{
+      keyboardKey:i=16
+    }
+
+    ID_SHIP_TORPEDO_SIGHT{
+      joyButton:i=26
+      joyButton:i=27
+    }
+
+    ID_SHIP_WEAPON_ALL{
+      mouseButton:i=0
+    }
+
+    ID_SHIP_WEAPON_ALL{
+      joyButton:i=35
+    }
+
+    ID_SHIP_WEAPON_DEPTH_CHARGE{
+      keyboardKey:i=29
+    }
+
+    ID_SHIP_WEAPON_DEPTH_CHARGE{
+      joyButton:i=34
+      joyButton:i=27
+    }
+
+    ID_SHIP_WEAPON_MACHINEGUN{
+      keyboardKey:i=62
+    }
+
+    ID_SHIP_WEAPON_MACHINEGUN{
+      keyboardKey:i=56
+      keyboardKey:i=4
+    }
+
+    ID_SHIP_WEAPON_MACHINEGUN{
+      joyButton:i=34
+      joyButton:i=20
+    }
+
+    ID_SHIP_WEAPON_MINE{
+      keyboardKey:i=29
+    }
+
+    ID_SHIP_WEAPON_MINE{
+      joyButton:i=34
+      joyButton:i=27
+    }
+
+    ID_SHIP_WEAPON_MORTAR{
+      keyboardKey:i=19
+    }
+
+    ID_SHIP_WEAPON_MORTAR{
+      joyButton:i=34
+      joyButton:i=35
+    }
+
+    ID_SHIP_WEAPON_PRIMARY{
+      keyboardKey:i=60
+    }
+
+    ID_SHIP_WEAPON_PRIMARY{
+      keyboardKey:i=56
+      keyboardKey:i=2
+    }
+
+    ID_SHIP_WEAPON_PRIMARY{
+      joyButton:i=34
+      joyButton:i=18
+    }
+
+    ID_SHIP_WEAPON_ROCKETS{
+      keyboardKey:i=19
+    }
+
+    ID_SHIP_WEAPON_ROCKETS{
+      joyButton:i=34
+      joyButton:i=35
+    }
+
+    ID_SHIP_WEAPON_SECONDARY{
+      keyboardKey:i=61
+    }
+
+    ID_SHIP_WEAPON_SECONDARY{
+      keyboardKey:i=56
+      keyboardKey:i=3
+    }
+
+    ID_SHIP_WEAPON_SECONDARY{
+      joyButton:i=34
+      joyButton:i=19
+    }
+
+    ID_SHIP_WEAPON_TORPEDOES{
+      keyboardKey:i=57
+    }
+
+    ID_SHIP_WEAPON_TORPEDOES{
+      joyButton:i=26
+      joyButton:i=35
+    }
+
+    ID_SHOOT_ARTILLERY{
+      mouseButton:i=0
+    }
+
+    ID_SHOOT_ARTILLERY{
+      joyButton:i=30
+    }
+
+    ID_SHORT_BRAKE{
+      keyboardKey:i=58
+    }
+
+    ID_SHORT_BRAKE{
+      joyButton:i=26
+      joyButton:i=24
+    }
+
+    ID_SHOW_HERO_MODULES{
+      keyboardKey:i=24
+    }
+
+    ID_SHOW_HERO_MODULES{
+      joyButton:i=23
+      joyButton:i=25
+    }
+
+    ID_SHOW_MOUSE_CURSOR{
+      keyboardKey:i=56
+    }
+
+    ID_SHOW_MULTIFUNC_WHEEL_MENU{
+      keyboardKey:i=21
+    }
+
+    ID_SHOW_MULTIFUNC_WHEEL_MENU{
+      joyButton:i=23
+      joyButton:i=33
+    }
+
+    ID_SHOW_VOICE_MESSAGE_LIST{
+      keyboardKey:i=25
+    }
+
+    ID_SHOW_VOICE_MESSAGE_LIST{
+      joyButton:i=23
+      joyButton:i=31
+    }
+
+    ID_SINGLE_SHOT_SHIP{
+      mouseButton:i=3
+    }
+
+    ID_SKIP_CUTSCENE{
+      keyboardKey:i=57
+    }
+
+    ID_SKIP_CUTSCENE{
+      joyButton:i=30
+    }
+
+    ID_SLAVE_UNIT_PROHIBIT_0{
+      keyboardKey:i=56
+      keyboardKey:i=10
+    }
+
+    ID_SLAVE_UNIT_PROHIBIT_1{
+      keyboardKey:i=56
+      keyboardKey:i=11
+    }
+
+    ID_SLAVE_UNIT_SPAWN{
+      keyboardKey:i=56
+      keyboardKey:i=21
+    }
+
+    ID_SLAVE_UNIT_SWITCH{
+      keyboardKey:i=22
+    }
+
+    ID_SMOKE_SCREEN{
+      keyboardKey:i=34
+    }
+
+    ID_SMOKE_SCREEN{
+      joyButton:i=31
+    }
+
+    ID_SMOKE_SCREEN_GENERATOR{
+      keyboardKey:i=35
+    }
+
+    ID_SMOKE_SCREEN_GENERATOR{
+      joyButton:i=26
+      joyButton:i=31
+    }
+
+    ID_SPECTATOR_SHOW_CURSOR{
+      keyboardKey:i=56
+      keyboardKey:i=41
+    }
+
+    ID_SQUAD_TARGET_DESIGNATION{
+      mouseButton:i=2
+    }
+
+    ID_SQUAD_TARGET_DESIGNATION{
+      joyButton:i=23
+      joyButton:i=27
+    }
+
+    ID_START_SUPPORT_PLANE{
+      keyboardKey:i=56
+      keyboardKey:i=22
+    }
+
+    ID_START_SUPPORT_PLANE{
+      joyButton:i=27
+      joyButton:i=21
+    }
+
+    ID_START_SUPPORT_PLANE_HUMAN{
+      keyboardKey:i=56
+      keyboardKey:i=22
+    }
+
+    ID_START_SUPPORT_PLANE_HUMAN{
+      joyButton:i=26
+      joyButton:i=21
+    }
+
+    ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES{
+      keyboardKey:i=34
+    }
+
+    ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES{
+      joyButton:i=26
+      joyButton:i=27
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_1{
+      keyboardKey:i=2
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_1{
+      joyButton:i=18
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_11{
+      keyboardKey:i=8
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_11{
+      joyButton:i=25
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_2{
+      keyboardKey:i=3
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_2{
+      joyButton:i=19
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_3{
+      keyboardKey:i=4
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_3{
+      joyButton:i=20
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_4{
+      keyboardKey:i=5
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_4{
+      joyButton:i=21
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_6{
+      keyboardKey:i=7
+    }
+
+    ID_SUBMARINE_ACTION_BAR_ITEM_6{
+      joyButton:i=32
+    }
+
+    ID_SUBMARINE_FULL_STOP{
+      keyboardKey:i=48
+    }
+
+    ID_SUBMARINE_FULL_STOP{
+      joyButton:i=26
+      joyButton:i=39
+    }
+
+    ID_SUBMARINE_KILLSTREAK_WHEEL_MENU{
+      joyButton:i=27
+    }
+
+    ID_SUBMARINE_NEXT_BULLET_TYPE{
+      keyboardKey:i=56
+      keyboardKey:i=6
+    }
+
+    ID_SUBMARINE_REPAIR_BREACHES{
+      keyboardKey:i=9
+    }
+
+    ID_SUBMARINE_REPAIR_BREACHES{
+      joyButton:i=31
+    }
+
+    ID_SUBMARINE_SWITCH_ACTIVE_SONAR{
+      keyboardKey:i=56
+      keyboardKey:i=35
+    }
+
+    ID_SUBMARINE_SWITCH_ACTIVE_SONAR{
+      joyButton:i=26
+      joyButton:i=32
+    }
+
+    ID_SUBMARINE_SWITCH_TRIGGER_GROUP{
+      keyboardKey:i=56
+      keyboardKey:i=19
+    }
+
+    ID_SUBMARINE_SWITCH_TRIGGER_GROUP{
+      joyButton:i=26
+      joyButton:i=20
+    }
+
+    ID_SUBMARINE_TOGGLE_GUNNERS{
+      keyboardKey:i=56
+      keyboardKey:i=18
+    }
+
+    ID_SUBMARINE_TOGGLE_GUNNERS{
+      joyButton:i=26
+      joyButton:i=21
+    }
+
+    ID_SUBMARINE_TOGGLE_PERISCOPE{
+      keyboardKey:i=58
+    }
+
+    ID_SUBMARINE_TOGGLE_PERISCOPE{
+      joyButton:i=26
+      joyButton:i=24
+    }
+
+    ID_SUBMARINE_TORPEDO_COURSE_TOGGLE{
+      keyboardKey:i=19
+    }
+
+    ID_SUBMARINE_TORPEDO_COURSE_TOGGLE{
+      joyButton:i=26
+      joyButton:i=31
+    }
+
+    ID_SUBMARINE_WEAPON_TOGGLE_ACTIVE_SENSOR{
+      keyboardKey:i=33
+    }
+
+    ID_SUBMARINE_WEAPON_TOGGLE_ACTIVE_SENSOR{
+      joyButton:i=26
+      joyButton:i=30
+    }
+
+    ID_SUBMARINE_WEAPON_TORPEDOES{
+      keyboardKey:i=57
+    }
+
+    ID_SUBMARINE_WEAPON_TORPEDOES{
+      joyButton:i=26
+      joyButton:i=35
+    }
+
+    ID_SUPERCHARGER{
+      keyboardKey:i=34
+      keyboardKey:i=50
+    }
+
+    ID_SUPPORT_PLANE_ORBITING{
+      keyboardKey:i=56
+      keyboardKey:i=52
+    }
+
+    ID_SUPPORT_PLANE_ORBITING_SHIP{
+      keyboardKey:i=56
+      keyboardKey:i=24
+    }
+
+    ID_SUSPENSION_CLEARANCE_DOWN{
+      keyboardKey:i=54
+      keyboardKey:i=52
+    }
+
+    ID_SUSPENSION_CLEARANCE_UP{
+      keyboardKey:i=54
+      keyboardKey:i=51
+    }
+
+    ID_SUSPENSION_PITCH_DOWN{
+      keyboardKey:i=54
+      keyboardKey:i=200
+    }
+
+    ID_SUSPENSION_PITCH_UP{
+      keyboardKey:i=54
+      keyboardKey:i=208
+    }
+
+    ID_SUSPENSION_RESET{
+      keyboardKey:i=54
+      keyboardKey:i=53
+    }
+
+    ID_SUSPENSION_ROLL_DOWN{
+      keyboardKey:i=54
+      keyboardKey:i=203
+    }
+
+    ID_SUSPENSION_ROLL_UP{
+      keyboardKey:i=54
+      keyboardKey:i=205
+    }
+
+    ID_SWEEP_MODE{
+      keyboardKey:i=11
+    }
+
+    ID_SWITCH_COCKPIT_SIGHT_MODE{
+      keyboardKey:i=33
+      keyboardKey:i=31
+    }
+
+    ID_SWITCH_COCKPIT_SIGHT_MODE{
+      joyButton:i=32
+      joyButton:i=18
+    }
+
+    ID_SWITCH_COCKPIT_SIGHT_MODE_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=31
+    }
+
+    ID_SWITCH_COCKPIT_SIGHT_MODE_HELICOPTER{
+      keyboardKey:i=12
+    }
+
+    ID_SWITCH_COCKPIT_SIGHT_MODE_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=18
+    }
+
+    ID_SWITCH_REGISTERED_BOMB_TARGETING_POINT{
+      keyboardKey:i=33
+      keyboardKey:i=20
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE{
+      keyboardKey:i=33
+      keyboardKey:i=32
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE{
+      joyButton:i=20
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=32
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER{
+      joyButton:i=20
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_PRIMARY{
+      keyboardKey:i=33
+      keyboardKey:i=45
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_PRIMARY{
+      joyButton:i=25
+      joyButton:i=27
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_PRIMARY_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=45
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_PRIMARY_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=27
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_SECONDARY{
+      mouseButton:i=3
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_SECONDARY{
+      joyButton:i=27
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_SECONDARY_HELICOPTER{
+      mouseButton:i=3
+    }
+
+    ID_SWITCH_SHOOTING_CYCLE_SECONDARY_HELICOPTER{
+      joyButton:i=27
+    }
+
+    ID_TACTICAL_MAP{
+      keyboardKey:i=50
+    }
+
+    ID_TACTICAL_MAP{
+      joyButton:i=23
+      joyButton:i=30
+    }
+
+    ID_TANK_FOOTBALL_JUMP{
+      keyboardKey:i=57
+    }
+
+    ID_TANK_FOOTBALL_JUMP{
+      joyButton:i=26
+      joyButton:i=35
+    }
+
+    ID_TANK_FOOTBALL_SHOOT{
+      mouseButton:i=0
+    }
+
+    ID_TANK_FOOTBALL_SHOOT{
+      joyButton:i=35
+    }
+
+    ID_TANK_NIGHT_VISION{
+      keyboardKey:i=49
+    }
+
+    ID_TANK_NIGHT_VISION{
+      joyButton:i=26
+      joyButton:i=33
+    }
+
+    ID_TANK_SWITCH_FUSE_MODE{
+      keyboardKey:i=52
+    }
+
+    ID_TARGETING_HOLD_GM{
+      mouseButton:i=1
+    }
+
+    ID_TARGETING_HOLD_GM{
+      joyButton:i=34
+    }
+
+    ID_TARGETING_HOLD_HUMAN{
+      keyboardKey:i=56
+      mouseButton:i=1
+    }
+
+    ID_TARGETING_HOLD_SHIP{
+      mouseButton:i=1
+    }
+
+    ID_TARGET_CAMERA{
+      keyboardKey:i=56
+      keyboardKey:i=46
+    }
+
+    ID_TARGET_CAMERA_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=46
+    }
+
+    ID_TARGET_CAMERA_HUMAN_DRONE{
+      keyboardKey:i=56
+      keyboardKey:i=46
+    }
+
+    ID_THERMAL_WHITE_IS_HOT{
+      keyboardKey:i=56
+      keyboardKey:i=49
+    }
+
+    ID_THERMAL_WHITE_IS_HOT_HELI{
+      keyboardKey:i=19
+      keyboardKey:i=49
+    }
+
+    ID_THRUST_VECTORING_MODE{
+      keyboardKey:i=34
+      keyboardKey:i=17
+    }
+
+    ID_TOGGLE_1_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=2
+    }
+
+    ID_TOGGLE_2_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=3
+    }
+
+    ID_TOGGLE_3_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=4
+    }
+
+    ID_TOGGLE_4_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=5
+    }
+
+    ID_TOGGLE_5_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=6
+    }
+
+    ID_TOGGLE_6_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=7
+    }
+
+    ID_TOGGLE_7_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=8
+    }
+
+    ID_TOGGLE_8_ENGINE_CONTROL{
+      keyboardKey:i=34
+      keyboardKey:i=9
+    }
+
+    ID_TOGGLE_AA_COMPLEX_MENU{
+      keyboardKey:i=56
+      keyboardKey:i=32
+    }
+
+    ID_TOGGLE_AA_COMPLEX_MENU{
+      joyButton:i=27
+      joyButton:i=25
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE{
+      keyboardKey:i=19
+      keyboardKey:i=44
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE{
+      joyButton:i=33
+      joyButton:i=35
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=44
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_CONTROL_MODE_HELICOPTER{
+      joyButton:i=33
+      joyButton:i=35
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION{
+      keyboardKey:i=19
+      keyboardKey:i=45
+    }
+
+    ID_TOGGLE_AIR_RADAR_GUI_NAVIGATION_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=45
+    }
+
+    ID_TOGGLE_AIR_RADAR_NCTR_APPLY{
+      keyboardKey:i=19
+      keyboardKey:i=6
+    }
+
+    ID_TOGGLE_AIR_RADAR_NCTR_APPLY_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=6
+    }
+
+    ID_TOGGLE_AIR_RADAR_NCTR_NAVIGATION{
+      keyboardKey:i=19
+      keyboardKey:i=5
+    }
+
+    ID_TOGGLE_AIR_RADAR_NCTR_NAVIGATION_HELICOPTER{
+      keyboardKey:i=19
+      keyboardKey:i=5
+    }
+
+    ID_TOGGLE_APU_AUTO{
+      keyboardKey:i=39
+    }
+
+    ID_TOGGLE_AUTO_TURBO_CHARGER{
+      keyboardKey:i=34
+      keyboardKey:i=53
+    }
+
+    ID_TOGGLE_BOMBS_AUTO_RELEASE{
+      keyboardKey:i=33
+      keyboardKey:i=30
+    }
+
+    ID_TOGGLE_BOMBS_AUTO_RELEASE_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=30
+    }
+
+    ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER{
+      keyboardKey:i=33
+      keyboardKey:i=48
+    }
+
+    ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=48
+    }
+
+    ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      keyboardKey:i=10
+    }
+
+    ID_TOGGLE_CHAT{
+      keyboardKey:i=28
+      keyboardKey:i=42
+    }
+
+    ID_TOGGLE_CHAT_PARTY{
+      keyboardKey:i=28
+      keyboardKey:i=29
+    }
+
+    ID_TOGGLE_CHAT_SQUAD{
+      keyboardKey:i=28
+      keyboardKey:i=54
+    }
+
+    ID_TOGGLE_CHAT_TEAM{
+      keyboardKey:i=28
+    }
+
+    ID_TOGGLE_COCKPIT_DOOR{
+      keyboardKey:i=56
+      keyboardKey:i=33
+    }
+
+    ID_TOGGLE_COCKPIT_DOOR_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=33
+    }
+
+    ID_TOGGLE_COCKPIT_LIGHTS{
+      keyboardKey:i=56
+      keyboardKey:i=38
+    }
+
+    ID_TOGGLE_COCKPIT_LIGHTS_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=38
+    }
+
+    ID_TOGGLE_COLLIMATOR{
+      keyboardKey:i=56
+      keyboardKey:i=40
+    }
+
+    ID_TOGGLE_COLLIMATOR_HELICOPTER{
+      keyboardKey:i=56
+      keyboardKey:i=40
+    }
+
+    ID_TOGGLE_CONSTRUCTION_MODE{
+      keyboardKey:i=56
+      keyboardKey:i=13
+    }
+
+    ID_TOGGLE_CONTOURS{
+      keyboardKey:i=38
+    }
+
+    ID_TOGGLE_ENGINE{
+      keyboardKey:i=23
+    }
+
+    ID_TOGGLE_ENGINE{
+      joyButton:i=25
+      joyButton:i=26
+    }
+
+    ID_TOGGLE_ENGINE_HELICOPTER{
+      keyboardKey:i=23
+    }
+
+    ID_TOGGLE_ENGINE_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=26
+    }
+
+    ID_TOGGLE_EXTINGUISHER{
+      keyboardKey:i=7
+    }
+
+    ID_TOGGLE_EXTINGUISHER{
+      joyButton:i=25
+      joyButton:i=21
+    }
+
+    ID_TOGGLE_EXTINGUISHER_HELICOPTER{
+      keyboardKey:i=7
+    }
+
+    ID_TOGGLE_EXTINGUISHER_HELICOPTER{
+      joyButton:i=25
+      joyButton:i=21
+    }
+
+    ID_TOGGLE_FUEL_DUMPING{
+      keyboardKey:i=34
+      keyboardKey:i=20
+    }
+
+    ID_TOGGLE_GM_CROSSHAIR_LIGHTING{
+      keyboardKey:i=56
+      keyboardKey:i=25
+    }
+
+    ID_TOGGLE_GM_ENGINE{
+      keyboardKey:i=23
+    }
+
+    ID_TOGGLE_GM_ENGINE{
+      joyButton:i=26
+      joyButton:i=21
+    }
+
+    ID_TOGGLE_GUNNERS{
+      keyboardKey:i=56
+      keyboardKey:i=20
+    }
+
+    ID_TOGGLE_HMD{
+      keyboardKey:i=56
+      keyboardKey:i=35
+    }
+
+    ID_TOGGLE_HMD_HELI{
+      keyboardKey:i=56
+      keyboardKey:i=35
+    }
+
+    ID_TOGGLE_INSTRUCTOR{
+      keyboardKey:i=34
+      keyboardKey:i=48
+    }
+
+    ID_TOGGLE_INSTRUCTOR_HELICOPTER{
+      keyboardKey:i=34
+      keyboardKey:i=48
+    }
+
+    ID_TOGGLE_LASER_DESIGNATOR{
+      keyboardKey:i=35
+    }
+
+    ID_TOGGLE_LASER_DESIGNATOR{
+      joyButton:i=32
+      joyButton:i=26
+    }
+
+    ID_TOGGLE_LASER_DESIGNATOR_HELICOPTER{
+      mouseButton:i=4
+    }
+
+    ID_TOGGLE_LASER_DESIGNATOR_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=26
+    }
+
+    ID_TOGGLE_LASER_DESIGNATOR_TANK{
+      keyboardKey:i=38
+    }
+
+    ID_TOGGLE_MFD_WINDOW{
+      keyboardKey:i=56
+      keyboardKey:i=21
+    }
+
+    ID_TOGGLE_MLWS_FLARES_SLAVING{
+      keyboardKey:i=33
+      keyboardKey:i=17
+    }
+
+    ID_TOGGLE_MLWS_FLARES_SLAVING_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=17
+    }
+
+    ID_TOGGLE_MLWS_FLARES_SLAVING_HELICOPTER{
+      keyboardKey:i=8
+    }
+
+    ID_TOGGLE_PERIODIC_FLARES{
+      keyboardKey:i=33
+      keyboardKey:i=16
+    }
+
+    ID_TOGGLE_PERIODIC_FLARES_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=16
+    }
+
+    ID_TOGGLE_PROP_FEATHERING{
+      keyboardKey:i=34
+      keyboardKey:i=66
+    }
+
+    ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER{
+      keyboardKey:i=33
+      keyboardKey:i=49
+    }
+
+    ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      keyboardKey:i=33
+      keyboardKey:i=49
+    }
+
+    ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      keyboardKey:i=11
+    }
+
+    ID_TOGGLE_TRANSMISSION_MODE_GM{
+      keyboardKey:i=56
+      keyboardKey:i=20
+    }
+
+    ID_TOGGLE_VIEW{
+      keyboardKey:i=47
+    }
+
+    ID_TOGGLE_VIEW{
+      joyButton:i=18
+    }
+
+    ID_TOGGLE_VIEW_GM{
+      keyboardKey:i=42
+    }
+
+    ID_TOGGLE_VIEW_GM{
+      joyButton:i=33
+    }
+
+    ID_TOGGLE_VIEW_HELICOPTER{
+      keyboardKey:i=47
+    }
+
+    ID_TOGGLE_VIEW_HELICOPTER{
+      joyButton:i=18
+    }
+
+    ID_TOGGLE_VIEW_HUMAN{
+      keyboardKey:i=47
+    }
+
+    ID_TOGGLE_VIEW_HUMAN{
+      joyButton:i=26
+      joyButton:i=19
+    }
+
+    ID_TOGGLE_VIEW_HUMAN_UAV{
+      keyboardKey:i=47
+    }
+
+    ID_TOGGLE_VIEW_HUMAN_UAV{
+      joyButton:i=33
+    }
+
+    ID_TOGGLE_VIEW_SHIP{
+      keyboardKey:i=42
+    }
+
+    ID_TOGGLE_VIEW_SHIP{
+      joyButton:i=33
+    }
+
+    ID_TOGGLE_VIEW_SUBMARINE{
+      keyboardKey:i=42
+    }
+
+    ID_TOGGLE_VIEW_SUBMARINE{
+      joyButton:i=33
+    }
+
+    ID_TRACKER_RESET_POSITION{
+      keyboardKey:i=56
+      keyboardKey:i=14
+    }
+
+    ID_TRANS_GEAR_DOWN{
+      keyboardKey:i=16
+    }
+
+    ID_TRANS_GEAR_DOWN{
+      joyButton:i=26
+      joyButton:i=19
+    }
+
+    ID_TRANS_GEAR_NEUTRAL{
+      keyboardKey:i=56
+      keyboardKey:i=19
+    }
+
+    ID_TRANS_GEAR_UP{
+      keyboardKey:i=18
+    }
+
+    ID_TRANS_GEAR_UP{
+      joyButton:i=26
+      joyButton:i=18
+    }
+
+    ID_TRIM{
+      keyboardKey:i=43
+    }
+
+    ID_TRIM_RESET{
+      keyboardKey:i=56
+      keyboardKey:i=43
+    }
+
+    ID_TRIM_SAVE{
+      keyboardKey:i=34
+      keyboardKey:i=43
+    }
+
+    ID_UNLOCK_TARGETING{
+      keyboardKey:i=49
+    }
+
+    ID_UNLOCK_TARGETING{
+      joyButton:i=32
+      joyButton:i=20
+    }
+
+    ID_UNLOCK_TARGETING_AT_POINT{
+      keyboardKey:i=56
+      keyboardKey:i=49
+    }
+
+    ID_UNLOCK_TARGETING_AT_POINT_HELICOPTER{
+      keyboardKey:i=48
+    }
+
+    ID_UNLOCK_TARGETING_AT_POINT_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=20
+    }
+
+    ID_UNLOCK_TARGETING_AT_POINT_HUMAN_UAV{
+      keyboardKey:i=56
+      keyboardKey:i=34
+    }
+
+    ID_WEAPON_LEAD_SHIP{
+      keyboardKey:i=49
+    }
+
+    ID_WEAPON_LOCK{
+      keyboardKey:i=57
+    }
+
+    ID_WEAPON_LOCK{
+      joyButton:i=26
+    }
+
+    ID_WEAPON_LOCK_HELICOPTER{
+      keyboardKey:i=57
+    }
+
+    ID_WEAPON_LOCK_HELICOPTER{
+      joyButton:i=26
+    }
+
+    ID_WEAPON_LOCK_HUMAN{
+      mouseButton:i=4
+    }
+
+    ID_WEAPON_LOCK_HUMAN{
+      joyButton:i=26
+      joyButton:i=34
+    }
+
+    ID_WEAPON_LOCK_SHIP{
+      mouseButton:i=4
+    }
+
+    ID_WEAPON_LOCK_SHIP{
+      joyButton:i=26
+      joyButton:i=24
+    }
+
+    ID_WEAPON_LOCK_TANK{
+      mouseButton:i=4
+    }
+
+    ID_WEAPON_LOCK_TANK{
+      joyButton:i=27
+      joyButton:i=24
+    }
+
+    ID_ZOOM_HOLD_GM{
+      keyboardKey:i=51
+    }
+
+    ID_ZOOM_TOGGLE{
+      keyboardKey:i=44
+    }
+
+    ID_ZOOM_TOGGLE{
+      joyButton:i=30
+    }
+
+    ailerons_rangeMax{
+      keyboardKey:i=32
+    }
+
+    ailerons_rangeMin{
+      keyboardKey:i=30
+    }
+
+    buoyancy_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=200
+    }
+
+    buoyancy_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=208
+    }
+
+    cam_fwd_rangeMax{
+      keyboardKey:i=17
+    }
+
+    cam_fwd_rangeMin{
+      keyboardKey:i=31
+    }
+
+    cam_fwd_rangeSet{
+      keyboardKey:i=2
+    }
+
+    cam_roll_rangeMax{
+      keyboardKey:i=16
+    }
+
+    cam_roll_rangeMin{
+      keyboardKey:i=18
+    }
+
+    cam_roll_rangeSet{
+      keyboardKey:i=4
+    }
+
+    cam_strafe_rangeSet{
+      keyboardKey:i=3
+    }
+
+    cam_vert_rangeMax{
+      keyboardKey:i=42
+    }
+
+    cam_vert_rangeMin{
+      keyboardKey:i=45
+    }
+
+    cam_vert_rangeSet{
+      keyboardKey:i=5
+    }
+
+    climb_rangeMax{
+      keyboardKey:i=13
+    }
+
+    climb_rangeMin{
+      keyboardKey:i=12
+    }
+
+    elevator_rangeMax{
+      keyboardKey:i=31
+    }
+
+    elevator_rangeMin{
+      keyboardKey:i=17
+    }
+
+    gm_brake_left_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=203
+    }
+
+    gm_brake_right_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=205
+    }
+
+    gm_camx{
+      joyButton:i=24
+    }
+
+    gm_camy{
+      joyButton:i=24
+    }
+
+    gm_sensor_cue_x_rangeMax{
+      keyboardKey:i=205
+    }
+
+    gm_sensor_cue_x_rangeMin{
+      keyboardKey:i=203
+    }
+
+    gm_sensor_cue_y_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=27
+    }
+
+    gm_sensor_cue_y_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=26
+    }
+
+    gm_sensor_cue_z_rangeMax{
+      keyboardKey:i=200
+    }
+
+    gm_sensor_cue_z_rangeMin{
+      keyboardKey:i=208
+    }
+
+    gm_sight_distance_rangeMax{
+      keyboardKey:i=201
+    }
+
+    gm_sight_distance_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=200
+    }
+
+    gm_sight_distance_rangeMin{
+      keyboardKey:i=209
+    }
+
+    gm_sight_distance_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=208
+    }
+
+    gm_sight_distance_rangeSet{
+      keyboardKey:i=29
+    }
+
+    gm_steering_rangeMax{
+      keyboardKey:i=32
+    }
+
+    gm_steering_rangeMin{
+      keyboardKey:i=30
+    }
+
+    gm_throttle_rangeMax{
+      keyboardKey:i=17
+    }
+
+    gm_throttle_rangeMin{
+      keyboardKey:i=31
+    }
+
+    head_pos_x{}
+    head_pos_x_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=200
+    }
+
+    head_pos_x_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=208
+    }
+
+    head_pos_x_rangeSet{
+      keyboardKey:i=211
+    }
+
+    head_pos_y{}
+    head_pos_y_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=27
+    }
+
+    head_pos_y_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=26
+    }
+
+    head_pos_y_rangeSet{
+      keyboardKey:i=211
+    }
+
+    head_pos_z{}
+    head_pos_z_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=205
+    }
+
+    head_pos_z_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=203
+    }
+
+    head_pos_z_rangeSet{
+      keyboardKey:i=211
+    }
+
+    helicopter_atgm_aim_x_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=32
+    }
+
+    helicopter_atgm_aim_x_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=30
+    }
+
+    helicopter_atgm_aim_y_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=17
+    }
+
+    helicopter_atgm_aim_y_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=31
+    }
+
+    helicopter_buoyancy_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=200
+    }
+
+    helicopter_buoyancy_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=208
+    }
+
+    helicopter_camx{
+      joyButton:i=24
+    }
+
+    helicopter_camy{
+      joyButton:i=24
+    }
+
+    helicopter_cyclic_pitch_rangeMax{
+      keyboardKey:i=31
+    }
+
+    helicopter_cyclic_pitch_rangeMin{
+      keyboardKey:i=17
+    }
+
+    helicopter_sensor_cue_x_rangeMax{
+      keyboardKey:i=205
+    }
+
+    helicopter_sensor_cue_x_rangeMax{
+      joyButton:i=31
+      joyButton:i=21
+    }
+
+    helicopter_sensor_cue_x_rangeMin{
+      keyboardKey:i=203
+    }
+
+    helicopter_sensor_cue_x_rangeMin{
+      joyButton:i=31
+      joyButton:i=20
+    }
+
+    helicopter_sensor_cue_y_rangeMax{
+      keyboardKey:i=19
+      keyboardKey:i=200
+    }
+
+    helicopter_sensor_cue_y_rangeMin{
+      keyboardKey:i=19
+      keyboardKey:i=208
+    }
+
+    helicopter_sensor_cue_z_rangeMax{
+      keyboardKey:i=200
+    }
+
+    helicopter_sensor_cue_z_rangeMax{
+      joyButton:i=31
+      joyButton:i=18
+    }
+
+    helicopter_sensor_cue_z_rangeMin{
+      keyboardKey:i=208
+    }
+
+    helicopter_sensor_cue_z_rangeMin{
+      joyButton:i=31
+      joyButton:i=19
+    }
+
+    helicopter_trim_ailerons_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=38
+    }
+
+    helicopter_trim_ailerons_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=36
+    }
+
+    helicopter_trim_elevator_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=37
+    }
+
+    helicopter_trim_elevator_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=23
+    }
+
+    helicopter_trim_rudder_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=24
+    }
+
+    helicopter_trim_rudder_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=22
+    }
+
+    human_strafe_rangeMax{
+      keyboardKey:i=32
+    }
+
+    human_strafe_rangeMin{
+      keyboardKey:i=30
+    }
+
+    human_uav_climb_rangeMax{
+      keyboardKey:i=42
+    }
+
+    human_uav_climb_rangeMin{
+      keyboardKey:i=29
+    }
+
+    human_uav_pitch_rangeMax{
+      keyboardKey:i=31
+    }
+
+    human_uav_pitch_rangeMin{
+      keyboardKey:i=17
+    }
+
+    human_uav_roll_rangeMax{
+      keyboardKey:i=32
+    }
+
+    human_uav_roll_rangeMin{
+      keyboardKey:i=30
+    }
+
+    human_uav_throttle_rangeMax{
+      keyboardKey:i=42
+    }
+
+    human_uav_throttle_rangeMin{
+      keyboardKey:i=29
+    }
+
+    human_uav_yaw_rangeMax{
+      keyboardKey:i=18
+    }
+
+    human_uav_yaw_rangeMin{
+      keyboardKey:i=16
+    }
+
+    human_walk_rangeMax{
+      keyboardKey:i=17
+    }
+
+    human_walk_rangeMin{
+      keyboardKey:i=31
+    }
+
+    mixture_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=13
+    }
+
+    mixture_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=12
+    }
+
+    oil_radiator_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=52
+    }
+
+    oil_radiator_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=51
+    }
+
+    prop_pitch_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=27
+    }
+
+    prop_pitch_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=26
+    }
+
+    radiator_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=40
+    }
+
+    radiator_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=39
+    }
+
+    sensor_cue_x_rangeMax{
+      keyboardKey:i=205
+    }
+
+    sensor_cue_x_rangeMax{
+      joyButton:i=31
+      joyButton:i=21
+    }
+
+    sensor_cue_x_rangeMin{
+      keyboardKey:i=203
+    }
+
+    sensor_cue_x_rangeMin{
+      joyButton:i=31
+      joyButton:i=20
+    }
+
+    sensor_cue_x_rangeSet{
+      keyboardKey:i=199
+    }
+
+    sensor_cue_y_rangeMax{
+      keyboardKey:i=19
+      keyboardKey:i=208
+    }
+
+    sensor_cue_y_rangeMin{
+      keyboardKey:i=19
+      keyboardKey:i=200
+    }
+
+    sensor_cue_z_rangeMax{
+      keyboardKey:i=200
+    }
+
+    sensor_cue_z_rangeMax{
+      joyButton:i=31
+      joyButton:i=18
+    }
+
+    sensor_cue_z_rangeMin{
+      keyboardKey:i=208
+    }
+
+    sensor_cue_z_rangeMin{
+      joyButton:i=31
+      joyButton:i=19
+    }
+
+    ship_camx{
+      joyButton:i=24
+    }
+
+    ship_camy{
+      joyButton:i=24
+    }
+
+    ship_main_engine_rangeMax{
+      keyboardKey:i=17
+    }
+
+    ship_main_engine_rangeMin{
+      keyboardKey:i=31
+    }
+
+    ship_sensor_cue_x_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=205
+    }
+
+    ship_sensor_cue_x_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=203
+    }
+
+    ship_sensor_cue_y_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=27
+    }
+
+    ship_sensor_cue_y_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=26
+    }
+
+    ship_sensor_cue_z_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=200
+    }
+
+    ship_sensor_cue_z_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=208
+    }
+
+    ship_shoot_direction_rangeMax{
+      keyboardKey:i=205
+    }
+
+    ship_shoot_direction_rangeMin{
+      keyboardKey:i=203
+    }
+
+    ship_sight_distance_rangeMax{
+      keyboardKey:i=200
+    }
+
+    ship_sight_distance_rangeMin{
+      keyboardKey:i=208
+    }
+
+    ship_steering_rangeMax{
+      keyboardKey:i=32
+    }
+
+    ship_steering_rangeMin{
+      keyboardKey:i=30
+    }
+
+    ship_zoom_rangeMax{
+      keyboardKey:i=13
+    }
+
+    ship_zoom_rangeMin{
+      keyboardKey:i=12
+    }
+
+    submarine_camx{
+      joyButton:i=24
+    }
+
+    submarine_camy{
+      joyButton:i=24
+    }
+
+    submarine_depth{
+      joyButton:i=34
+    }
+
+    submarine_zoom_rangeMax{
+      keyboardKey:i=13
+    }
+
+    submarine_zoom_rangeMin{
+      keyboardKey:i=12
+    }
+
+    sweep_rangeMax{
+      keyboardKey:i=10
+    }
+
+    sweep_rangeMin{
+      keyboardKey:i=9
+    }
+
+    throttle_rangeMax{
+      keyboardKey:i=42
+    }
+
+    throttle_rangeMin{
+      keyboardKey:i=29
+    }
+
+    trim_ailerons_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=38
+    }
+
+    trim_ailerons_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=36
+    }
+
+    trim_elevator_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=37
+    }
+
+    trim_elevator_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=23
+    }
+
+    trim_rudder_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=24
+    }
+
+    trim_rudder_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=22
+    }
+
+    turbo_charger_rangeMax{
+      keyboardKey:i=34
+      keyboardKey:i=205
+    }
+
+    turbo_charger_rangeMin{
+      keyboardKey:i=34
+      keyboardKey:i=203
+    }
+
+    vtol_rangeMax{
+      mouseButton:i=6
+    }
+
+    vtol_rangeMin{
+      mouseButton:i=5
+    }
+
+    weapon_aim_pitch_rangeMax{
+      keyboardKey:i=56
+      keyboardKey:i=31
+    }
+
+    weapon_aim_pitch_rangeMin{
+      keyboardKey:i=56
+      keyboardKey:i=17
+    }
+
+    zoom_rangeMax{
+      keyboardKey:i=56
+      mouseButton:i=5
+    }
+
+    zoom_rangeMin{
+      keyboardKey:i=56
+      mouseButton:i=6
+    }
+
+  }
+
+  axes{
+    ailerons{
+      mouseAxisId:i=-1
+      axisId:i=15
+      relative:b=no
+    }
+
+    buoyancy{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    cam_fwd{
+      nonlinearity:r=1.6
+      kMul:r=1.14
+      relSens:r=0.04
+      relative:b=yes
+    }
+
+    cam_roll{
+      nonlinearity:r=2
+      relSens:r=0.04
+      relative:b=yes
+    }
+
+    cam_strafe{
+      nonlinearity:r=2
+      kAdd:r=0.02
+      kMul:r=1.07
+      relSens:r=0.04
+      relative:b=yes
+    }
+
+    cam_vert{
+      nonlinearity:r=1.9
+      kAdd:r=0.02
+      kMul:r=1.08
+      relSens:r=0.04
+      relative:b=yes
+    }
+
+    camx{
+      mouseAxisId:i=0
+      axisId:i=8
+      innerDeadzone:r=0
+      relative:b=no
+    }
+
+    camy{
+      mouseAxisId:i=1
+      axisId:i=9
+      innerDeadzone:r=0
+      relative:b=no
+    }
+
+    climb{
+      relSens:r=0.81
+    }
+
+    decal_move_x{
+      axisId:i=8
+    }
+
+    decal_move_y{
+      axisId:i=9
+    }
+
+    elevator{
+      mouseAxisId:i=-1
+      axisId:i=16
+      relative:b=no
+    }
+
+    gm_camx{
+      axisId:i=10
+      innerDeadzone:r=0.02
+      kMul:r=0.8
+    }
+
+    gm_camy{
+      axisId:i=11
+      innerDeadzone:r=0.02
+    }
+
+    gm_mouse_aim_x{
+      axisId:i=10
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    gm_mouse_aim_y{
+      axisId:i=11
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    gm_sight_distance{
+      relSens:r=0.09
+      relStep:r=0.2
+    }
+
+    gm_steering{
+      innerDeadzone:r=0.25
+      axisId:i=8
+      inverse:b=yes
+    }
+
+    gm_throttle{
+      innerDeadzone:r=0.25
+      axisId:i=9
+    }
+
+    gm_wheelmenu_x{
+      axisId:i=8
+    }
+
+    gm_wheelmenu_y{
+      axisId:i=9
+    }
+
+    gm_zoom{
+      kMul:r=0.2
+    }
+
+    hangar_camera_x{
+      axisId:i=10
+      innerDeadzone:r=0.02
+      kMul:r=0.8
+    }
+
+    hangar_camera_y{
+      axisId:i=11
+      innerDeadzone:r=0
+    }
+
+    helicopter_atgm_aim_x{
+      axisId:i=10
+    }
+
+    helicopter_atgm_aim_y{
+      axisId:i=11
+      inverse:b=yes
+    }
+
+    helicopter_buoyancy{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    helicopter_camx{
+      axisId:i=10
+    }
+
+    helicopter_camy{
+      axisId:i=11
+    }
+
+    helicopter_climb{
+      axisId:i=9
+    }
+
+    helicopter_collective{
+      mouseAxisId:i=-1
+      axisId:i=9
+    }
+
+    helicopter_cyclic_roll{
+      mouseAxisId:i=-1
+      axisId:i=15
+      innerDeadzone:r=0
+      relative:b=no
+    }
+
+    helicopter_cyclic_pitch{
+      mouseAxisId:i=-1
+      axisId:i=16
+      innerDeadzone:r=0
+      relative:b=no
+    }
+
+    helicopter_mouse_aim_x{
+      axisId:i=10
+    }
+
+    helicopter_mouse_aim_y{
+      axisId:i=11
+    }
+
+    helicopter_pedals{
+      mouseAxisId:i=-1
+      axisId:i=19
+      innerDeadzone:r=0
+      relative:b=no
+    }
+
+    helicopter_trim_ailerons{
+      relative:b=yes
+      relSens:r=0.2
+    }
+
+    helicopter_trim_elevator{
+      relative:b=yes
+      relSens:r=0.2
+    }
+
+    helicopter_trim_rudder{
+      relative:b=yes
+      relSens:r=0.2
+    }
+
+    helicopter_wheelmenu_x{
+      axisId:i=8
+    }
+
+    helicopter_wheelmenu_y{
+      axisId:i=9
+    }
+
+    helicopter_zoom{
+      mouseAxisId:i=6
+    }
+
+    human_camx{
+      axisId:i=10
+    }
+
+    human_camy{
+      axisId:i=11
+    }
+
+    human_mouse_aim_x{
+      axisId:i=10
+    }
+
+    human_mouse_aim_y{
+      axisId:i=11
+    }
+
+    human_strafe{
+      axisId:i=8
+      innerDeadzone:r=0
+    }
+
+    human_uav_pitch{
+      axisId:i=9
+      innerDeadzone:r=0
+      nonlinearity:r=1
+    }
+
+    human_uav_roll{
+      axisId:i=8
+      innerDeadzone:r=0
+      nonlinearity:r=1
+    }
+
+    human_uav_throttle{
+      axisId:i=11
+      relSens:r=0.81
+    }
+
+    human_uav_yaw{
+      axisId:i=10
+      innerDeadzone:r=0
+      nonlinearity:r=1
+    }
+
+    human_walk{
+      axisId:i=9
+      innerDeadzone:r=0.2
+    }
+
+    human_wheelmenu_x{
+      axisId:i=8
+    }
+
+    human_wheelmenu_y{
+      axisId:i=9
+    }
+
+    mixture{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    oil_radiator{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    prop_pitch{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    radiator{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    rudder{
+      axisId:i=19
+      mouseAxisId:i=-1
+      relative:b=no
+      innerDeadzone:r=0.0
+    }
+
+    ship_camx{
+      axisId:i=10
+      innerDeadzone:r=0.02
+      kMul:r=0.8
+    }
+
+    ship_camy{
+      axisId:i=11
+      innerDeadzone:r=0.02
+    }
+
+    ship_main_engine{
+      innerDeadzone:r=0.25
+      axisId:i=9
+    }
+
+    ship_mouse_aim_x{
+      axisId:i=10
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    ship_mouse_aim_y{
+      axisId:i=11
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    ship_sight_distance{
+      mouseAxisId:i=4
+    }
+
+    ship_steering{
+      innerDeadzone:r=0.25
+      axisId:i=8
+      inverse:b=yes
+    }
+
+    ship_wheelmenu_x{
+      axisId:i=8
+    }
+
+    ship_wheelmenu_y{
+      axisId:i=9
+    }
+
+    ship_zoom{
+      mouseAxisId:i=-1
+    }
+
+    submarine_camx{
+      axisId:i=10
+      innerDeadzone:r=0.02
+      kMul:r=0.8
+    }
+
+    submarine_camy{
+      axisId:i=11
+      innerDeadzone:r=0.02
+      kMul:r=0.8
+    }
+
+    submarine_depth{
+      axisId:i=11
+    }
+
+    submarine_main_engine{
+      axisId:i=9
+    }
+
+    submarine_mouse_aim_x{
+      axisId:i=10
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    submarine_mouse_aim_y{
+      axisId:i=11
+      innerDeadzone:r=0.01
+      nonlinearity:r=1
+    }
+
+    submarine_steering{
+      axisId:i=8
+    }
+
+    submarine_zoom{
+      relative:b=yes
+    }
+
+    sweep{
+      relSens:r=0.64
+      relative:b=yes
+    }
+
+    throttle{
+      mouseAxisId:i=-1
+      innerDeadzone:r=0.05
+      axisId:i=11
+      relSens:r=0.81
+    }
+
+    turbo_charger{
+      relative:b=yes
+      relSens:r=0.5
+    }
+
+    vtol{
+      kMul:r=1.01
+      relSens:r=0.81
+      relStep:r=0.5
+    }
+
+    weapon_aim_heading{
+      relSens:r=0.64
+    }
+
+    weapon_aim_pitch{
+      relSens:r=0.64
+    }
+
+    wheelmenu_x{
+      axisId:i=8
+    }
+
+    wheelmenu_y{
+      axisId:i=9
+    }
+
+    zoom{
+      innerDeadzone:r=0.05
+      relStep:r=0.2
+    }
+
+  }
+
+  params{
+    trackIrZoom:b=no
+    mouseJoystick:b=no
+    USEROPT_MOUSE_USAGE_NO_AIM:i=3
+    useJoystickOnTankMouseAim:b=yes
+  }
+
+  deviceMapping{
+    joystick{
+      connected:b=no
+      devId:t="054C:0CE6"
+      axesOffset:i=0
+      name:t="DualSense Wireless Controller"
+      buttonsOffset:i=0
+      buttonsCount:i=18
+      axesCount:i=8
+    }
+
+    joystick{
+      connected:b=no
+      devId:t="x360"
+      axesOffset:i=8
+      name:t="Controller 1"
+      buttonsOffset:i=18
+      buttonsCount:i=28
+      axesCount:i=7
+    }
+
+    joystick{
+      connected:b=no
+      devId:t="054C:05C4"
+      axesOffset:i=15
+      name:t="Wireless Controller"
+      buttonsOffset:i=46
+      buttonsCount:i=18
+      axesCount:i=8
+    }
+  }
+}
+
+settings{
+  aileronsMultiplier:r=0.79
+  elevatorMultiplier:r=0.64
+  rudderMultiplier:r=0.43
+  helicopterCyclicRollMultiplier:r=0.79
+  helicopterCyclicPitchMultiplier:r=0.64
+  helicopterPedalsMultiplier:r=0.43
+  freeCameraInertia:r=0.6
+  zoomSens:r=0.7
+  mouseSens:r=0.64
+  humanMouseSens:r=0.5
+  mouseAimSens:r=0.5
+  gunnerViewSens:r=0.5
+  gunnerViewZoomSens:r=1
+  atgmAimSensHelicopter:r=1
+  atgmAimZoomSensHelicopter:r=1
+  mouseSmooth:b=no
+  mouseJoystickDeadZone:r=0.1
+  helicopterMouseJoystickDeadZone:r=0.1
+  mouseJoystickScreenSize:r=0.6
+  helicopterMouseJoystickScreenSize:r=0.6
+  mouseJoystickScreenPlace:r=0
+  helicopterMouseJoystickScreenPlace:r=0
+  mouseJoystickSensitivity:r=2
+  helicopterMouseJoystickSensitivity:r=2
+  mouseAileronAileronFactor:r=1
+  helicopterMouseAileronAileronFactor:r=1
+  mouseAileronRudderFactor:r=0.5
+  helicopterMouseAileronRudderFactor:r=0.5
+  mouseJoystickSquare:b=no
+  helicopterMouseJoystickSquare:b=no
+  mouseJoyMode:i=1
+  helicopterMouseJoyMode:i=0
+  aimTimeNonlinearityAir:r=0
+  aimTimeNonlinearityHelicopter:r=0
+  aimTimeNonlinearityTank:r=0
+  aimTimeNonlinearityWalker:r=0
+  aimTimeNonlinearityShip:r=0
+  aimTimeNonlinearitySubmarine:r=0
+  aimTimeNonlinearityHuman:r=0
+  aimAccelerationDelayAir:r=0.5
+  aimAccelerationDelayHelicopter:r=0
+  aimAccelerationDelayTank:r=0.5
+  aimAccelerationDelayWalker:r=0.5
+  aimAccelerationDelayShip:r=0.5
+  aimAccelerationDelaySubmarine:r=0.5
+  aimAccelerationDelayHuman:r=0.5
+  mouseZMultAir:r=0.5
+  mouseZMultHelicopter:r=1
+  mouseZMultTank:r=0.5
+  mouseZMultShip:r=0.5
+  mouseZMultSubmarine:r=0.5
+  cameraSmooth:r=0.6
+  cameraSpeed:r=1.325
+  cameraMouseSpeed:r=0.95
+  invertY:b=no
+  invertX:b=no
+  invertT:b=no
+  invertYTank:b=no
+  invertYHuman:b=no
+  invertYShip:b=no
+  invertYHelicopter:b=no
+  invertYHelicopterGunner:b=no
+  invertYWalker:b=no
+  invertYSpectator:b=no
+  invertYSubmarine:b=no
+  cameraInvertY:b=no
+  isXChgSticks:b=no
+  secondaryInvert:b=no
+  secondaryXChgSticks:b=no
+  zoomForTurret:b=no
+  holdBtnToGrabHotas:b=no
+  manualCockpitDoor:b=no
+  manualEngineControls:b=no
+  manualPropPitch:b=yes
+  manualMixture:b=yes
+  manualRadiator:b=yes
+  manualOilRadiator:b=yes
+  manualTurboCharger:b=yes
+}

@@ -1,0 +1,115 @@
+using System;using System.Net;using System.Net.Sockets;using System.Runtime.InteropServices;using System.Threading;
+namespace Psychotic{
+/// Математика: датчики -> три значения -1..1. Система геймпада: x вправо, y вверх из лицевой стороны, z к игроку.
+public class Motion{
+ public readonly double[] Angle=new double[3],Rate=new double[3],Out=new double[3];
+ double[] up,neutral;double yaw,still;readonly double[] bias=new double[3],avg=new double[3];
+ public bool Calibrating{get{return still>0;}}
+ public void Lost(){up=null;for(int i=0;i<3;i++)Out[i]=Rate[i]=0;}
+ /// Чувствительность, мёртвая зона, кривая и предел в одном месте; этим же рисуется график
+ public static double Shape(AxisCfg c,double x){bool s=c.Mode=="speed";double dz=s?c.SpeedDeadzone:c.Deadzone,full=Full(c),m=Math.Abs(x);if(c.Mode=="off"||m<=dz)return 0;
+  return Math.Sign(x)*(c.Invert?-1:1)*c.Limit*Math.Pow(Math.Min(1,(m-dz)/(full-dz)),c.Curve);}
+ public static double Full(AxisCfg c){bool s=c.Mode=="speed";return Math.Max((s?c.SpeedDeadzone:c.Deadzone)+.5,(s?c.FullSpeed:c.Range)/c.Sensitivity);}
+ static double Low(double from,double to,double ms,double dt){return ms<=0?to:from+(to-from)*(1-Math.Exp(-dt*1000/ms));}
+ static double Asin(double v){return Math.Asin(Math.Max(-1,Math.Min(1,v)))*180/Math.PI;}
+ public void Step(double[] a,double[] gyro,double dt,Settings S,Profile P,bool center,bool paused){
+  double g=Math.Sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]);if(g<.05)return;
+  // уход нуля гироскопа уточняется, пока геймпад лежит неподвижно
+  var w=new double[3];double f=Math.Min(1,dt/.5),dev=0;bool small=true;
+  for(int i=0;i<3;i++){dev=Math.Max(dev,Math.Abs(gyro[i]-avg[i]));avg[i]+=(gyro[i]-avg[i])*f;small&=Math.Abs(avg[i])<3;}
+  still=S.AutoCalibrate&&small&&dev<S.StillThreshold?still+dt:0;
+  for(int i=0;i<3;i++){if(still>S.StillSeconds)bias[i]+=(avg[i]-bias[i])*Math.Min(1,dt);w[i]=gyro[i]-(S.AutoCalibrate?bias[i]:0);}
+  // направление «вверх» в осях геймпада: гироскоп быстро, сила тяжести медленно поправляет
+  if(up==null)up=new[]{a[0]/g,a[1]/g,a[2]/g};var u=up;double r=Math.PI/180,len=0;
+  double[] d={(u[1]*w[2]-u[2]*w[1])*r,(u[2]*w[0]-u[0]*w[2])*r,(u[0]*w[1]-u[1]*w[0])*r};
+  double b=Math.Abs(g-1)<S.TiltTolerance?Math.Min(1,dt/S.TiltTrustSeconds):0;
+  for(int i=0;i<3;i++){u[i]+=d[i]*dt;u[i]+=(a[i]/g-u[i])*b;len+=u[i]*u[i];}len=Math.Sqrt(len);for(int i=0;i<3;i++)u[i]/=len;
+  if(center||neutral==null){neutral=(double[])u.Clone();yaw=0;}
+  // скорости: крен вокруг горизонтальной оси «от игрока», тангаж вокруг оси x, рыскание вокруг вертикали
+  double h=Math.Sqrt(u[1]*u[1]+u[2]*u[2]);
+  Rate[0]=h<.1?-w[2]:(u[2]*w[1]-u[1]*w[2])/h;Rate[1]=w[0];Rate[2]=-(u[0]*w[0]+u[1]*w[1]+u[2]*w[2]);
+  yaw+=Rate[2]*dt;if(P.Yaw.ReturnSeconds>0)yaw-=yaw*Math.Min(1,dt/P.Yaw.ReturnSeconds);
+  double ym=P.Yaw.Mode=="position"?Full(P.Yaw):180;yaw=Math.Max(-ym,Math.Min(ym,yaw));
+  var q=neutral;double nh=Math.Max(.05,Math.Sqrt(q[1]*q[1]+q[2]*q[2]));
+  Angle[0]=Asin(q[0])-Asin(u[0]);Angle[1]=-Asin((u[2]*q[1]-u[1]*q[2])/nh);Angle[2]=yaw;
+  for(int i=0;i<3;i++){var c=P[i];if(center||paused||c.Mode=="off"){Out[i]=0;continue;}bool sp=c.Mode=="speed";double t=Shape(c,sp?Rate[i]:Angle[i]);
+   // в режиме скорости разгон задаёт «плавность», а спад «возврат»
+   bool fall=sp&&(Math.Abs(t)<Math.Abs(Out[i])&&t*Out[i]>=0);
+   Out[i]=Low(Out[i],t,fall?Math.Max(c.ReleaseMs,c.SmoothMs):c.SmoothMs,dt);if(t==0&&Math.Abs(Out[i])<.002)Out[i]=0;}
+ }}
+/// Виртуальный геймпад через драйвер ViGEmBus
+public class VirtualPad{
+ const string D="vigemclient.dll";const uint OK=0x20000000;
+ [StructLayout(LayoutKind.Sequential)]struct DS4{public byte LX,LY,RX,RY;public ushort B;public byte S,TL,TR;}
+ [StructLayout(LayoutKind.Sequential)]struct X360{public ushort B;public byte TL,TR;public short LX,LY,RX,RY;}
+ [DllImport(D)]static extern IntPtr vigem_alloc();[DllImport(D)]static extern uint vigem_connect(IntPtr c);[DllImport(D)]static extern void vigem_disconnect(IntPtr c);[DllImport(D)]static extern void vigem_free(IntPtr c);
+ [DllImport(D)]static extern IntPtr vigem_target_ds4_alloc();[DllImport(D)]static extern IntPtr vigem_target_x360_alloc();[DllImport(D)]static extern uint vigem_target_add(IntPtr c,IntPtr t);
+ [DllImport(D)]static extern uint vigem_target_remove(IntPtr c,IntPtr t);[DllImport(D)]static extern void vigem_target_free(IntPtr t);
+ [DllImport(D)]static extern uint vigem_target_get_index(IntPtr t);[DllImport(D)]static extern uint vigem_target_ds4_update(IntPtr c,IntPtr t,DS4 r);[DllImport(D)]static extern uint vigem_target_x360_update(IntPtr c,IntPtr t,X360 r);
+ IntPtr c,t;bool x;public string Kind="";public uint Error=OK;public volatile int Index=-1;public DateTime Since=DateTime.MinValue;public bool Dry;public bool Ready{get{return t!=IntPtr.Zero;}}
+ /// "" = готов, bus = нет драйвера, dll = нет библиотеки, иначе код ошибки
+ public string State{get{return Ready||Dry?"":Error==OK?"wait":Error==1?"dll":Error==0xE0000001?"bus":"0x"+Error.ToString("X");}}
+ public bool Open(string kind){Close();Kind=kind;x=kind=="x360";
+  try{c=vigem_alloc();Error=vigem_connect(c);if(Error!=OK){Close();return false;}var n=x?vigem_target_x360_alloc():vigem_target_ds4_alloc();Error=vigem_target_add(c,n);
+   if(Error!=OK){vigem_target_free(n);Close();return false;}Index=(int)vigem_target_get_index(n);Since=DateTime.Now;t=n;return true;}
+  catch(DllNotFoundException){Error=1;return false;}catch(BadImageFormatException){Error=1;return false;}}
+ public void Close(){Index=-1;if(t!=IntPtr.Zero){vigem_target_remove(c,t);vigem_target_free(t);t=IntPtr.Zero;}if(c!=IntPtr.Zero){if(Error!=1)vigem_disconnect(c);vigem_free(c);c=IntPtr.Zero;}}
+ static byte U(double v){return(byte)Math.Max(0,Math.Min(255,Math.Round(128+v*(v<0?128:127))));}
+ static short I(double v){return(short)Math.Max(-32768,Math.Min(32767,Math.Round(v*32767)));}
+ static readonly string[] Ch={"LX","LY","RX","RY","L2","R2"};
+ /// Складывает оси в каналы LX LY RX RY L2 R2; незанятый курок остаётся отпущенным
+ public static double[] Mix(double[] o,Profile p){var m=new double[]{0,0,0,0,double.NaN,double.NaN};
+  for(int i=0;i<3;i++)if(p[i].Mode!="off")foreach(var n in p[i].Output.Split('+')){int k=Array.IndexOf(Ch,n);if(k>=0)m[k]=(double.IsNaN(m[k])?0:m[k])+o[i];}return m;}
+ public void Send(double[] o,Profile p){if(!Ready)return;var m=Mix(o,p);byte l=double.IsNaN(m[4])?(byte)0:U(m[4]),r=double.IsNaN(m[5])?(byte)0:U(m[5]);
+  // у Xbox ось Y направлена вверх, у DualShock вниз
+  if(x)vigem_target_x360_update(c,t,new X360{LX=I(m[0]),LY=I(-m[1]),RX=I(m[2]),RY=I(-m[3]),TL=l,TR=r});
+  else vigem_target_ds4_update(c,t,new DS4{LX=U(m[0]),LY=U(m[1]),RX=U(m[2]),RY=U(m[3]),B=8,TL=l,TR=r});}
+}
+/// Поток: пакеты DSU (cemuhook) от DS4Windows -> Motion -> VirtualPad
+public class Engine{
+ readonly Store store;readonly bool dry;public readonly Motion M=new Motion();public readonly VirtualPad Pad=new VirtualPad();
+ volatile bool stop;public volatile bool Paused;public volatile uint Buttons;public int Hz,Battery=-1,Link,LastPacket=Environment.TickCount-99999,LastServer=Environment.TickCount-99999,Resets;public volatile bool ResetHeld;
+ volatile bool center=true;volatile int wiggle=-1;int wiggleFrom;public const int WiggleDelay=3000,WiggleTime=5000;
+ readonly Bind reset=new Bind(),pause=new Bind();ulong ts;bool toggled,pauseDown,wasPaused;Thread th;readonly double[] zero=new double[3];
+ public Action<double[],uint> Tap;public volatile double[] Last; // то, что сейчас уходит в игру: это и рисует окно
+ public Engine(Store s,bool dryRun){store=s;dry=Pad.Dry=dryRun;Last=M.Out;}
+ public void Start(){th=new Thread(Run){IsBackground=true,Priority=ThreadPriority.AboveNormal};th.Start();}
+ public void End(){stop=true;th?.Join(1500);Pad.Close();}
+ public void Center(){center=true;Resets++;}
+ /// Показать игре одну ось: пауза на переключение в игру, затем плавное движение только этой осью
+ public void Wiggle(int axis){wiggleFrom=Environment.TickCount;wiggle=axis;}
+ public int WiggleAxis{get{return wiggle;}}public int WiggleMs{get{return Environment.TickCount-wiggleFrom;}}
+ static readonly uint[] crc=Table();static uint[] Table(){var t=new uint[256];for(uint i=0;i<256;i++){uint r=i;for(int k=0;k<8;k++)r=(r&1)!=0?r>>1^0xEDB88320:r>>1;t[i]=r;}return t;}
+ static byte[] Msg(uint type,byte[] body){var b=new byte[20+body.Length];b[0]=(byte)'D';b[1]=(byte)'S';b[2]=(byte)'U';b[3]=(byte)'C';BitConverter.GetBytes((ushort)1001).CopyTo(b,4);BitConverter.GetBytes((ushort)(4+body.Length)).CopyTo(b,6);
+  BitConverter.GetBytes(0x50535943u).CopyTo(b,12);BitConverter.GetBytes(type).CopyTo(b,16);body.CopyTo(b,20);uint r=~0u;foreach(var x in b)r=r>>8^crc[(r^x)&255];BitConverter.GetBytes(~r).CopyTo(b,8);return b;}
+ void Run(){UdpClient s=null;string host="";int next=Environment.TickCount,padTry=next-9999,cnt=0,hz=next;
+  while(!stop){var S=store.S;var P=S.Current;int now=Environment.TickCount;
+   try{
+    if(!dry&&((Pad.Kind!=S.Controller)||(!Pad.Ready&&now-padTry>3000))){padTry=now;if(Pad.Open(S.Controller)){Thread.Sleep(250);Pad.Send(zero,P);}}
+    if(now-hz>=1000){Hz=cnt*1000/(now-hz);cnt=0;hz=now;}
+    if(s==null||host!=S.Host){s?.Close();s=null;host=S.Host;IPAddress ip;bool lo=IPAddress.TryParse(host,out ip)&&IPAddress.IsLoopback(ip);
+     s=new UdpClient(new IPEndPoint(lo?IPAddress.Loopback:IPAddress.Any,0));s.Client.IOControl(-1744830452,new byte[4],null);next=now;}
+    if(now-next>=0){next=now+1000;Ask(s,S);}
+    if(wiggle>=0){Shake(P);}
+    s.Client.ReceiveTimeout=wiggle>=0?10:50;
+    var ep=new IPEndPoint(IPAddress.Any,0);var p=s.Receive(ref ep);
+    if(p.Length>=20&&p[0]=='D'&&p[1]=='S'&&p[2]=='U'&&p[3]=='S'){LastServer=Environment.TickCount;
+     if(p.Length>=100&&BitConverter.ToUInt32(p,16)==0x100002&&p[20]==S.Slot&&p[21]==2){cnt++;Step(p,S,P);LastPacket=Environment.TickCount;}}
+   }catch(SocketException){}catch(ObjectDisposedException){s=null;}
+   if(Environment.TickCount-LastPacket>S.LostMs&&Hz>=0&&ts!=0){ts=0;Buttons=0;M.Lost();if(wiggle<0)Emit(zero,P);}
+  }s?.Close();}
+ void Ask(UdpClient s,Settings S){IPAddress ip;IPEndPoint to;if(!IPAddress.TryParse(S.Host,out ip)){try{ip=Array.Find(Dns.GetHostAddresses(S.Host),x=>x.AddressFamily==AddressFamily.InterNetwork);}catch(SocketException){}if(ip==null)return;}
+  to=new IPEndPoint(ip,S.Port);var v=Msg(0x100000,new byte[0]);s.Send(v,v.Length,to);var d=Msg(0x100002,new byte[]{1,(byte)S.Slot,0,0,0,0,0,0});s.Send(d,d.Length,to);}
+ void Emit(double[] o,Profile P){Last=o;if(dry)Tap?.Invoke(o,Buttons);else Pad.Send(o,P);}
+ void Shake(Profile P){int t=WiggleMs;if(t>WiggleDelay+WiggleTime){wiggle=-1;Emit(zero,P);return;}var o=new double[3];if(t>WiggleDelay)o[wiggle]=Math.Sin((t-WiggleDelay)/1000.0*Math.PI*.8);Emit(o,P);}
+ static double F(byte[] p,int o){return BitConverter.ToSingle(p,o);}
+ public static uint Mask(byte[] p){bool one=p[56]!=0,two=p[62]!=0,click=p[39]!=0;return(uint)(p[36]|p[37]<<8|(p[38]!=0?1<<16:0)|(click&&!two?1<<17:0)|(click&&two?1<<18:0)|(one||two?1<<19:0));}
+ void Step(byte[] p,Settings S,Profile P){
+  ulong n=BitConverter.ToUInt64(p,68);double dt=ts==0||n<=ts?0:Math.Min(.1,(n-ts)/1e6);ts=n;Battery=p[30];Link=p[23];uint b=Buttons=Mask(p);
+  bool rs=reset.Set(P.ResetBind).Down(b);if(rs&&!ResetHeld)Resets++;ResetHeld=rs;
+  pause.Set(P.PauseBind);bool pd=!pause.Empty&&pause.Down(b);if(pd&&!pauseDown)toggled=!toggled;pauseDown=pd;
+  bool ps=!pause.Empty&&(P.PauseMode=="toggle"?toggled:P.PauseMode=="active"?!pd:pd);if(pause.Empty)toggled=false;
+  bool c=rs||center||(P.CenterAfterPause&&wasPaused);center=false;wasPaused=ps;Paused=ps;
+  M.Step(new[]{-F(p,76),-F(p,80),-F(p,84)},new[]{F(p,88),-F(p,92),-F(p,96)},dt,S,P,c,ps);
+  if(wiggle<0)Emit(M.Out,P);}
+}}
