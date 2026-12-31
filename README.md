@@ -58,4 +58,10 @@ Full guide and diagnostics: [README.txt](README.txt).
 
 Требуется Visual Studio или Build Tools. / Visual Studio or Build Tools is required.
 
+## Лицензия / License
+
+[MIT](LICENSE): программу можно использовать, изменять и распространять с указанием автора. / Free to use, modify and distribute with attribution.
+
 Сторонние компоненты / Third-party components: [THIRD-PARTY.txt](THIRD-PARTY.txt).
+
+Неофициальный проект, не связан с Gaijin Entertainment. / Unofficial project, not affiliated with Gaijin Entertainment.

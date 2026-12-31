@@ -11,10 +11,11 @@ $opt=@('-nologo','-codepage:65001','-platform:x64','-target:winexe','-optimize+'
 $data=@("-res:$r\src\actions\defaults.txt,defaults.txt")+(Get-ChildItem "$r\src\actions\?-*.txt"|ForEach-Object{"-res:$($_.FullName),act-$($_.Name)"})
 & $csc $opt $data "-out:$app\PsychoticControls.exe" (Get-ChildItem "$r\src\*.cs"|ForEach-Object FullName);if($LASTEXITCODE){exit 1}
 Copy-Item "$r\lib\vigemclient.dll","$r\README.txt","$r\THIRD-PARTY.txt" $app -Force
+[IO.File]::WriteAllText("$app\LICENSE.txt",([IO.File]::ReadAllText("$r\LICENSE") -replace "`r?`n","`r`n"))
 if(Test-Path "$app\setup"){Remove-Item "$app\setup" -Recurse -Force};Copy-Item "$r\setup" "$app\setup" -Recurse
 # в архив и установщик идут только эти файлы: личный settings.json туда не попадает
 $zip="$Out\PsychoticControls-portable.zip";$tmp=Join-Path $env:TEMP ("pc-"+[guid]::NewGuid().ToString('N'));$in=New-Item -ItemType Directory "$tmp\PsychoticControls"
-'PsychoticControls.exe','vigemclient.dll','README.txt','THIRD-PARTY.txt','setup'|ForEach-Object{Copy-Item "$app\$_" $in -Recurse}
+'PsychoticControls.exe','vigemclient.dll','README.txt','THIRD-PARTY.txt','LICENSE.txt','setup'|ForEach-Object{Copy-Item "$app\$_" $in -Recurse}
 Compress-Archive "$tmp\PsychoticControls" $zip -Force;Remove-Item $tmp -Recurse
 & $csc $opt "-out:$Out\PsychoticControls-Setup.exe" "-res:$zip,payload.zip" "-res:$r\assets\uninstall.jpg,uninstall.jpg" "$r\installer\Installer.cs" "$r\src\Config.cs" "$r\src\Engine.cs" "$r\src\Devices.cs" "$r\src\Visuals.cs";if($LASTEXITCODE){exit 1}
 Get-ChildItem $Out -File|ForEach-Object{"OK $($_.Name) $([math]::Round($_.Length/1KB)) KB"}

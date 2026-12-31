@@ -3,7 +3,12 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
-Новое в 1.1: редактор управления War Thunder на отдельной вкладке, рекалибровка гироскопа, программа больше не прокручивает окна Windows.
+**Новое в 1.1**
+- Редактор управления War Thunder: клавиатура, мышь и геймпад на схеме, цвет клавиш по назначению, описания действий, оси и настройки.
+- Список совпадений клавиш по каждой технике.
+- Рекалибровка гироскопа по кнопке.
+- Исправлено: программа больше не прокручивает окна настроек Windows.
+- Лицензия MIT.
 
 При первом запуске откроется Setup Wizard: выполните его шаги по порядку.
 
@@ -14,6 +19,11 @@ Windows может предупредить о неизвестном издат
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
 
-New in 1.1: War Thunder controls editor on its own tab, gyro recalibration, the app no longer scrolls Windows screens.
+**New in 1.1**
+- War Thunder controls editor: keyboard, mouse and controller diagrams, keys colored by purpose, action descriptions, axes and settings.
+- List of key overlaps for every vehicle type.
+- Gyro recalibration button.
+- Fixed: the app no longer scrolls Windows settings screens.
+- MIT license.
 
 Setup Wizard opens on the first launch: complete its steps in order.
