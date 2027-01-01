@@ -3,6 +3,10 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.4**
+- В новых профилях крен, тангаж и рыскание считаются относительно геймпада. Положение относительно пола не учитывается. Отсчёт каждой оси меняется на вкладке «Оси».
+- В существующих профилях выбранный отсчёт сохраняется. Чтобы получить новый, откройте список профилей и выберите «Создать базовый пресет».
+
 **Изменено в 1.2.3**
 Готовая раскладка War Thunder, вертолёт:
 - Крестовина: влево лазер, вправо стабилизация прицела. Воздушный тормоз и выбор типа ловушек остались на клавиатуре.
@@ -60,6 +64,10 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.4**
+- In new profiles roll, pitch and yaw are measured relative to the controller. Its position relative to the floor is ignored. Change the frame of each axis on the Axes tab.
+- Existing profiles keep the frame they have. To get the new one, open the profile list and choose "Create basic preset".
 
 **Changed in 1.2.3**
 Ready-made War Thunder layout, helicopter:
