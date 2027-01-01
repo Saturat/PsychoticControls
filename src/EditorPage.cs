@@ -246,7 +246,8 @@ partial class MainWindow{
     T("Крен, тангаж и рыскание самолёта и вертолёта управляются гироскопом.","Plane and helicopter roll, pitch and yaw follow the gyro.")));
    c.Children.Add(Fact(T("Основное","Main controls"),
     T("Огонь: левая кнопка мыши или R2. Ракеты и бомбы: правая кнопка мыши или L2.","Fire: left mouse button or R2. Missiles and bombs: right mouse button or L2."),
-    T("Зум: Z или крестик. Захват цели для ракет: пробел или L1.","Zoom: Z or Cross. Target lock for missiles: Space or L1."),
+    T("Зум: Z или нажатие правого стика. Захват цели для ракет: пробел или L1. Ремонт танка и корабля: крестик.","Zoom: Z or right stick press. Target lock for missiles: Space or L1. Tank and ship repair: Cross."),
+    T("Крестик с крестовиной. Самолёт: вверх шасси, вниз и влево закрылки, вправо огнетушитель. Вертолёт: вверх шасси, вниз висение, влево тепловизор, вправо огнетушитель. Танк: вверх прицел командира, вниз экран комплекса, влево тепловизор, вправо огнетушитель.","Cross with the D-pad. Plane: up gear, down and left flaps, right extinguisher. Helicopter: up gear, down hover, left thermal sight, right extinguisher. Tank: up commander sight, down air defense screen, left thermal sight, right extinguisher."),
     T("Стики: правый отвечает за движение техники и осмотр в самолёте, левый за камеру и прицел танка, корабля и вертолёта и за тягу самолёта.","Sticks: the right one moves the vehicle and looks around in a plane, the left one controls the camera and aim of tanks, ships and helicopters and the plane throttle."),
     T("Авиация, оружие по типам: F3 бомбы, F4 неуправляемые ракеты, F5 «воздух-земля», F6 «воздух-воздух», F7 управляемые бомбы.","Aircraft weapons by type: F3 bombs, F4 rockets, F5 air-to-ground, F6 air-to-air, F7 guided bombs."),
     T("Танк: F ремонт, G дымовая завеса, N ночное видение, Q и E передачи.","Tank: F repair, G smoke screen, N night vision, Q and E gears.")));
