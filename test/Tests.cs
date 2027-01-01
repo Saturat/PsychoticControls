@@ -3,8 +3,7 @@ static class Tests{
  static int bad,n;static void Ok(string s,bool v,string info=""){n++;if(!v)bad++;Console.WriteLine((v?"ok   ":"FAIL ")+s+(info==""?"":"  ["+info+"]"));}
  static bool Near(double a,double b,double e=.03){return Math.Abs(a-b)<=e;}
  static string V(double[] o){return string.Format(System.Globalization.CultureInfo.InvariantCulture,"{0:0.00} {1:0.00} {2:0.00}",o[0],o[1],o[2]);}
- /// Отсчёт как в 1.1.3: наклон по сторонам геймпада, поворот вокруг вертикали
- static void Classic(Sim s){s.P.Roll.Frame=s.P.Pitch.Frame="pad";s.P.Yaw.Frame="world";}
+ static void Classic(Sim s){s.P.Yaw.Frame="world";}
  // геймпад: матрица «геймпад -> мир»
  class Sim{public double[,] R=Rot(0,40);public Motion M=new Motion();public Settings S=new Settings();public Profile P=new Profile();public double[] Bias={0,0,0};public Action<double[],double[]> Send;const double D=.004;
   public static double[,] Rot(int ax,double deg){double a=deg*Math.PI/180,c=Math.Cos(a),s=Math.Sin(a);return ax==0?new[,]{{1,0,0},{0,c,-s},{0,s,c}}:ax==1?new[,]{{c,0,s},{0,1,0},{-s,0,c}}:new[,]{{c,-s,0},{s,c,0},{0,0,1.0}};}
@@ -83,26 +82,33 @@ static class Tests{
   s=new Sim();s.Bias=new[]{.4,.5,-.3};s.Hold(8);s.Hold(.1,true);s.Hold(30);Ok("уход датчика убирается сам",V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<1,s.M.Angle[2].ToString("0.00")+"°");
   // рыскание вокруг оси геймпада
   foreach(var lean in new[]{20,35,60}){s=new Sim();s.World(2,-lean);double r0=s.M.Out[0];s.Twist(-25);string got=V(s.M.Out);bool on=Near(s.M.Out[2],21/26.0)&&Near(s.M.Out[0],r0)&&Near(s.M.Out[1],0);s.Twist(25);s.World(2,lean);
-   var o=new Sim();Classic(o);o.World(2,-lean);o.Twist(-25);Ok("крен "+lean+"°, поворот по своей оси: только рыскание",on&&V(s.M.Out)=="0.00 0.00 0.00",got+", раньше "+V(o.M.Out));}
+   var o=new Sim();Classic(o);o.World(2,-lean);o.Twist(-25);Ok("крен "+lean+"°, поворот по своей оси: только рыскание",on&&V(s.M.Out)=="0.00 0.00 0.00",got+", вокруг вертикали "+V(o.M.Out));}
   s=new Sim();s.Body(0,15);double p0=s.M.Out[1];s.Twist(-25);Ok("нос вверх, поворот по своей оси: тангаж на месте",Near(s.M.Out[2],21/26.0)&&Near(s.M.Out[1],p0)&&Near(s.M.Out[0],0),V(s.M.Out));
-  s=new Sim();s.World(2,-30);s.Body(0,15);var o2=new Sim();Classic(o2);o2.World(2,-30);o2.Body(0,15);Ok("крен и тангаж вместе почти не задевают рыскание",Math.Abs(s.M.Out[2])<.05&&Near(s.M.Out[0],28.5/33.5)&&Near(s.M.Out[1],11.45/23.5),V(s.M.Out)+", раньше "+V(o2.M.Out));
+  s=new Sim();s.World(2,-30);s.Body(0,15);var o2=new Sim();Classic(o2);o2.World(2,-30);o2.Body(0,15);Ok("крен и тангаж вместе почти не задевают рыскание",Math.Abs(s.M.Out[2])<.05&&Near(s.M.Out[0],28.5/33.5)&&Near(s.M.Out[1],11.45/23.5),V(s.M.Out)+", вокруг вертикали "+V(o2.M.Out));
   s=new Sim();for(int i=0;i<12;i++){s.World(2,-30);s.Body(0,20);s.Twist(-10);s.Home();}Ok("много манёвров подряд: рыскание не копится",Math.Abs(s.M.Angle[2])<4,V(s.M.Angle));
   s=new Sim();s.World(1,-25);s.Hold(.5);s.Body(2,-20);Ok("сначала поворот, потом крен: без тангажа",s.M.Out[0]>.4&&Math.Abs(s.M.Out[1])<.1,V(s.M.Out));
-  s=new Sim();Classic(s);s.World(2,-30);s.World(1,-20);Ok("прежний режим: вокруг вертикали",Near(s.M.Out[2],16/26.0)&&Near(s.M.Out[1],0),V(s.M.Out));
+  s=new Sim();Classic(s);s.World(2,-30);s.World(1,-20);Ok("рыскание вокруг вертикали",Near(s.M.Out[2],16/26.0),V(s.M.Out));
   // выбор движения и отсчёта у каждой оси
-  Action<Sim>[] mv3={x=>x.World(2,-20),x=>x.Body(0,20),x=>x.World(1,-20)};bool any=true,anySp=true;string why="";
-  foreach(var fr in new[]{"pad","world"})for(int ax=0;ax<3;ax++)for(int k=0;k<3;k++){s=new Sim();var z=s.P[ax];z.Source=AxisCfg.Moves[k];z.Frame=fr;z.Range=30;z.Deadzone=0;for(int i=0;i<3;i++)if(i!=ax)s.P[i].Mode="off";
+  Action<Sim>[] mw={x=>x.World(2,-20),x=>x.Body(0,20),x=>x.World(1,-20)},mp={x=>x.Body(2,-20),x=>x.Body(0,20),x=>x.Body(1,-20)};bool any=true,anySp=true;string why="";
+  foreach(var fr in new[]{"pad","world"})for(int ax=0;ax<3;ax++)for(int k=0;k<3;k++){var mv3=fr=="pad"?mp:mw;s=new Sim();var z=s.P[ax];z.Source=AxisCfg.Moves[k];z.Frame=fr;z.Range=30;z.Deadzone=0;for(int i=0;i<3;i++)if(i!=ax)s.P[i].Mode="off";
    for(int e=0;e<3;e++){mv3[e](s);bool g=Near(s.M.Out[ax],e==k?20/30.0:0);if(!g)why+=fr+ax+k+e+":"+V(s.M.Out)+" ";any&=g;s.Home();s.Hold(.1,true);}
    z.Mode="speed";z.FullSpeed=120;z.SpeedDeadzone=0;for(int e=0;e<3;e++){mv3[e](s);bool g=Near(s.M.Out[ax],e==k?40/120.0:0);if(!g)why+="sp"+fr+ax+k+e+":"+V(s.M.Out)+" ";anySp&=g;s.Home();s.Hold(.1,true);s.Hold(1);}}
   Ok("любая ось считывает любое движение: угол",any,why);Ok("любая ось считывает любое движение: скорость",anySp,why);
   Func<string,string,Action<Sim>,double> ang=(src,fr,f)=>{var x=new Sim();x.P.Roll.Source=src;x.P.Roll.Frame=fr;x.P.Roll.Range=90;f(x);return x.M.Angle[0];};
-  double a1=ang("pitch","pad",x=>{x.World(2,-35);x.Body(0,20);}),a2=ang("pitch","world",x=>{x.World(2,-35);x.Body(0,20);});Ok("тангаж в крене 35°: относительно геймпада полный, относительно мира слабее",Near(a1,20,.5)&&Near(a2,16.3,.6),a1.ToString("0.0")+" / "+a2.ToString("0.0"));
-  a1=ang("roll","pad",x=>{x.World(2,-35);x.Twist(-25);});a2=ang("roll","world",x=>{x.World(2,-35);x.Twist(-25);});double a3=ang("pitch","pad",x=>{x.World(2,-35);x.Twist(-25);}),a4=ang("pitch","world",x=>{x.World(2,-35);x.Twist(-25);});
-  Ok("поворот в крене: стороны геймпада переносят крен в тангаж, стороны мира нет",a1<33&&Math.Abs(a3)>14&&Near(a2,35,.5)&&Near(a4,0,.5),a1.ToString("0.0")+" "+a3.ToString("0.0")+" / "+a2.ToString("0.0")+" "+a4.ToString("0.0"));
+  double a1=ang("yaw","pad",x=>{x.Body(2,-45);x.Body(1,-30);}),a2=ang("roll","pad",x=>{x.Body(2,-45);x.Body(1,-30);}),a3=ang("pitch","pad",x=>{x.Body(2,-45);x.Body(1,-30);});
+  Ok("геймпад: в крене 45° поворот вокруг своей оси меняет только рыскание",Near(a1,30,.5)&&Near(a2,45,.5)&&Near(a3,0,.5),a2.ToString("0.0")+" "+a3.ToString("0.0")+" "+a1.ToString("0.0"));
+  a1=ang("pitch","pad",x=>{x.Body(2,-60);x.Body(0,30);});a2=ang("pitch","world",x=>{x.World(2,-60);x.Body(0,30);});Ok("тангаж в крене 60°: геймпад полный, мир слабее",Near(a1,30,.5)&&a2<16,a1.ToString("0.0")+" / "+a2.ToString("0.0"));
+  // сила тяжести не выбирает оси: центр сброшен лёжа, стоя, на боку и вверх ногами
+  bool free=true;string wf="";var poses=new Action<Sim>[]{x=>x.Body(0,-40),x=>x.Body(0,50),x=>x.Body(2,90),x=>x.Body(2,170),x=>{x.Body(0,60);x.Body(1,70);}};
+  for(int ps1=0;ps1<poses.Length;ps1++)for(int e=0;e<3;e++){s=new Sim();for(int i=0;i<3;i++)s.P[i].Frame="pad";poses[ps1](s);s.Hold(3);s.Hold(.1,true);mp[e](s);bool g=true;for(int i=0;i<3;i++)g&=Near(s.M.Angle[i],i==e?20:0,.7);if(!g)wf+=ps1+"/"+e+":"+V(s.M.Angle)+" ";free&=g;}
+  Ok("геймпад: оси одинаковы в любом положении центра",free,wf);
+  s=new Sim();for(int i=0;i<3;i++)s.P[i].Frame="pad";double worst=0;for(int i=0;i<12;i++){s.Body(2,-45);s.Body(1,-30);s.Body(0,25);s.Home();s.Hold(.6);for(int k=0;k<3;k++)worst=Math.Max(worst,Math.Abs(s.M.Angle[k]));}Ok("геймпад: после манёвров все оси возвращаются к нулю",worst<2,worst.ToString("0.0")+"°");
+  s=new Sim();s.S.AutoCalibrate=false;for(int i=0;i<3;i++)s.P[i].Frame="pad";s.Body(2,-45);s.Body(1,-30);s.Hold(40);Ok("геймпад: удерживаемые углы стоят 40 с",Near(s.M.Angle[0],45,2)&&Near(s.M.Angle[1],0,2)&&Near(s.M.Angle[2],30,2),V(s.M.Angle));
+  s=new Sim();s.S.AutoCalibrate=false;for(int i=0;i<3;i++)s.P[i].Frame="pad";s.Body(2,-30);s.Bias=new[]{.05,0,.05};s.Hold(40);string held=V(s.M.Angle);bool dr=Near(s.M.Angle[0],30,3)&&Math.Abs(s.M.Angle[1])<3&&Math.Abs(s.M.Angle[2])<3;s.Body(2,30);s.Hold(90);for(int i=0;i<3;i++)dr&=Math.Abs(s.M.Angle[i])<4;Ok("геймпад: малый уход датчика не накапливается",dr,held+" -> "+V(s.M.Angle));
   s=new Sim();s.P.Roll.Source="yaw";s.P.Roll.Frame="world";s.P.Roll.ReturnSeconds=0;s.P.Roll.Range=90;s.World(2,-35);s.Twist(-25);Ok("две оси считывают поворот по-разному",Near(s.M.Angle[2],25,.6)&&Near(s.M.Angle[0],25*Math.Cos(35*Math.PI/180),.6),V(s.M.Angle));
   s=new Sim();s.P.Roll.Frame=s.P.Pitch.Frame="pad";s.Body(0,88);s.Hold(.2);s.Body(0,20);bool fin=true;for(int i=0;i<3;i++)fin&=!double.IsNaN(s.M.Out[i])&&Math.Abs(s.M.Angle[i])<=180;Ok("геймпад отвесно: крен не срывается",fin&&Math.Abs(s.M.Angle[0])<5,V(s.M.Angle));
   var old=Json.Parse<Profile>("{\"Name\":\"x\",\"Roll\":{\"Mode\":\"position\"},\"Pitch\":{\"Mode\":\"speed\"},\"Yaw\":{\"Mode\":\"position\"}}");old.Fix();var back=Json.Parse<Profile>(Json.Text(old));back.Fix();
-  Ok("старый профиль: движения и отсчёт по умолчанию",old.Roll.Source+old.Roll.Frame+old.Pitch.Source+old.Pitch.Frame+old.Yaw.Source+old.Yaw.Frame=="rollworldpitchpadyawpad"&&back.Pitch.Frame=="pad"&&back.Yaw.Source=="yaw");
+  Ok("старый профиль: движения и отсчёт по умолчанию",old.Roll.Source+old.Roll.Frame+old.Pitch.Source+old.Pitch.Frame+old.Yaw.Source+old.Yaw.Frame=="rollworldpitchpadyawhandle"&&back.Pitch.Frame=="pad"&&back.Yaw.Source=="yaw");
   // каналы
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
   Ok("в окнах Windows джойстик отпускается, в игре нет",VirtualPad.WindowsUi("ApplicationFrameWindow")&&VirtualPad.WindowsUi("Windows.UI.Core.CoreWindow")&&!VirtualPad.WindowsUi("DagorWClass")&&!VirtualPad.WindowsUi("Chrome_WidgetWin_1"));

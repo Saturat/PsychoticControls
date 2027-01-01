@@ -3,7 +3,7 @@ namespace Psychotic{
 /// Математика: датчики -> три значения -1..1. Система геймпада: x вправо, y вверх из лицевой стороны, z к игроку.
 public class Motion{
  public readonly double[] Angle=new double[3],Rate=new double[3],Out=new double[3];
- double[] up,neutral;double twist,still;const double TwistReturn=60;readonly double[] yaw=new double[3];readonly double[] bias=new double[3],avg=new double[3];
+ double[] up,neutral;double twist,still;const double TwistReturn=60;readonly double[] yaw=new double[3],own=new double[3];double[] rel={1,0,0,0};readonly double[] bias=new double[3],avg=new double[3];
  public bool Calibrating{get{return still>0;}}
  /// Рекалибровка по кнопке: 0 не идёт, 1 идёт, 2 готово, 3 геймпад двигался или пропала связь
  public const double CalTime=2,CalLimit=10;public volatile int Cal;volatile bool calAsk;public double CalLeft{get{return Math.Max(0,CalTime-calFor);}}
@@ -26,6 +26,21 @@ public class Motion{
  /// Поворот вектора вокруг единичной оси
  static double[] Turn(double[] v,double[] k,double a){double c=Math.Cos(a),s=Math.Sin(a),d=(k[0]*v[0]+k[1]*v[1]+k[2]*v[2])*(1-c);return new[]{v[0]*c+(k[1]*v[2]-k[2]*v[1])*s+k[0]*d,v[1]*c+(k[2]*v[0]-k[0]*v[2])*s+k[1]*d,v[2]*c+(k[0]*v[1]-k[1]*v[0])*s+k[2]*d};}
  static double Dot(double[] a,double[] b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+ static double[] Cross(double[] a,double[] b){return new[]{a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};}
+ /// Поворот вокруг трёх осей самого геймпада: x вправо, y из лицевой стороны, z к игроку. Положение в момент сброса любое, сила тяжести осей не выбирает.
+ /// rel: поворот от центра (кватернион), own: сколько градусов набрано вокруг каждой оси. Сумма вокруг осей после круга движений не равна нулю,
+ /// поэтому у центра own сводится к настоящему повороту rel, а вдали от него держится
+ void Local(double[] gyro,double dt,Profile P){const double D=180/Math.PI;double a=rel[0];var e=new[]{rel[1],rel[2],rel[3]};
+  // уход датчика: наклон сверяется с силой тяжести, поворот вокруг вертикали сверить не с чем. Он медленно возвращается к центру, но только рядом с ним: вдали это отнимало бы удерживаемый крен
+  var t=Cross(e,neutral);var tt=Cross(e,t);var b=new[]{neutral[0]-2*a*t[0]+2*tt[0],neutral[1]-2*a*t[1]+2*tt[1],neutral[2]-2*a*t[2]+2*tt[2]};
+  double back=60;for(int i=0;i<3;i++)if(P[i].Move==2&&P[i].Frame=="pad"&&P[i].Mode=="position")back=P[i].ReturnSeconds;
+  double head=2*Math.Atan2(Dot(e,neutral),a)*D,pull=back>0?head/back*(1-Math.Max(0,Math.Min(1,(2*Math.Acos(Math.Min(1,a))*D-10)/5))):0;var fix=Cross(up,b);var w=new double[3];
+  for(int i=0;i<3;i++){w[i]=gyro[i]+fix[i]*5*D-pull*up[i];own[i]+=w[i]*dt;}
+  double n=Math.Sqrt(Dot(w,w)),h=n*dt/D/2,k=n<1e-9?0:Math.Sin(h)/n,c=Math.Cos(h);var v=new[]{w[0]*k,w[1]*k,w[2]*k};var x=Cross(e,v);
+  rel=new[]{a*c-Dot(e,v),a*v[0]+e[0]*c+x[0],a*v[1]+e[1]*c+x[1],a*v[2]+e[2]*c+x[2]};
+  double l=Math.Sqrt(rel[0]*rel[0]+rel[1]*rel[1]+rel[2]*rel[2]+rel[3]*rel[3])*(rel[0]<0?-1:1);for(int i=0;i<4;i++)rel[i]/=l;
+  double m=Math.Sqrt(rel[1]*rel[1]+rel[2]*rel[2]+rel[3]*rel[3]),full=2*Math.Atan2(m,rel[0])*D,s=m<1e-9?2*D:full/m,near=1-Math.Max(0,Math.Min(1,(full-4)/6));
+  double f=Math.Min(1,dt*(near/.15+(full<90?1/300.0:0)));for(int i=0;i<3;i++)own[i]+=(rel[i+1]*s-own[i])*f;}
  static double Asin(double v){return Math.Asin(Math.Max(-1,Math.Min(1,v)))*180/Math.PI;}
  public void Step(double[] a,double[] gyro,double dt,Settings S,Profile P,bool center,bool paused){
   double g=Math.Sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]);if(g<.05)return;
@@ -40,23 +55,24 @@ public class Motion{
   double[] d={(u[1]*w[2]-u[2]*w[1])*r,(u[2]*w[0]-u[0]*w[2])*r,(u[0]*w[1]-u[1]*w[0])*r};
   double b=Math.Abs(g-1)<S.TiltTolerance?Math.Min(1,dt/S.TiltTrustSeconds):0;
   for(int i=0;i<3;i++){u[i]+=d[i]*dt;u[i]+=(a[i]/g-u[i])*b;len+=u[i]*u[i];}len=Math.Sqrt(len);for(int i=0;i<3;i++)u[i]/=len;
-  if(center||neutral==null){neutral=(double[])u.Clone();twist=0;Array.Clear(yaw,0,3);}
-  // ось геймпада q: та, что в центре смотрела вверх, как стержень ручки. Поворот вокруг неё own; наклон без этого поворота v и его скорость s.
+  if(center||neutral==null){neutral=(double[])u.Clone();twist=0;Array.Clear(yaw,0,3);Array.Clear(own,0,3);rel=new double[]{1,0,0,0};}
+  // ось геймпада q: та, что в центре смотрела вверх, как стержень ручки. Поворот вокруг неё spin; наклон без этого поворота v и его скорость s.
   // v хранит направления, заданные в центре. У самого центра поворот сбрасывается: направления следуют за геймпадом
-  var q=neutral;double own=Dot(q,w),cos=Dot(q,u),lean=Math.Acos(Math.Max(-1,Math.Min(1,cos)))/r,free=1-Math.Max(0,Math.Min(1,(lean-4)/6));
-  twist+=own*dt;twist-=twist*Math.Min(1,dt*(free/.15+1/TwistReturn));
-  var v=Turn(u,q,twist*r);var s=Turn(new[]{w[0]-own*q[0],w[1]-own*q[1],w[2]-own*q[2]},q,twist*r);
-  // стороны геймпада: side вправо, back к игроку, обе поперёк оси q
-  double nh=Math.Max(.05,Math.Sqrt(q[1]*q[1]+q[2]*q[2]));var side=new[]{nh,-q[0]*q[1]/nh,-q[0]*q[2]/nh};var back=new[]{0,-q[2]/nh,q[1]/nh};
-  // шесть движений: крен, тангаж, рыскание относительно мира и относительно геймпада. Наклон берётся от силы тяжести и не уходит
-  double vh=Math.Max(.1,Math.Sqrt(v[1]*v[1]+v[2]*v[2])),p=Dot(v,back),foot=Math.Max(.1,cos),turn=-Dot(u,w);
-  double[] worldAngle={Asin(q[0])-Asin(v[0]),-Asin(p)},padAngle={-Math.Atan2(Dot(u,side),foot)/r,-Math.Atan2(Dot(u,back),foot)/r};
+  var q=neutral;double spin=Dot(q,w),cos=Dot(q,u),lean=Math.Acos(Math.Max(-1,Math.Min(1,cos)))/r,free=1-Math.Max(0,Math.Min(1,(lean-4)/6));
+  twist+=spin*dt;twist-=twist*Math.Min(1,dt*(free/.15+1/TwistReturn));
+  var v=Turn(u,q,twist*r);var s=Turn(new[]{w[0]-spin*q[0],w[1]-spin*q[1],w[2]-spin*q[2]},q,twist*r);
+  // горизонтальное направление к игроку в момент сброса
+  double nh=Math.Max(.05,Math.Sqrt(q[1]*q[1]+q[2]*q[2]));var back=new[]{0,-q[2]/nh,q[1]/nh};
+  Local(w,dt,P);
+  // крен, тангаж, рыскание: относительно мира наклон берётся от силы тяжести, относительно геймпада всё идёт по осям гироскопа
+  double vh=Math.Max(.1,Math.Sqrt(v[1]*v[1]+v[2]*v[2])),p=Dot(v,back),turn=-Dot(u,w);
+  double[] worldAngle={Asin(q[0])-Asin(v[0]),-Asin(p)},padAngle={-own[2],own[0],-own[1]},padRate={-w[2],w[0],-w[1]};
   double[] worldRate={(v[2]*s[1]-v[1]*s[2])/vh,-Dot(new[]{v[1]*s[2]-v[2]*s[1],v[2]*s[0]-v[0]*s[2],v[0]*s[1]-v[1]*s[0]},back)/Math.Max(.1,Math.Sqrt(Math.Max(0,1-p*p))),turn};
   // закрутка ручки = сумма поворотов вокруг своей оси и вокруг вертикали / (1 + cos наклона): полный отклик на оба движения, а в центре угол возвращается к нулю без накопления
-  double[] padRate={-Dot(w,back),Dot(w,side),(turn-own)/Math.Max(.3,1+cos)};
-  for(int i=0;i<3;i++){var c=P[i];int k=c.Move;bool pad=c.Frame=="pad";Rate[i]=(pad?padRate:worldRate)[k];
+  double handle=(turn-spin)/Math.Max(.3,1+cos);
+  for(int i=0;i<3;i++){var c=P[i];int k=c.Move;bool pad=c.Frame=="pad";Rate[i]=pad?padRate[k]:k==2&&c.Frame=="handle"?handle:worldRate[k];
    // угол поворота копится по гироскопу у каждой оси отдельно: возврат и предел у них свои
-   if(k==2){double ret=c.ReturnSeconds,m=c.Mode=="position"?Full(c):180;yaw[i]+=Rate[i]*dt;if(ret>0)yaw[i]-=yaw[i]*Math.Min(1,dt/ret);yaw[i]=Math.Max(-m,Math.Min(m,yaw[i]));Angle[i]=yaw[i];}
+   if(k==2&&!pad){double ret=c.ReturnSeconds,m=c.Mode=="position"?Full(c):180;yaw[i]+=Rate[i]*dt;if(ret>0)yaw[i]-=yaw[i]*Math.Min(1,dt/ret);yaw[i]=Math.Max(-m,Math.Min(m,yaw[i]));Angle[i]=yaw[i];}
    else{yaw[i]=0;Angle[i]=(pad?padAngle:worldAngle)[k];}}
   for(int i=0;i<3;i++){var c=P[i];if(center||paused||c.Mode=="off"){Out[i]=0;continue;}bool sp=c.Mode=="speed";double t=Shape(c,sp?Rate[i]:Angle[i]);
    // в режиме скорости разгон задаёт «плавность», а спад «возврат»

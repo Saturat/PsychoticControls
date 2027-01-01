@@ -70,13 +70,14 @@ English version below.
 любое движение, в том числе одно и то же.
 
 Относительно:
-Геймпада  наклон считается по сторонам геймпада, поворот вокруг его собственной оси, как у
-          ручки джойстика.
-Мира      наклон считается по направлениям, заданным при сбросе центра, поворот вокруг
-          вертикали.
+Геймпада  вращение вокруг осей самого геймпада: продольной, поперечной и перпендикулярной
+          лицевой стороне. Положение относительно пола не учитывается.
+Ручки     только для поворота: вокруг оси, которая при сбросе центра смотрела вверх и
+          наклоняется вместе с геймпадом. Поворот вокруг вертикали тоже учитывается.
+Мира      наклон относительно пола, поворот вокруг вертикали.
 
-По умолчанию крен и тангаж считаются относительно мира, рыскание относительно геймпада: в
-крене поворот вокруг оси геймпада даёт только рыскание.
+По умолчанию крен и тангаж считаются относительно мира, рыскание относительно ручки: в крене
+поворот вокруг её оси даёт только рыскание.
 
 СБРОС В ЦЕНТР
 По умолчанию: нажатие тачпада до щелчка. Изменяется на вкладке «Кнопки».
@@ -182,12 +183,14 @@ Movement: tilt left-right, tilt forward-back or turn. Any axis can read any move
 axes can read the same one.
 
 Relative to:
-Controller  tilt along the controller's own sides, turn around its own axis, like a joystick
-            handle.
-World       tilt along the directions set at re-centering, turn around the vertical.
+Controller  rotation around the controller's own axes: long, cross and perpendicular to its
+            face. Its position relative to the floor is ignored.
+Handle      turn only: around the axis that pointed up at re-centering and tilts with the
+            controller. Turning around the vertical also counts.
+World       tilt relative to the floor, turn around the vertical.
 
-By default roll and pitch are relative to the world and yaw to the controller: while rolled,
-twisting the controller around its axis gives yaw only.
+By default roll and pitch are relative to the world and yaw to the handle: while rolled,
+twisting around the handle axis gives yaw only.
 
 RE-CENTER
 Default: press the touchpad until it clicks. Change it on the Buttons tab.

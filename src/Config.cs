@@ -2,7 +2,7 @@ using System;using System.Collections.Generic;using System.IO;using System.Linq;
 namespace Psychotic{
 /// Настройки одной оси. Mode: position (наклон = положение ручки), speed (отклонение только пока геймпад движется), off.
 [DataContract]public class AxisCfg{
- [DataMember]public string Source,Frame;                             // какое движение считывается: roll, pitch, yaw; относительно чего: pad = геймпад, world = мир
+ [DataMember]public string Source,Frame;                             // какое движение считывается: roll, pitch, yaw; относительно чего: pad = оси самого геймпада, handle = ручка джойстика (только поворот), world = мир
  [DataMember]public string Mode;[DataMember]public double Sensitivity;[DataMember]public bool Invert;[DataMember]public string Output;
  [DataMember]public double Range,Deadzone,ReturnSeconds;             // position: градусы, градусы, секунды (0 = не возвращать)
  [DataMember]public double FullSpeed,SpeedDeadzone,ReleaseMs;         // speed: °/с, °/с, мс
@@ -13,8 +13,8 @@ namespace Psychotic{
  static double C(double v,double a,double b){return double.IsNaN(v)?a:Math.Max(a,Math.Min(b,v));}
  public static readonly string[] Moves={"roll","pitch","yaw"};public int Move{get{return Source=="pitch"?1:Source=="yaw"?2:0;}}
  public void Fix(int own){if(Mode!="speed"&&Mode!="off")Mode="position";
-  // в старых файлах выбора нет: наклон относительно мира, рыскание и скорость тангажа относительно геймпада
-  if(!Moves.Contains(Source))Source=Moves[own];if(Frame!="pad"&&Frame!="world")Frame=Source=="yaw"||Source=="pitch"&&Mode=="speed"?"pad":"world";
+  // в старых файлах выбора нет: наклон относительно мира, рыскание как у ручки, скорость тангажа по оси геймпада
+  if(!Moves.Contains(Source))Source=Moves[own];if(Frame!="pad"&&Frame!="world"&&(Frame!="handle"||Source!="yaw"))Frame=Source=="yaw"?"handle":Frame==null&&Source=="pitch"&&Mode=="speed"?"pad":"world";
   if(!Outputs.All.Contains(Output))Output="LX";
   Sensitivity=C(Sensitivity,.1,5);Range=C(Range,5,90);Deadzone=C(Deadzone,0,20);ReturnSeconds=C(ReturnSeconds,0,120);FullSpeed=C(FullSpeed,20,720);
   SpeedDeadzone=C(SpeedDeadzone,0,30);ReleaseMs=C(ReleaseMs,0,1000);Curve=C(Curve,.4,3);SmoothMs=C(SmoothMs,0,300);Limit=C(Limit,.1,1);}
