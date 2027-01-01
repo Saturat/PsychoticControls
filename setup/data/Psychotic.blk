@@ -3648,11 +3648,11 @@ controls{
       keyboardKey:i=208
     }
 
-    helicopter_camx{
+    helicopter_camx_rangeSet{
       joyButton:i=24
     }
 
-    helicopter_camy{
+    helicopter_camy_rangeSet{
       joyButton:i=24
     }
 
@@ -4224,11 +4224,17 @@ controls{
     helicopter_camx{
       mouseAxisId:i=0
       axisId:i=8
+      innerDeadzone:r=0.1
+      relSens:r=0.75
+      relative:b=yes
     }
 
     helicopter_camy{
       mouseAxisId:i=1
       axisId:i=9
+      innerDeadzone:r=0.1
+      relSens:r=0.75
+      relative:b=yes
     }
 
     helicopter_climb{
