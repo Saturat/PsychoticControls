@@ -2195,7 +2195,7 @@ controls{
 
     ID_SHIP_FULL_STOP{
       joyButton:i=26
-      joyButton:i=39
+      joyButton:i=43
     }
 
     ID_SHIP_KILLSTREAK_WHEEL_MENU{
@@ -2589,7 +2589,7 @@ controls{
 
     ID_SUBMARINE_FULL_STOP{
       joyButton:i=26
-      joyButton:i=39
+      joyButton:i=43
     }
 
     ID_SUBMARINE_KILLSTREAK_WHEEL_MENU{
@@ -4106,14 +4106,14 @@ controls{
 
     camx{
       mouseAxisId:i=0
-      axisId:i=8
+      axisId:i=10
       innerDeadzone:r=0
       relative:b=no
     }
 
     camy{
       mouseAxisId:i=1
-      axisId:i=9
+      axisId:i=11
       innerDeadzone:r=0
       relative:b=no
     }
@@ -4123,11 +4123,11 @@ controls{
     }
 
     decal_move_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     decal_move_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     elevator{
@@ -4137,24 +4137,24 @@ controls{
     }
 
     gm_camx{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.02
       kMul:r=0.8
     }
 
     gm_camy{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.02
     }
 
     gm_mouse_aim_x{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
 
     gm_mouse_aim_y{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
@@ -4166,21 +4166,21 @@ controls{
 
     gm_steering{
       innerDeadzone:r=0.25
-      axisId:i=8
+      axisId:i=10
       inverse:b=yes
     }
 
     gm_throttle{
       innerDeadzone:r=0.25
-      axisId:i=9
+      axisId:i=11
     }
 
     gm_wheelmenu_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     gm_wheelmenu_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     gm_zoom{
@@ -4188,22 +4188,22 @@ controls{
     }
 
     hangar_camera_x{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.02
       kMul:r=0.8
     }
 
     hangar_camera_y{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0
     }
 
     helicopter_atgm_aim_x{
-      axisId:i=10
+      axisId:i=8
     }
 
     helicopter_atgm_aim_y{
-      axisId:i=11
+      axisId:i=9
       inverse:b=yes
     }
 
@@ -4214,21 +4214,21 @@ controls{
 
     helicopter_camx{
       mouseAxisId:i=0
-      axisId:i=10
+      axisId:i=8
     }
 
     helicopter_camy{
       mouseAxisId:i=1
-      axisId:i=11
+      axisId:i=9
     }
 
     helicopter_climb{
-      axisId:i=9
+      axisId:i=11
     }
 
     helicopter_collective{
       mouseAxisId:i=-1
-      axisId:i=9
+      axisId:i=11
     }
 
     helicopter_cyclic_roll{
@@ -4246,11 +4246,11 @@ controls{
     }
 
     helicopter_mouse_aim_x{
-      axisId:i=10
+      axisId:i=8
     }
 
     helicopter_mouse_aim_y{
-      axisId:i=11
+      axisId:i=9
     }
 
     helicopter_pedals{
@@ -4276,11 +4276,11 @@ controls{
     }
 
     helicopter_wheelmenu_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     helicopter_wheelmenu_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     helicopter_zoom{
@@ -4288,60 +4288,60 @@ controls{
     }
 
     human_camx{
-      axisId:i=10
+      axisId:i=8
     }
 
     human_camy{
-      axisId:i=11
+      axisId:i=9
     }
 
     human_mouse_aim_x{
-      axisId:i=10
+      axisId:i=8
     }
 
     human_mouse_aim_y{
-      axisId:i=11
+      axisId:i=9
     }
 
     human_strafe{
-      axisId:i=8
+      axisId:i=10
       innerDeadzone:r=0
     }
 
     human_uav_pitch{
-      axisId:i=9
+      axisId:i=11
       innerDeadzone:r=0
       nonlinearity:r=1
     }
 
     human_uav_roll{
-      axisId:i=8
-      innerDeadzone:r=0
-      nonlinearity:r=1
-    }
-
-    human_uav_throttle{
-      axisId:i=11
-      relSens:r=0.81
-    }
-
-    human_uav_yaw{
       axisId:i=10
       innerDeadzone:r=0
       nonlinearity:r=1
     }
 
-    human_walk{
+    human_uav_throttle{
       axisId:i=9
+      relSens:r=0.81
+    }
+
+    human_uav_yaw{
+      axisId:i=8
+      innerDeadzone:r=0
+      nonlinearity:r=1
+    }
+
+    human_walk{
+      axisId:i=11
       innerDeadzone:r=0.2
     }
 
     human_wheelmenu_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     human_wheelmenu_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     mixture{
@@ -4372,29 +4372,29 @@ controls{
     }
 
     ship_camx{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.02
       kMul:r=0.8
     }
 
     ship_camy{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.02
     }
 
     ship_main_engine{
       innerDeadzone:r=0.25
-      axisId:i=9
+      axisId:i=11
     }
 
     ship_mouse_aim_x{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
 
     ship_mouse_aim_y{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
@@ -4405,16 +4405,16 @@ controls{
 
     ship_steering{
       innerDeadzone:r=0.25
-      axisId:i=8
+      axisId:i=10
       inverse:b=yes
     }
 
     ship_wheelmenu_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     ship_wheelmenu_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     ship_zoom{
@@ -4422,39 +4422,39 @@ controls{
     }
 
     submarine_camx{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.02
       kMul:r=0.8
     }
 
     submarine_camy{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.02
       kMul:r=0.8
     }
 
     submarine_depth{
-      axisId:i=11
-    }
-
-    submarine_main_engine{
       axisId:i=9
     }
 
+    submarine_main_engine{
+      axisId:i=11
+    }
+
     submarine_mouse_aim_x{
-      axisId:i=10
+      axisId:i=8
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
 
     submarine_mouse_aim_y{
-      axisId:i=11
+      axisId:i=9
       innerDeadzone:r=0.01
       nonlinearity:r=1
     }
 
     submarine_steering{
-      axisId:i=8
+      axisId:i=10
     }
 
     submarine_zoom{
@@ -4469,7 +4469,7 @@ controls{
     throttle{
       mouseAxisId:i=-1
       innerDeadzone:r=0.05
-      axisId:i=11
+      axisId:i=9
       relSens:r=0.81
     }
 
@@ -4493,11 +4493,11 @@ controls{
     }
 
     wheelmenu_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     wheelmenu_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     zoom{
