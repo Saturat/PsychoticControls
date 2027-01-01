@@ -3,6 +3,15 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.2**
+Готовая раскладка War Thunder, вертолёт:
+- Стики работают как в самолёте. Правый: осмотр, прицел и наведение ракеты. Левый: шаг винта.
+- Осмотр относительный: взгляд остаётся там, где вы отпустили стик. Нажатие левого стика возвращает взгляд вперёд.
+- Стабилизация прицела снимается одной кнопкой: кружок. Квадрат с крестовиной влево включает баллистический вычислитель ракет.
+- Аварийный сброс подвески в вертолёте больше не назначен.
+
+Чтобы получить изменения, создайте файл управления заново и импортируйте его в игре.
+
 **Изменено в 1.2.1**
 - Готовая раскладка War Thunder: осмотр стиком в самолёте стал относительным. Стик поворачивает взгляд, и взгляд остаётся там, где вы отпустили стик. Нажатие левого стика возвращает взгляд вперёд.
 - Чтобы получить изменение, создайте файл управления заново и импортируйте его в игре.
@@ -41,6 +50,15 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.2**
+Ready-made War Thunder layout, helicopter:
+- The sticks work as in a plane. Right: looking around, sight and missile guidance. Left: collective.
+- Looking around is relative: the view stays where you release the stick. Left stick press returns it forward.
+- Sight stabilization is released with a single button: Circle. Square with D-pad left turns on the rocket ballistic computer.
+- Stores jettison is no longer assigned in a helicopter.
+
+To get the changes, create the controls file again and import it in the game.
 
 **Changed in 1.2.1**
 - Ready-made War Thunder layout: looking around with the stick in a plane is now relative. The stick turns the view, and the view stays where you release the stick. Left stick press returns it forward.
