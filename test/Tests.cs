@@ -13,6 +13,13 @@ static class Tests{
   void One(double[] w,bool c=false,bool pause=false){for(int k=0;k<3;k++)w[k]+=Bias[k];if(Send!=null)Send(Up(),w);else M.Step(Up(),w,D,S,P,c,pause);}
   // поворот вокруг мировой оси за время t
   public void World(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];for(int k=0;k<3;k++)w[k]=deg/t*R[ax,k];R=Mul(Rot(ax,deg/c),R);One(w);}}
+  // поворот вокруг оси самого геймпада: той, что в начале смотрела вверх (геймпад держат под углом 40°)
+  public void Twist(double deg,double t=.5){int c=(int)(t/D);double a=40*Math.PI/180,y=Math.Cos(a),z=-Math.Sin(a);var T=Mul(Mul(Rot(0,-40),Rot(1,deg/c)),Rot(0,40));for(int i=0;i<c;i++){R=Mul(R,T);One(new[]{0,deg/t*y,deg/t*z});}}
+  // назад в исходное положение кратчайшим поворотом
+  public void Home(double t=.5){var F=Rot(0,40);var M1=new double[3,3];for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++)M1[i,j]+=R[k,i]*F[k,j];
+   double a=Math.Acos(Math.Max(-1,Math.Min(1,(M1[0,0]+M1[1,1]+M1[2,2]-1)/2)));if(a<1e-6)return;double s=2*Math.Sin(a);var x=new[]{(M1[2,1]-M1[1,2])/s,(M1[0,2]-M1[2,0])/s,(M1[1,0]-M1[0,1])/s};int c=(int)(t/D);double h=a/c,cs=Math.Cos(h),sn=Math.Sin(h),v=1-cs;
+   var T=new[,]{{cs+x[0]*x[0]*v,x[0]*x[1]*v-x[2]*sn,x[0]*x[2]*v+x[1]*sn},{x[1]*x[0]*v+x[2]*sn,cs+x[1]*x[1]*v,x[1]*x[2]*v-x[0]*sn},{x[2]*x[0]*v-x[1]*sn,x[2]*x[1]*v+x[0]*sn,cs+x[2]*x[2]*v}};
+   for(int i=0;i<c;i++){R=Mul(R,T);One(new[]{x[0]*a*180/Math.PI/t,x[1]*a*180/Math.PI/t,x[2]*a*180/Math.PI/t});}}
   public void Body(int ax,double deg,double t=.5){int c=(int)(t/D);for(int i=0;i<c;i++){var w=new double[3];w[ax]=deg/t;R=Mul(R,Rot(ax,deg/c));One(w);}}}
  static int Count(string s,string x){int c=0,i=-1;while((i=s.IndexOf(x,i+1,StringComparison.Ordinal))>=0)c++;return c;}
  /// Редактор управления War Thunder: файлы, наборы игры, описания
@@ -72,6 +79,14 @@ static class Tests{
   s=new Sim();s.M.Recalibrate();for(int i=0;i<12;i++)s.World(2,i%2==0?20:-20,1);Ok("геймпад в движении: калибровка не засчитана",s.M.Cal==3);
   s=new Sim();s.M.Recalibrate();s.Hold(.5);s.M.Lost();Ok("связь пропала: калибровка прервана",s.M.Cal==3);
   s=new Sim();s.Bias=new[]{.4,.5,-.3};s.Hold(8);s.Hold(.1,true);s.Hold(30);Ok("уход датчика убирается сам",V(s.M.Out)=="0.00 0.00 0.00"&&Math.Abs(s.M.Angle[2])<1,s.M.Angle[2].ToString("0.00")+"°");
+  // рыскание вокруг оси геймпада
+  foreach(var lean in new[]{20,35,60}){s=new Sim();s.World(2,-lean);double r0=s.M.Out[0];s.Twist(-25);string got=V(s.M.Out);bool on=Near(s.M.Out[2],21/26.0)&&Near(s.M.Out[0],r0)&&Near(s.M.Out[1],0);s.Twist(25);s.World(2,lean);
+   var o=new Sim();o.P.YawAxis="world";o.World(2,-lean);o.Twist(-25);Ok("крен "+lean+"°, поворот по своей оси: только рыскание",on&&V(s.M.Out)=="0.00 0.00 0.00",got+", раньше "+V(o.M.Out));}
+  s=new Sim();s.Body(0,15);double p0=s.M.Out[1];s.Twist(-25);Ok("нос вверх, поворот по своей оси: тангаж на месте",Near(s.M.Out[2],21/26.0)&&Near(s.M.Out[1],p0)&&Near(s.M.Out[0],0),V(s.M.Out));
+  s=new Sim();s.World(2,-30);s.Body(0,15);var o2=new Sim();o2.P.YawAxis="world";o2.World(2,-30);o2.Body(0,15);Ok("крен и тангаж вместе почти не задевают рыскание",Math.Abs(s.M.Out[2])<.05&&Near(s.M.Out[0],o2.M.Out[0])&&Near(s.M.Out[1],o2.M.Out[1]),V(s.M.Out)+", раньше "+V(o2.M.Out));
+  s=new Sim();for(int i=0;i<12;i++){s.World(2,-30);s.Body(0,20);s.Twist(-10);s.Home();}Ok("много манёвров подряд: рыскание не копится",Math.Abs(s.M.Angle[2])<4,V(s.M.Angle));
+  s=new Sim();s.World(1,-25);s.Hold(.5);s.Body(2,-20);Ok("сначала поворот, потом крен: без тангажа",s.M.Out[0]>.4&&Math.Abs(s.M.Out[1])<.1,V(s.M.Out));
+  s=new Sim();s.P.YawAxis="world";s.World(2,-30);s.World(1,-20);Ok("прежний режим: вокруг вертикали",Near(s.M.Out[2],16/26.0)&&Near(s.M.Out[1],0),V(s.M.Out));
   // каналы
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
   Ok("в окнах Windows джойстик отпускается, в игре нет",VirtualPad.WindowsUi("ApplicationFrameWindow")&&VirtualPad.WindowsUi("Windows.UI.Core.CoreWindow")&&!VirtualPad.WindowsUi("DagorWClass")&&!VirtualPad.WindowsUi("Chrome_WidgetWin_1"));

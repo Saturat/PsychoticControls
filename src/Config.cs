@@ -17,14 +17,15 @@ namespace Psychotic{
 public static class Outputs{public static readonly string[] All={"LX+RY","LY+RX","L2+R2","LX","LY","RX","RY","L2","R2"};}
 [DataContract]public class Profile{
  [DataMember]public string Name;[DataMember]public AxisCfg Roll,Pitch,Yaw;
- [DataMember]public string ResetBind,PauseBind,PauseMode;[DataMember]public bool CenterAfterPause;
+ [DataMember]public string ResetBind,PauseBind,PauseMode,YawAxis; // YawAxis: pad = ось самого геймпада, world = вертикаль
+ [DataMember]public bool CenterAfterPause;
  public Profile(){D();}
  [OnDeserializing]void D(StreamingContext c){D();}
- void D(){Name="Profile";ResetBind="pad:TouchClick";PauseBind="";PauseMode="hold";CenterAfterPause=true;
+ void D(){Name="Profile";ResetBind="pad:TouchClick";PauseBind="";PauseMode="hold";YawAxis="pad";CenterAfterPause=true;
   Roll=new AxisCfg{Range=35,Deadzone=1.5,Output="LX+RY"};Pitch=new AxisCfg{Range=25,Deadzone=1.5,FullSpeed=90,Output="LY+RX"};Yaw=new AxisCfg{Range=30,Deadzone=4,ReturnSeconds=60,Output="L2+R2"};}
  public AxisCfg this[int i]{get{return i==0?Roll:i==1?Pitch:Yaw;}}
  public void Fix(){if(string.IsNullOrWhiteSpace(Name))Name="Profile";var d=new Profile();Roll=Roll??d.Roll;Pitch=Pitch??d.Pitch;Yaw=Yaw??d.Yaw;for(int i=0;i<3;i++)this[i].Fix();
-  ResetBind=ResetBind??"";PauseBind=PauseBind??"";if(PauseMode!="toggle"&&PauseMode!="active")PauseMode="hold";}
+  ResetBind=ResetBind??"";PauseBind=PauseBind??"";if(PauseMode!="toggle"&&PauseMode!="active")PauseMode="hold";if(YawAxis!="world")YawAxis="pad";}
  public Profile Copy(string name){var p=Json.Parse<Profile>(Json.Text(this));p.Name=name;p.Fix();return p;}
 }
 [DataContract]public class Settings{

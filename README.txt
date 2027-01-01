@@ -62,6 +62,8 @@ English version below.
 Наклон    отклонение соответствует углу наклона и сохраняется, пока геймпад наклонён.
 Скорость  отклонение соответствует скорости поворота геймпада.
 Выкл      ось не используется.
+Рыскание считается вокруг оси самого геймпада: оно работает и в крене, как поворот ручки
+джойстика. Отсчёт вокруг вертикали включается на карточке «Рыскание».
 
 СБРОС В ЦЕНТР
 По умолчанию: нажатие тачпада до щелчка. Изменяется на вкладке «Кнопки».
@@ -159,6 +161,8 @@ AXIS MODES
 Tilt    deflection follows the tilt angle and is held while the controller is tilted.
 Speed   deflection follows the rotation speed of the controller.
 Off     the axis is not used.
+Yaw is measured around the axis of the controller itself: it also works while rolled, like
+twisting a joystick handle. The Yaw card can switch it to the vertical.
 
 RE-CENTER
 Default: press the touchpad until it clicks. Change it on the Buttons tab.
