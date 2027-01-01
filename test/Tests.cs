@@ -8,7 +8,7 @@ static class Tests{
  class Sim{public double[,] R=Rot(0,40);public Motion M=new Motion();public Settings S=new Settings();public Profile P=new Profile();public double[] Bias={0,0,0};public Action<double[],double[]> Send;const double D=.004;
   public static double[,] Rot(int ax,double deg){double a=deg*Math.PI/180,c=Math.Cos(a),s=Math.Sin(a);return ax==0?new[,]{{1,0,0},{0,c,-s},{0,s,c}}:ax==1?new[,]{{c,0,s},{0,1,0},{-s,0,c}}:new[,]{{c,-s,0},{s,c,0},{0,0,1.0}};}
   static double[,] Mul(double[,] A,double[,] B){var r=new double[3,3];for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++)r[i,j]+=A[i,k]*B[k,j];return r;}
-  public Sim(){S.Fix();P.Fix();P.Roll.Frame=P.Pitch.Frame="world";P.Yaw.Frame="handle";Hold(.3);} // проверки ниже написаны для этого отсчёта, остальные ставят свой
+  public Sim(){S.Fix();P.Fix();P.Roll.Frame=P.Pitch.Frame="world";P.Yaw.Frame="handle";P.Roll.Deadzone=P.Pitch.Deadzone=1.5;P.Yaw.Deadzone=4;for(int i=0;i<3;i++)P[i].SpeedDeadzone=3;Hold(.3);} // проверки ниже написаны для этого отсчёта, остальные ставят свой
   public double[] Up(){return new[]{R[1,0],R[1,1],R[1,2]};}
   public void Hold(double t,bool c=false,bool pause=false){for(int i=0;i<t/D;i++)One(new double[3],c,pause);}
   void One(double[] w,bool c=false,bool pause=false){for(int k=0;k<3;k++)w[k]+=Bias[k];if(Send!=null)Send(Up(),w);else M.Step(Up(),w,D,S,P,c,pause);}
@@ -125,6 +125,8 @@ static class Tests{
   bool pads=true;foreach(var pr in Presets.Make(true))for(int i=0;i<3;i++)pads&=pr[i].Frame=="pad"&&pr[i].Source==AxisCfg.Moves[i];var fresh=new Settings();fresh.Fix();foreach(var pr in fresh.Profiles)for(int i=0;i<3;i++)pads&=pr[i].Frame=="pad";Ok("новые профили: все оси относительно геймпада",pads);
   Ok("старый профиль: движения и отсчёт по умолчанию",old.Roll.Source+old.Roll.Frame+old.Pitch.Source+old.Pitch.Frame+old.Yaw.Source+old.Yaw.Frame=="rollworldpitchpadyawhandle"&&back.Pitch.Frame=="pad"&&back.Yaw.Source=="yaw");
   // каналы
+  {bool zero=true;foreach(var pr in Presets.Make(true))for(int i=0;i<3;i++)zero&=pr[i].Deadzone==0&&pr[i].SpeedDeadzone==0;string got="";bool moves=true;for(int i=0;i<3;i++){var z=new Sim{P=new Profile()};z.Hold(.1,true);z.Hold(5);double rest=Math.Max(Math.Abs(z.M.Out[0]),Math.Max(Math.Abs(z.M.Out[1]),Math.Abs(z.M.Out[2])));if(i<2)z.Body(i==0?2:0,i==0?-1:1);else z.Twist(-1);double v=Math.Abs(z.M.Out[i]);got+=rest.ToString("0.000")+"/"+v.ToString("0.000")+" ";moves&=rest<.005&&v>.02;}
+   Ok("новый профиль: мёртвых зон нет, 1° уже виден, в покое ось стоит",zero&&moves,got);}
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
   Ok("в окнах Windows джойстик отпускается, в игре нет",VirtualPad.WindowsUi("ApplicationFrameWindow")&&VirtualPad.WindowsUi("Windows.UI.Core.CoreWindow")&&!VirtualPad.WindowsUi("DagorWClass")&&!VirtualPad.WindowsUi("Chrome_WidgetWin_1"));
   P.Yaw.Output="LX";m=VirtualPad.Mix(new[]{.5,0,.2},P);Ok("две оси в один канал складываются, курок отпущен",Near(m[0],.7,1e-9)&&double.IsNaN(m[4]));

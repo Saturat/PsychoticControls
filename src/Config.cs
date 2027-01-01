@@ -9,7 +9,7 @@ namespace Psychotic{
  [DataMember]public double Curve,SmoothMs,Limit;                      // общие: степень, мс, доля 0..1
  public AxisCfg(){D();}
  [OnDeserializing]void D(StreamingContext c){D();}
- void D(){Mode="position";Sensitivity=1;Range=35;Deadzone=1.5;FullSpeed=120;SpeedDeadzone=3;ReleaseMs=180;Curve=1;SmoothMs=0;Limit=1;Output="LX";}
+ void D(){Mode="position";Sensitivity=1;Range=35;Deadzone=0;FullSpeed=120;SpeedDeadzone=0;ReleaseMs=180;Curve=1;SmoothMs=0;Limit=1;Output="LX";}
  static double C(double v,double a,double b){return double.IsNaN(v)?a:Math.Max(a,Math.Min(b,v));}
  public static readonly string[] Moves={"roll","pitch","yaw"};public int Move{get{return Source=="pitch"?1:Source=="yaw"?2:0;}}
  public void Fix(int own){if(Mode!="speed"&&Mode!="off")Mode="position";
@@ -27,7 +27,7 @@ public static class Outputs{public static readonly string[] All={"LX+RY","LY+RX"
  public Profile(){D();}
  [OnDeserializing]void D(StreamingContext c){D();}
  void D(){Name="Profile";ResetBind="pad:TouchClick";PauseBind="";PauseMode="hold";CenterAfterPause=true;
-  Roll=new AxisCfg{Frame="pad",Range=35,Deadzone=1.5,Output="LX+RY"};Pitch=new AxisCfg{Frame="pad",Range=25,Deadzone=1.5,FullSpeed=90,Output="LY+RX"};Yaw=new AxisCfg{Frame="pad",Range=30,Deadzone=4,ReturnSeconds=60,Output="L2+R2"};for(int i=0;i<3;i++)this[i].Fix(i);}
+  Roll=new AxisCfg{Frame="pad",Range=35,Output="LX+RY"};Pitch=new AxisCfg{Frame="pad",Range=25,FullSpeed=90,Output="LY+RX"};Yaw=new AxisCfg{Frame="pad",Range=30,ReturnSeconds=60,Output="L2+R2"};for(int i=0;i<3;i++)this[i].Fix(i);}
  public AxisCfg this[int i]{get{return i==0?Roll:i==1?Pitch:Yaw;}}
  public void Fix(){if(string.IsNullOrWhiteSpace(Name))Name="Profile";var d=new Profile();Roll=Roll??d.Roll;Pitch=Pitch??d.Pitch;Yaw=Yaw??d.Yaw;for(int i=0;i<3;i++)this[i].Fix(i);
   ResetBind=ResetBind??"";PauseBind=PauseBind??"";if(PauseMode!="toggle"&&PauseMode!="active")PauseMode="hold";}
