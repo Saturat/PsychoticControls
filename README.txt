@@ -76,8 +76,8 @@ English version below.
           наклоняется вместе с геймпадом. Поворот вокруг вертикали тоже учитывается.
 Мира      наклон относительно пола, поворот вокруг вертикали.
 
-По умолчанию крен и тангаж считаются относительно мира, рыскание относительно ручки: в крене
-поворот вокруг её оси даёт только рыскание.
+По умолчанию все три оси считаются относительно геймпада. В профилях, созданных раньше,
+выбранный отсчёт сохраняется.
 
 СБРОС В ЦЕНТР
 По умолчанию: нажатие тачпада до щелчка. Изменяется на вкладке «Кнопки».
@@ -189,8 +189,8 @@ Handle      turn only: around the axis that pointed up at re-centering and tilts
             controller. Turning around the vertical also counts.
 World       tilt relative to the floor, turn around the vertical.
 
-By default roll and pitch are relative to the world and yaw to the handle: while rolled,
-twisting around the handle axis gives yaw only.
+By default all three axes are relative to the controller. Profiles created earlier keep the
+frame they had.
 
 RE-CENTER
 Default: press the touchpad until it clicks. Change it on the Buttons tab.

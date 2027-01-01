@@ -13,7 +13,7 @@ namespace Psychotic{
  static double C(double v,double a,double b){return double.IsNaN(v)?a:Math.Max(a,Math.Min(b,v));}
  public static readonly string[] Moves={"roll","pitch","yaw"};public int Move{get{return Source=="pitch"?1:Source=="yaw"?2:0;}}
  public void Fix(int own){if(Mode!="speed"&&Mode!="off")Mode="position";
-  // в старых файлах выбора нет: наклон относительно мира, рыскание как у ручки, скорость тангажа по оси геймпада
+  // новый профиль считает оси от геймпада; в старых файлах выбора нет, они работают как раньше: наклон относительно мира, рыскание как у ручки, скорость тангажа по оси геймпада
   if(!Moves.Contains(Source))Source=Moves[own];if(Frame!="pad"&&Frame!="world"&&(Frame!="handle"||Source!="yaw"))Frame=Source=="yaw"?"handle":Frame==null&&Source=="pitch"&&Mode=="speed"?"pad":"world";
   if(!Outputs.All.Contains(Output))Output="LX";
   Sensitivity=C(Sensitivity,.1,5);Range=C(Range,5,90);Deadzone=C(Deadzone,0,20);ReturnSeconds=C(ReturnSeconds,0,120);FullSpeed=C(FullSpeed,20,720);
@@ -27,7 +27,7 @@ public static class Outputs{public static readonly string[] All={"LX+RY","LY+RX"
  public Profile(){D();}
  [OnDeserializing]void D(StreamingContext c){D();}
  void D(){Name="Profile";ResetBind="pad:TouchClick";PauseBind="";PauseMode="hold";CenterAfterPause=true;
-  Roll=new AxisCfg{Range=35,Deadzone=1.5,Output="LX+RY"};Pitch=new AxisCfg{Range=25,Deadzone=1.5,FullSpeed=90,Output="LY+RX"};Yaw=new AxisCfg{Range=30,Deadzone=4,ReturnSeconds=60,Output="L2+R2"};for(int i=0;i<3;i++)this[i].Fix(i);}
+  Roll=new AxisCfg{Frame="pad",Range=35,Deadzone=1.5,Output="LX+RY"};Pitch=new AxisCfg{Frame="pad",Range=25,Deadzone=1.5,FullSpeed=90,Output="LY+RX"};Yaw=new AxisCfg{Frame="pad",Range=30,Deadzone=4,ReturnSeconds=60,Output="L2+R2"};for(int i=0;i<3;i++)this[i].Fix(i);}
  public AxisCfg this[int i]{get{return i==0?Roll:i==1?Pitch:Yaw;}}
  public void Fix(){if(string.IsNullOrWhiteSpace(Name))Name="Profile";var d=new Profile();Roll=Roll??d.Roll;Pitch=Pitch??d.Pitch;Yaw=Yaw??d.Yaw;for(int i=0;i<3;i++)this[i].Fix(i);
   ResetBind=ResetBind??"";PauseBind=PauseBind??"";if(PauseMode!="toggle"&&PauseMode!="active")PauseMode="hold";}
@@ -55,7 +55,7 @@ public static class Outputs{public static readonly string[] All={"LX+RY","LY+RX"
 public static class Presets{
  public static IEnumerable<Profile> Make(bool ru){
   yield return new Profile{Name=ru?"Самолёт: наклон":"Aircraft: tilt"};
-  var s=new Profile{Name=ru?"Самолёт: скорость":"Aircraft: speed"};for(int i=0;i<3;i++){s[i].Mode="speed";s[i].SmoothMs=25;}s.Pitch.Frame="pad";yield return s;
+  var s=new Profile{Name=ru?"Самолёт: скорость":"Aircraft: speed"};for(int i=0;i<3;i++){s[i].Mode="speed";s[i].SmoothMs=25;}yield return s;
  }}
 public static class Json{
  public static string Text<T>(T o){using(var m=new MemoryStream()){using(var w=JsonReaderWriterFactory.CreateJsonWriter(m,new UTF8Encoding(false),false,true,"  "))new DataContractJsonSerializer(typeof(T)).WriteObject(w,o);return Encoding.UTF8.GetString(m.ToArray());}}

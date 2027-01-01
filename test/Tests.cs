@@ -8,7 +8,7 @@ static class Tests{
  class Sim{public double[,] R=Rot(0,40);public Motion M=new Motion();public Settings S=new Settings();public Profile P=new Profile();public double[] Bias={0,0,0};public Action<double[],double[]> Send;const double D=.004;
   public static double[,] Rot(int ax,double deg){double a=deg*Math.PI/180,c=Math.Cos(a),s=Math.Sin(a);return ax==0?new[,]{{1,0,0},{0,c,-s},{0,s,c}}:ax==1?new[,]{{c,0,s},{0,1,0},{-s,0,c}}:new[,]{{c,-s,0},{s,c,0},{0,0,1.0}};}
   static double[,] Mul(double[,] A,double[,] B){var r=new double[3,3];for(int i=0;i<3;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++)r[i,j]+=A[i,k]*B[k,j];return r;}
-  public Sim(){S.Fix();P.Fix();Hold(.3);}
+  public Sim(){S.Fix();P.Fix();P.Roll.Frame=P.Pitch.Frame="world";P.Yaw.Frame="handle";Hold(.3);} // проверки ниже написаны для этого отсчёта, остальные ставят свой
   public double[] Up(){return new[]{R[1,0],R[1,1],R[1,2]};}
   public void Hold(double t,bool c=false,bool pause=false){for(int i=0;i<t/D;i++)One(new double[3],c,pause);}
   void One(double[] w,bool c=false,bool pause=false){for(int k=0;k<3;k++)w[k]+=Bias[k];if(Send!=null)Send(Up(),w);else M.Step(Up(),w,D,S,P,c,pause);}
@@ -114,6 +114,7 @@ static class Tests{
   s=new Sim();s.P.Roll.Source="yaw";s.P.Roll.Frame="world";s.P.Roll.ReturnSeconds=0;s.P.Roll.Range=90;s.World(2,-35);s.Twist(-25);Ok("две оси считывают поворот по-разному",Near(s.M.Angle[2],25,.6)&&Near(s.M.Angle[0],25*Math.Cos(35*Math.PI/180),.6),V(s.M.Angle));
   s=new Sim();s.P.Roll.Frame=s.P.Pitch.Frame="pad";s.Body(0,88);s.Hold(.2);s.Body(0,20);bool fin=true;for(int i=0;i<3;i++)fin&=!double.IsNaN(s.M.Out[i])&&Math.Abs(s.M.Angle[i])<=180;Ok("геймпад отвесно: крен не срывается",fin&&Math.Abs(s.M.Angle[0])<5,V(s.M.Angle));
   var old=Json.Parse<Profile>("{\"Name\":\"x\",\"Roll\":{\"Mode\":\"position\"},\"Pitch\":{\"Mode\":\"speed\"},\"Yaw\":{\"Mode\":\"position\"}}");old.Fix();var back=Json.Parse<Profile>(Json.Text(old));back.Fix();
+  bool pads=true;foreach(var pr in Presets.Make(true))for(int i=0;i<3;i++)pads&=pr[i].Frame=="pad"&&pr[i].Source==AxisCfg.Moves[i];var fresh=new Settings();fresh.Fix();foreach(var pr in fresh.Profiles)for(int i=0;i<3;i++)pads&=pr[i].Frame=="pad";Ok("новые профили: все оси относительно геймпада",pads);
   Ok("старый профиль: движения и отсчёт по умолчанию",old.Roll.Source+old.Roll.Frame+old.Pitch.Source+old.Pitch.Frame+old.Yaw.Source+old.Yaw.Frame=="rollworldpitchpadyawhandle"&&back.Pitch.Frame=="pad"&&back.Yaw.Source=="yaw");
   // каналы
   var P=new Profile();var m=VirtualPad.Mix(new[]{.5,-.25,.1},P);Ok("раскладка War Thunder",m[0]==.5&&m[3]==.5&&m[1]==-.25&&m[2]==-.25&&m[4]==.1&&m[5]==.1);
@@ -134,7 +135,7 @@ static class Tests{
    IPEndPoint cl=new IPEndPoint(IPAddress.Any,0);srv.Client.ReceiveTimeout=4000;var r1=srv.Receive(ref cl);var r2=srv.Receive(ref cl);Ok("запросы к серверу",r1.Length==20&&r2.Length==28);
    var sm=new Sim();ulong t=1;sm.Send=(up,w)=>{var p=new byte[100];p[0]=68;p[1]=83;p[2]=85;p[3]=83;BitConverter.GetBytes(0x100002u).CopyTo(p,16);p[21]=2;p[30]=5;BitConverter.GetBytes(t+=4000).CopyTo(p,68);
      var f=new[]{-up[0],-up[1],-up[2],w[0],-w[1],-w[2]};for(int i=0;i<6;i++)BitConverter.GetBytes((float)f[i]).CopyTo(p,76+4*i);srv.Send(p,100,cl);Thread.Sleep(1);};
-   sm.Hold(.4);sm.World(2,-20);Thread.Sleep(60);Ok("пакеты -> оси",last!=null&&Near(last[0],18.5/33.5,.05),last==null?"нет":V(last));
+   sm.Hold(.4);sm.Body(2,-20);Thread.Sleep(60);Ok("пакеты -> оси",last!=null&&Near(last[0],18.5/33.5,.05)&&Near(last[1],0,.05)&&Near(last[2],0,.05),last==null?"нет":V(last));
    Thread.Sleep(900);Ok("датчики пропали -> 0",last[0]==0&&last[1]==0);
    e.Wiggle(1);Thread.Sleep(Engine.WiggleDelay+700);Ok("показ одной оси игре",Math.Abs(last[1])>.5&&last[0]==0&&last[2]==0,V(last));e.End();}
   // дублирование джойстиков
