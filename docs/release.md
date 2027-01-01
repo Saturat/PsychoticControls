@@ -3,6 +3,11 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.7**
+- Гироскоп в War Thunder может управлять обзором: вкладка War Thunder → «Быстрая настройка» → «Гироскоп в игре». Полёт или обзор выбирается отдельно для самолёта и вертолёта, полёт при этом переходит на стики.
+- Взгляд повторяет геймпад или едет, пока тот наклонён; вбок поворотом или наклоном.
+- В новых профилях мёртвых зон нет. Ваши профили не меняются.
+
 **Изменено в 1.2.6**
 - Готовая раскладка: сглаживание камеры 10 %.
 
@@ -71,6 +76,11 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.7**
+- The gyro can control the view in War Thunder: War Thunder tab → “Quick setup” → “Gyro in the game”. Flight or view is chosen separately for planes and helicopters, and flight moves to the sticks.
+- The view follows the controller or moves while it is tilted; sideways by turning or tilting.
+- New profiles have no dead zones. Your profiles are not changed.
 
 **Changed in 1.2.6**
 - Ready-made layout: camera smoothing is 10%.

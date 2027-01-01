@@ -1,5 +1,5 @@
 using System;using System.Diagnostics;using System.IO;using System.Threading;using System.Windows;using System.Windows.Media;using System.Windows.Media.Imaging;using System.Reflection;
-[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyDescription("Gyro to three analog axes")][assembly:AssemblyVersion("1.2.6.0")][assembly:AssemblyFileVersion("1.2.6.0")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyDescription("Gyro to three analog axes")][assembly:AssemblyVersion("1.2.7.0")][assembly:AssemblyFileVersion("1.2.7.0")]
 namespace Psychotic{static class Program{
  [STAThread]static void Main(string[] a){string cfg=null,shot=null;bool hidden=false,dry=false;string tab="axes";for(int i=0;i<a.Length;i++){if(a[i]=="--config"&&i+1<a.Length)cfg=a[++i];else if(a[i]=="--shot"&&i+2<a.Length){shot=a[++i];tab=a[++i];}else if(a[i]=="--hidden")hidden=true;else if(a[i]=="--dry")dry=true;}
   Environment.CurrentDirectory=AppDomain.CurrentDomain.BaseDirectory;var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
