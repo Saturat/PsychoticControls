@@ -4,7 +4,7 @@ namespace Psychotic{
 partial class MainWindow{
  static List<Act.Section> acts;
  Controls wt;string wtSaved,wtError,wtLastKey;int wtLastEdit;readonly List<string> wtUndo=new List<string>();PresetInfo picked;ScriptResult made;
- string sect="air",device="keys",keyFilter,search="",padId;int listMode;Act sel;bool wtLook,filling;string quick="axes";
+ string sect="air",device="keys",keyFilter,search="",padId;int listMode;Act sel;bool wtLook,filling;string quick="axes";GyroUse gy=new GyroUse();
  ContentControl listHost,boardHost,detailHost,fileHost,noteHost;ScrollViewer detailScroll;ListBox list;DeviceViews views;Dictionary<string,List<Use>> usesCache;
  bool WtDirty{get{return wt!=null&&wt.Text()!=wtSaved;}}
  static string Res(string n){using(var s=typeof(MainWindow).Assembly.GetManifestResourceStream(n))using(var r=new StreamReader(s,Encoding.UTF8))return r.ReadToEnd();}
@@ -19,7 +19,7 @@ partial class MainWindow{
  void SetGame(string v){v=v.Trim().Trim('"');if(v==S.GamePath)return;S.GamePath=v;made=null;Changed();var t=Work(5,T("Поиск файлов управления…","Looking for controls files…"),Scan);}
  void BrowseGame(){using(var d=new System.Windows.Forms.FolderBrowserDialog{Description=T("Папка War Thunder, содержащая launcher.exe","The War Thunder folder that contains launcher.exe"),SelectedPath=S.GamePath,ShowNewFolderButton=false})if(d.ShowDialog()==System.Windows.Forms.DialogResult.OK)SetGame(d.SelectedPath);}
  void OpenWt(PresetInfo p){LoadActs();picked=p;wtUndo.Clear();wtLastKey=null;made=null;sel=null;keyFilter=null;usesCache=null;padId=null;StopCapture();wt=null;wtError=null;
-  try{wt=Controls.Read(File.ReadAllText(p.path));wtSaved=wt.Text();Unknown();}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is FormatException){wtError=e is FormatException?T("Файл повреждён или не содержит настроек управления: ","The file is damaged or contains no controls: ")+e.Message:e.Message;}}
+  try{wt=Controls.Read(File.ReadAllText(p.path));wtSaved=wt.Text();Unknown();GyroFrom();}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is FormatException){wtError=e is FormatException?T("Файл повреждён или не содержит настроек управления: ","The file is damaged or contains no controls: ")+e.Message:e.Message;}}
  /// Записи файла, которых нет в описаниях: показываются отдельно и сохраняются
  void Unknown(){acts.RemoveAll(s=>s.Id=="other");var known=new HashSet<string>(acts.SelectMany(s=>s.Items).SelectMany(a=>a.Parts));var o=new Act.Section{Id="other",Ru="Прочее",En="Other"};
   foreach(var x in wt.AxisNames.Where(n=>!known.Contains(n)).OrderBy(n=>n)){var a=new Act{Kind='a',Id=x,Ru=x,En=x,Sect="other",MaxRu="К максимуму",MaxEn="To maximum",MinRu="К минимуму",MinEn="To minimum"};foreach(var p in a.Parts)known.Add(p);o.Items.Add(a);}
@@ -29,6 +29,8 @@ partial class MainWindow{
  /// Любое изменение проходит здесь: снимок для отмены, затем обновление экрана. Подряд идущие движения одного ползунка отменяются вместе
  void Edit(string key,Action f,bool detail=true){string was=wt.Text();f();if(wt.Text()==was)return;int n=Environment.TickCount;if(key!=wtLastKey||n-wtLastEdit>1500){wtUndo.Add(was);if(wtUndo.Count>200)wtUndo.RemoveAt(0);}wtLastKey=key;wtLastEdit=n;After(detail);}
  void After(bool detail){usesCache=null;made=null;FillFile();FillNote();if(detail)FillDetail();FillBoard();if(keyFilter!=null||listMode!=0)FillList();else ListValues();}
+ /// Выбор на экране начинается с того, что уже есть в файле
+ void GyroFrom(){gy=new GyroUse();string a=wt.GyroRole(0),h=wt.GyroRole(1);if(a==""&&h=="")return;gy.Plane=a;gy.Heli=h;foreach(var x in new[]{"camx","helicopter_camx"})if(wt.GyroRole(x=="camx"?0:1)=="look"){gy.Drift=wt.Axis(x,"relative")=="yes";var p=wt.Pads.First(q=>q.Kind=="gyro");gy.Tilt=(int)wt.AxisNum(x,"axisId")==p.Ax;}}
  void Undo(){if(wtUndo.Count==0)return;StopCapture();wt=Controls.Read(wtUndo[wtUndo.Count-1]);wtUndo.RemoveAt(wtUndo.Count-1);wtLastKey=null;After(true);}
  void SaveWt(){StopCapture();var f=OutFile(picked);string to=System.IO.Path.Combine(S.GamePath,f);made=new ScriptResult();
   try{string t=wt.Text();Controls.Read(t);if(File.Exists(to))File.Copy(to,to+".old",true);File.WriteAllText(to,t,new UTF8Encoding(false));if(File.ReadAllText(to)!=t)throw new IOException(T("файл записан не полностью","the file was not written completely"));wtSaved=t;made.files=new[]{f};if(wt.HasGyro&&S.Controller!="ds4"){S.Controller="ds4";Changed();}
@@ -236,8 +238,10 @@ partial class MainWindow{
  UIElement Fact(string title,params string[] lines){var g=new Grid{Margin=new Thickness(0,0,0,12)};g.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(112)});g.ColumnDefinitions.Add(new ColumnDefinition());
   g.Children.Add(Txt(title,13,Look.Soft));var c=new StackPanel();foreach(var l in lines.Where(x=>x!=null))c.Children.Add(Put(Txt(l,13),0,0,0,4));Grid.SetColumn(c,1);g.Children.Add(c);return g;}
  UIElement QuickFacts(){var c=new StackPanel();c.Children.Add(Put(Txt(T("Что будет сделано","What will be done"),15,null,true),0,0,0,10));
-  if(quick=="axes"){c.Children.Add(Fact(T("Изменится","Changes"),
-    T("Крен, тангаж и рыскание самолёта и вертолёта: наклон и поворот геймпада. Прежние оси джойстика и мыши для них отключаются.","Plane and helicopter roll, pitch and yaw: tilt and turn of the controller. Previous joystick and mouse axes for them are turned off."),
+  if(quick=="axes"){string who=GyWho("fly"),eye=GyWho("look");c.Children.Add(Fact(T("Изменится","Changes"),
+    who==null?null:who+T(": крен, тангаж и рыскание наклоном и поворотом геймпада. Прежние оси джойстика и мыши для них отключаются.",": roll, pitch and yaw by tilting and turning the controller. Previous joystick and mouse axes for them are turned off."),
+    eye==null?null:eye+(gy.Tilt?T(": взгляд вбок наклоном влево и вправо, вверх и вниз наклоном вперёд и назад.",": look sideways by tilting left and right, up and down by tilting forward and back."):T(": взгляд вбок поворотом геймпада, вверх и вниз наклоном вперёд и назад.",": look sideways by turning the controller, up and down by tilting it forward and back.")),
+    eye==null?null:gy.Sticks?T("Крен и тангаж переходят на стик, который отвечал за осмотр. Рыскание: второй стик, влево и вправо.","Roll and pitch move to the stick that was used to look around. Yaw: the other stick, left and right."):T("Если полётом управлял гироскоп, крен, тангаж и рыскание остаются только на клавишах.","If the gyro was flying, roll, pitch and yaw stay on the keys only."),
     T("Мышь без прицеливания мышью двигает только камеру.","Without mouse aim the mouse only moves the camera.")));
    c.Children.Add(Fact(T("Сохранится","Stays the same"),T("Клавиши и кнопки, танки и корабли, чувствительность, звук и графика.","Keys and buttons, tanks and ships, sensitivity, sound and graphics.")));}
   else if(quick=="full"){c.Children.Add(Fact(T("Изменится","Changes"),
@@ -256,14 +260,22 @@ partial class MainWindow{
   else c.Children.Add(Fact(T("Изменится","Changes"),T("В разделе «","In “")+(ru?Sect.Ru:Sect.En)+T("» всё, чем управлял левый стик, переходит на правый, и наоборот. Кнопки и остальные разделы не меняются.","” everything on the left stick moves to the right one and vice versa. Buttons and other sections stay the same.")));
   c.Children.Add(Fact(T("Файл","File"),T("Исходный файл не меняется. «Сохранить файл управления» создаёт ","The original file is not changed. “Save the controls file” creates ")+OutFile(picked)+(File.Exists(System.IO.Path.Combine(S.GamePath,OutFile(picked)))?T(", прежний сохраняется с окончанием .old.",", the previous one is kept with the .old ending."):".")));
   return new Border{Background=Look.Bg,CornerRadius=new CornerRadius(6),Padding=new Thickness(16,14,16,4),Child=c};}
- UIElement QuickView(){var c=new StackPanel();c.Children.Add(Put(Txt(T("Быстрая настройка","Quick setup"),19,null,true),0,0,0,12));var facts=new ContentControl{Focusable=false};
-  Action<string,string,string> act=(m,t,d)=>c.Children.Add(Put(Pick(Col(Txt(t),Put(Txt(d,12.5,Look.Soft),0,2)),t,"wt-mode",quick==m,()=>{quick=m;facts.Content=QuickFacts();}),0,0,0,6));
-  act("axes",T("Добавить гироскоп","Add the gyro"),T("Ваши клавиши остаются.","Your keys stay."));
+ string GyWho(string role){bool a=gy.Plane==role,h=gy.Heli==role;return a&&h?T("Самолёт и вертолёт","Plane and helicopter"):a?T("Самолёт","Plane"):h?T("Вертолёт","Helicopter"):null;}
+ UIElement GyroView(Action changed){var c=new StackPanel{Margin=new Thickness(38,4,0,8)};Action<string,UIElement> row=(t,e)=>{var l=Txt(t,13,Look.Soft);l.Width=100;l.VerticalAlignment=VerticalAlignment.Center;AutomationProperties.SetName(e,t);c.Children.Add(Put(Line(l,e),0,0,0,6));};
+  string[] k={"fly","look",""},n={T("Полёт","Flight"),T("Обзор","View"),T("Не менять","Leave as is")};
+  row(T("Самолёт","Plane"),Seg(k,n,gy.Plane,v=>{gy.Plane=v;changed();}));row(T("Вертолёт","Helicopter"),Seg(k,n,gy.Heli,v=>{gy.Heli=v;changed();}));
+  if(gy.Look){row(T("Взгляд вбок","Look sideways"),Seg(new[]{"turn","tilt"},new[]{T("Поворот","Turn"),T("Наклон влево-вправо","Tilt left-right")},gy.Tilt?"tilt":"turn",v=>{gy.Tilt=v=="tilt";changed();}));
+   row(T("Взгляд","View"),Seg(new[]{"hold","move"},new[]{T("Повторяет геймпад","Follows the controller"),T("Едет, пока наклонён","Moves while tilted")},gy.Drift?"move":"hold",v=>{gy.Drift=v=="move";changed();}));
+   var s=new CheckBox{Content=T("Полёт на стиках","Fly with the sticks"),IsChecked=gy.Sticks};s.Click+=(a,b)=>{gy.Sticks=s.IsChecked==true;changed();};c.Children.Add(Put(s,0,2,0,2));}
+  return c;}
+ UIElement QuickView(){var c=new StackPanel();c.Children.Add(Put(Txt(T("Быстрая настройка","Quick setup"),19,null,true),0,0,0,12));var facts=new ContentControl{Focusable=false};var opt=new ContentControl{Focusable=false};Action show=null;show=()=>{opt.Content=quick=="axes"?GyroView(show):null;facts.Content=QuickFacts();};
+  Action<string,string,string> act=(m,t,d)=>c.Children.Add(Put(Pick(Col(Txt(t),Put(Txt(d,12.5,Look.Soft),0,2)),t,"wt-mode",quick==m,()=>{quick=m;show();}),0,0,0,6));
+  act("axes",T("Гироскоп в игре","Gyro in the game"),T("Полёт или обзор. Ваши клавиши остаются.","Flight or view. Your keys stay."));c.Children.Add(opt);
   act("full",T("Заменить готовой раскладкой","Replace with the ready-made layout"),T("Ваши клавиши и кнопки заменяются.","Your keys and buttons are replaced."));
   act("swap",T("Поменять стики местами","Swap the sticks"),T("Только в текущем разделе.","Only in the current section."));
-  facts.Content=QuickFacts();c.Children.Add(Put(facts,0,8,0,14));var res=Txt("",13.5,Look.Good);res.VerticalAlignment=VerticalAlignment.Center;Put(res,14);if(quickDone!=null){res.Text=quickDone;quickDone=null;}c.Children.Add(Line(Btn(T("Применить","Apply"),ApplyQuick,"Primary"),res));return Card(c);}
+  show();c.Children.Add(Put(facts,0,8,0,14));var res=Txt("",13.5,Look.Good);res.VerticalAlignment=VerticalAlignment.Center;Put(res,14);if(quickDone!=null){res.Text=quickDone;quickDone=null;}c.Children.Add(Line(Btn(T("Применить","Apply"),ApplyQuick,"Primary"),res));return Card(c);}
  string quickDone;
  void ApplyQuick(){string was=wt.Text();int n=1;string err=null;quickDone=T("Применено. Осталось сохранить файл управления.","Applied. Now save the controls file.");
-  Edit("quick"+wtUndo.Count,()=>{if(quick=="axes")wt.AddGyro();else if(quick=="swap")n=wt.SwapSticks(Sect.Items.Where(a=>a.Kind=='a').Select(a=>a.Id));else try{wt.Replace(Controls.Read(File.ReadAllText(System.IO.Path.Combine(Dir,@"data\Psychotic.blk"))));padId=null;}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is FormatException){err=e.Message;}});
+  Edit("quick"+wtUndo.Count,()=>{if(quick=="axes")wt.AddGyro(gy);else if(quick=="swap")n=wt.SwapSticks(Sect.Items.Where(a=>a.Kind=='a').Select(a=>a.Id));else try{wt.Replace(Controls.Read(File.ReadAllText(System.IO.Path.Combine(Dir,@"data\Psychotic.blk"))));padId=null;GyroFrom();}catch(Exception e)when(e is IOException||e is UnauthorizedAccessException||e is FormatException){err=e.Message;}});
   if(wt.Text()==was){quickDone=err??(quick=="swap"&&n==0?T("В этом разделе стикам ничего не назначено.","Nothing is assigned to the sticks in this section."):T("Уже настроено: изменений нет.","Already set up: no changes."));FillDetail();}else if(quick=="full"){Unknown();FillList();}}
 }}

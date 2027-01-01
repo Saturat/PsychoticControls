@@ -60,6 +60,8 @@ public class Preset{
 public class Pad{public string Id,Name;public int Ax,Bt,AxN,BtN;public bool Implied;
  /// x360, ds (DualShock и DualSense напрямую), gyro (виртуальный джойстик программы), other
  public string Kind{get{return Id=="x360"?"x360":Id=="054C:05C4"?"gyro":Id.StartsWith("054C:",StringComparison.OrdinalIgnoreCase)?"ds":"other";}}}
+/// Как использовать гироскоп. Tilt: смотреть вбок наклоном, а не поворотом. Drift: взгляд едет, пока геймпад наклонён. Sticks: полёт на стиках, когда гироскоп занят обзором
+public class GyroUse{public string Plane="fly",Heli="fly";public bool Tilt,Drift,Sticks=true;public bool Look{get{return Plane=="look"||Heli=="look";}}}
 /// Управление War Thunder: набор игры плюс отличия из файла
 public class Controls{
  public Blk C,Set;public Preset Base;public string BaseName;
@@ -123,14 +125,35 @@ public class Controls{
  public Pad Gamepad(bool add){var l=Pads;var p=l.FirstOrDefault(x=>x.Kind=="x360")??l.FirstOrDefault(x=>x.Kind=="ds");return p==null&&add?AddPad("x360","Controller 1",7,28):p;}
  // ---------- готовые действия ----------
  // Windows отдаёт игре оси DualShock 4 в порядке Rz Z Y X Ry Rx: программа выводит крен, тангаж и рыскание на 0, 1 и 4
- static readonly string[] GyroAxes={"ailerons","elevator","rudder","helicopter_cyclic_roll","helicopter_cyclic_pitch","helicopter_pedals"};static readonly int[] GyroAt={0,1,4};
- /// Самолёт и вертолёт управляются осями программы; клавиши и остальная техника не меняются
- public void AddGyro(){var g=Pads.FirstOrDefault(p=>p.Id==GyroPad)??AddPad(GyroPad,"Wireless Controller",8,18);
-  foreach(var a in AxisNames.ToList()){int i=(int)AxisNum(a,"axisId");if(i>=g.Ax&&i<g.Ax+8)Axis(a,"axisId","-1");}
-  for(int i=0;i<6;i++){var a=GyroAxes[i];AxisReset(a);foreach(var x in Attrs)if(x!="axisId")Axis(a,x,x=="innerDeadzone"?"0":Usual(a,x));Axis(a,"axisId",(g.Ax+GyroAt[i%3]).ToString());}
+ static readonly string[][] Fly={new[]{"ailerons","elevator","rudder"},new[]{"helicopter_cyclic_roll","helicopter_cyclic_pitch","helicopter_pedals"}},View={new[]{"camx","camy"},new[]{"helicopter_camx","helicopter_camy"}},Aim={new string[0],new[]{"helicopter_atgm_aim_x","helicopter_atgm_aim_y"}},Power={new[]{"throttle"},new[]{"helicopter_collective","helicopter_climb"}};static readonly int[] GyroAt={0,1,4};
+ Pad Gyro{get{return Pads.FirstOrDefault(p=>p.Id==GyroPad);}}
+ bool OnGyro(string a){var g=Gyro;int i=(int)AxisNum(a,"axisId");return g!=null&&i>=g.Ax&&i<g.Ax+8;}
+ // Порядок осей: Xbox левый ↔ ↕, правый ↔ ↕; DualSense правый ↕ ↔, левый ↕ ↔. У Xbox вверх это плюс, у DualSense минус
+ static int StickAxis(Pad p,bool right,bool vert){return p.Ax+(p.Kind=="x360"?(right?2:0)+(vert?1:0):(right?0:2)+(vert?0:1));}
+ /// На каком стике ось: 1 правый, 0 левый, -1 ни на каком
+ int StickOf(string a){int i=(int)AxisNum(a,"axisId");foreach(var p in Pads)if(i>=0&&(p.Kind=="x360"||p.Kind=="ds")&&i>=p.Ax&&i<p.Ax+4)return(i-p.Ax>1)==(p.Kind=="x360")?1:0;return-1;}
+ void Assign(string a,int id,bool inverse,bool relative,double dead,double curve,double mul){string m=Axis(a,"mouseAxisId");AxisReset(a);
+  foreach(var x in Attrs)Axis(a,x,x=="axisId"?id.ToString():x=="mouseAxisId"?m:x=="inverse"?(inverse?"yes":"no"):x=="relative"?(relative?"yes":"no"):x=="innerDeadzone"?Num(dead):x=="nonlinearity"?Num(curve):x=="kMul"?Num(mul):x=="relSens"?"0.75":Usual(a,x));}
+ /// Что делает гироскоп у самолёта (0) и вертолёта (1): fly полёт, look обзор, пусто ничего
+ public string GyroRole(int v){return View[v].Any(OnGyro)?"look":Fly[v].Any(OnGyro)?"fly":"";}
+ public void AddGyro(){AddGyro(new GyroUse());}
+ /// Клавиши, кнопки и остальная техника не меняются
+ public void AddGyro(GyroUse u){var g=Gyro??AddPad(GyroPad,"Wireless Controller",8,18);string[] role={u.Plane,u.Heli},was={GyroRole(0),GyroRole(1)};Func<int,string[]> group=v=>Fly[v].Concat(View[v]).Concat(Aim[v]).ToArray();
+  // где были стики, нужно знать до перестановки
+  int[] look=new int[2],fly=new int[2];bool[] aim=new bool[2];for(int v=0;v<2;v++){look[v]=StickOf(View[v][0]);fly[v]=StickOf(Fly[v][0]);aim[v]=Aim[v].Any(a=>OnGyro(a)||StickOf(a)>=0);}
+  var keep=Enumerable.Range(0,2).Where(v=>role[v]=="").SelectMany(group).Concat(Enumerable.Range(0,2).Where(v=>role[v]=="look"||was[v]=="look").SelectMany(v=>Aim[v])).ToList();foreach(var a in AxisNames.ToList())if(OnGyro(a)&&!keep.Contains(a))Axis(a,"axisId","-1");
+  for(int v=0;v<2;v++){bool heavy=Power[v].Any(a=>StickOf(a)==1);
+   if(role[v]=="fly"){for(int i=0;i<3;i++){var a=Fly[v][i];AxisReset(a);foreach(var x in Attrs)if(x!="axisId")Axis(a,x,x=="innerDeadzone"?"0":Usual(a,x));Axis(a,"axisId",(g.Ax+GyroAt[i]).ToString());}
+    // обзор возвращается на стик, который освободил полёт
+    if(was[v]=="look"){var p=Gamepad(true);bool r=fly[v]>=0?fly[v]==1:!heavy,ds=p.Kind=="ds";for(int i=0;i<2;i++){Assign(View[v][i],StickAxis(p,r,i==1),i==1&&ds,true,.02,1,1);if(aim[v])Axis(Aim[v][i],"axisId",StickAxis(p,r,i==1).ToString());}}}
+   else if(role[v]=="look"){int[] at={u.Tilt?0:4,1};bool r=look[v]>=0?look[v]==1:fly[v]>=0?fly[v]==1:!heavy;
+    for(int i=0;i<2;i++){Assign(View[v][i],g.Ax+at[i],false,u.Drift,u.Drift?.05:0,1,u.Drift?1:i==0?.65:.95);if(aim[v]){Axis(Aim[v][i],"axisId",(g.Ax+at[i]).ToString());}}
+    if(u.Sticks){var p=Gamepad(true);bool ds=p.Kind=="ds";Assign(Fly[v][0],StickAxis(p,r,false),false,false,.05,1,1);Assign(Fly[v][1],StickAxis(p,r,true),!ds,false,.05,1,1);
+     // рыскание на соседнем стике рядом с тягой: мёртвая зона больше, чтобы тяга его не задевала
+     int y=StickAxis(p,!r,false);if(!Power[v].Any(a=>(int)AxisNum(a,"axisId")==y))Assign(Fly[v][2],y,false,false,.15,1,1);}}}
   // без прицеливания мышью мышь только осматривается, иначе она спорит с гироскопом
   Param(NoAim,"i","3");Role(NoAim);}
- public bool HasGyro{get{var g=Pads.FirstOrDefault(p=>p.Id==GyroPad);return g!=null&&GyroAxes.Select((a,i)=>(int)AxisNum(a,"axisId")==g.Ax+GyroAt[i%3]).All(x=>x);}}
+ public bool HasGyro{get{return GyroRole(0)!=""||GyroRole(1)!="";}}
  /// Игра при выборе роли мыши сама переставляет мышь на рули или на осмотр: в файле нужно то же самое
  public void MouseRole(){int u=(int)Num(Param("USEROPT_MOUSE_USAGE")??"1"),n=(int)Num(Param("USEROPT_MOUSE_USAGE_NO_AIM")??"3");bool joy=u==2||n==1,rel=u==3||n==2,look=u==4||n==3;
   foreach(var a in new[]{"ailerons","elevator","rudder","camx","camy","helicopter_cyclic_roll","helicopter_cyclic_pitch","helicopter_pedals","helicopter_camx","helicopter_camy"}){var m=Axis(a,"mouseAxisId");if(m=="0"||m=="1")Axis(a,"mouseAxisId","-1");}
