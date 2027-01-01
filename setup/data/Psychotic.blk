@@ -1243,13 +1243,6 @@ controls{
     }
 
     ID_JETTISON_SECONDARY_HELICOPTER{
-      keyboardKey:i=56
-      mouseButton:i=4
-    }
-
-    ID_JETTISON_SECONDARY_HELICOPTER{
-      joyButton:i=32
-      joyButton:i=21
     }
 
     ID_KILLSTREAK_WHEEL_MENU{
@@ -3235,6 +3228,11 @@ controls{
     }
 
     ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=20
+    }
+
+    ID_TOGGLE_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
       keyboardKey:i=11
     }
 
@@ -3361,8 +3359,7 @@ controls{
     }
 
     ID_UNLOCK_TARGETING_AT_POINT_HELICOPTER{
-      joyButton:i=32
-      joyButton:i=20
+      joyButton:i=31
     }
 
     ID_UNLOCK_TARGETING_AT_POINT_HUMAN_UAV{
@@ -4208,11 +4205,11 @@ controls{
     }
 
     helicopter_atgm_aim_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     helicopter_atgm_aim_y{
-      axisId:i=9
+      axisId:i=11
       inverse:b=yes
     }
 
@@ -4223,7 +4220,7 @@ controls{
 
     helicopter_camx{
       mouseAxisId:i=0
-      axisId:i=8
+      axisId:i=10
       innerDeadzone:r=0.1
       relSens:r=0.75
       relative:b=yes
@@ -4231,19 +4228,19 @@ controls{
 
     helicopter_camy{
       mouseAxisId:i=1
-      axisId:i=9
+      axisId:i=11
       innerDeadzone:r=0.1
       relSens:r=0.75
       relative:b=yes
     }
 
     helicopter_climb{
-      axisId:i=11
+      axisId:i=9
     }
 
     helicopter_collective{
       mouseAxisId:i=-1
-      axisId:i=11
+      axisId:i=9
     }
 
     helicopter_cyclic_roll{
@@ -4261,11 +4258,11 @@ controls{
     }
 
     helicopter_mouse_aim_x{
-      axisId:i=8
+      axisId:i=10
     }
 
     helicopter_mouse_aim_y{
-      axisId:i=9
+      axisId:i=11
     }
 
     helicopter_pedals{
