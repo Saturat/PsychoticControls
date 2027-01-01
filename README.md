@@ -15,11 +15,10 @@
 - Setup Wizard: устанавливает ViGEmBus, DS4Windows и HidHide, находит дублирование джойстиков.
 - Редактор управления War Thunder: все кнопки, оси и настройки на схеме клавиатуры, мыши и геймпада, описание каждого действия, список совпадений клавиш, поиск и отмена. Добавляет гироскоп к вашему управлению. Исходный файл не изменяется.
 - Панель состояния: показывает, что не так и что с этим делать.
-- Русский и английский язык.
 
 ## Установка
 
-1. Скачайте `PsychoticControls-Setup.exe` со страницы [релизов](../../releases/latest) и запустите. Права администратора не требуются. Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи.
+1. Скачайте `PsychoticControls-Setup.exe` со страницы [релизов](../../releases/latest) и запустите. Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи.
 2. При первом запуске откроется Setup Wizard. Выполните его шаги по порядку.
 3. На вкладке War Thunder нажмите «Применить», затем «Сохранить файл управления»: к вашему управлению добавится гироскоп.
 4. В War Thunder откройте Управление → Импорт из файла и выберите `Psycho_controls_….blk`.
@@ -40,7 +39,7 @@ Controller gyro as a three-axis joystick: roll, pitch and yaw. For War Thunder a
 
 **Install**
 
-1. Download `PsychoticControls-Setup.exe` from [Releases](../../releases/latest) and run it. Administrator rights are not required. Windows may warn about an unknown publisher: the app has no paid code signature.
+1. Download `PsychoticControls-Setup.exe` from [Releases](../../releases/latest) and run it. Windows may warn about an unknown publisher: the app has no paid code signature.
 2. Setup Wizard opens on the first launch. Complete its steps in order.
 3. On the War Thunder tab press “Apply”, then “Save the controls file”: the gyro is added to your controls.
 4. In War Thunder, open Controls → Import from file and select `Psycho_controls_….blk`.

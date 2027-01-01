@@ -70,13 +70,13 @@ class InstallerWindow:Window{
   var h=new StackPanel{Orientation=Orientation.Horizontal};h.Children.Add(new Rings{Width=34,Height=34,Weight=24,V=new[]{.62,-.45,.3}});h.Children.Add(At(Txt(title,20,null,true),14,4));top.Children.Add(h);col.Children.Add(top);foreach(var x in a)if(x!=null)col.Children.Add(x);Content=col;}
  Action again;
  void Start(){again=Start;if(un){var cs=new CheckBox{Content=T("Удалить настройки и профили","Remove settings and profiles"),IsChecked=settings};cs.Checked+=(x,y)=>settings=true;cs.Unchecked+=(x,y)=>settings=false;
-   Page(T("Удаление Psychotic Controls","Remove Psychotic Controls"),Cat(),At(Txt(T("Программа будет удалена из папки ","The app will be removed from ")+p.Dir+T(". DS4Windows, ViGEmBus и HidHide сохраняются: их удаляют отдельно в параметрах Windows.",". DS4Windows, ViGEmBus and HidHide are kept: remove them separately in Windows settings."),13.5,Look.Soft),0,18),At(cs,0,16),Err(),Buttons(T("Удалить","Remove"),Go));return;}
+   Page(T("Удаление Psychotic Controls","Remove Psychotic Controls"),Cat(),At(Txt(T("Папка: ","Folder: ")+p.Dir+T("\nDS4Windows, ViGEmBus и HidHide останутся.","\nDS4Windows, ViGEmBus and HidHide will stay."),13.5,Look.Soft),0,18),At(cs,0,16),Err(),Buttons(T("Удалить","Remove"),Go));return;}
   var box=new TextBox{Text=p.Dir,VerticalContentAlignment=VerticalAlignment.Center};box.TextChanged+=(x,y)=>p.Dir=box.Text.Trim().Trim('"').TrimEnd('\\');System.Windows.Automation.AutomationProperties.SetName(box,T("Папка установки","Install folder"));
   var br=Btn(T("Выбрать…","Browse…"),()=>{using(var d=new System.Windows.Forms.FolderBrowserDialog{SelectedPath=p.Dir})if(d.ShowDialog()==System.Windows.Forms.DialogResult.OK){var s=d.SelectedPath;
     // в чужую непустую папку программа не ставится россыпью
     if(!File.Exists(Path.Combine(s,Package.Exe))&&Directory.EnumerateFileSystemEntries(s).Any())s=Path.Combine(s,"PsychoticControls");box.Text=s;}});
   var row=new DockPanel();At(br,8,0);DockPanel.SetDock(br,Dock.Right);row.Children.Add(br);row.Children.Add(box);var cb=new CheckBox{Content=T("Создать ярлык на рабочем столе","Create a desktop shortcut"),IsChecked=desktop};cb.Checked+=(x,y)=>desktop=true;cb.Unchecked+=(x,y)=>desktop=false;
-  Page(T("Установка Psychotic Controls ","Install Psychotic Controls ")+Package.Version,At(Txt(T("Гироскоп геймпада в качестве джойстика с тремя осями. Права администратора не требуются. При обновлении настройки сохраняются.","Controller gyro as a three-axis joystick. Administrator rights are not required. Settings are kept when updating."),13.5,Look.Soft),0,18),
+  Page(T("Установка Psychotic Controls ","Install Psychotic Controls ")+Package.Version,
    At(Txt(T("Папка установки","Install folder"),13,Look.Soft),0,18,0,6),row,At(cb,0,16),Err(),Buttons(T("Установить","Install"),Go));}
  /// Картинка окна удаления со скруглёнными углами
  static UIElement Cat(){using(var r=typeof(InstallerWindow).Assembly.GetManifestResourceStream("uninstall.jpg")){var m=new MemoryStream();r.CopyTo(m);m.Position=0;var b=System.Windows.Media.Imaging.BitmapFrame.Create(m,System.Windows.Media.Imaging.BitmapCreateOptions.None,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
@@ -92,5 +92,5 @@ class InstallerWindow:Window{
   busy=false;Done();}
  void Done(){again=Done;if(un){Page(T("Программа удалена","The app was removed"),Cat(),At(Btn(T("Закрыть","Close"),Close,"Primary"),0,24));((FrameworkElement)((StackPanel)Content).Children[2]).HorizontalAlignment=HorizontalAlignment.Left;return;}
   var w=new StackPanel{Orientation=Orientation.Horizontal};w.Children.Add(Btn(T("Запустить","Launch"),()=>{Process.Start(new ProcessStartInfo(Path.Combine(p.Dir,Package.Exe)){WorkingDirectory=p.Dir,UseShellExecute=true});Close();},"Primary"));w.Children.Add(At(Btn(T("Закрыть","Close"),Close),8,0));
-  Page(T("Установка завершена","Installation complete"),At(Txt(T("При первом запуске откроется Setup Wizard: выполните его шаги по порядку.","Setup Wizard opens on the first launch: complete its steps in order."),13.5,Look.Soft),0,18),At(w,0,22));}
+  Page(T("Установка завершена","Installation complete"),At(w,0,22));}
 }}

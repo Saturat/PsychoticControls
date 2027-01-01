@@ -4157,6 +4157,10 @@ controls{
       innerDeadzone:r=0.02
       relSens:r=0.75
       relative:b=yes
+      nonlinearity:r=1
+      kMul:r=1
+      kAdd:r=0
+      relStep:r=0
     }
 
     climb{

@@ -1,4 +1,4 @@
-﻿PSYCHOTIC CONTROLS 1.1
+﻿PSYCHOTIC CONTROLS
 Гироскоп геймпада в качестве джойстика с тремя осями: крен, тангаж, рыскание.
 English version below.
 
