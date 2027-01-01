@@ -8,7 +8,7 @@
 
 ## Возможности
 
-- Три независимые оси. Режим каждой: наклон, скорость или выключена.
+- Три независимые оси. Режим каждой: угол, скорость или выключена. Для каждой выбирается движение геймпада и отсчёт: относительно геймпада или мира.
 - Чувствительность, мёртвая зона, кривая отклика, плавность и предел для каждой оси.
 - Сброс центра и пауза гироскопа на любую кнопку, сочетание или клавишу.
 - Профили с сохранением в файл.
@@ -36,7 +36,7 @@
 
 Controller gyro as a three-axis joystick: roll, pitch and yaw. For War Thunder and flight simulators.
 
-**Features:** three independent axes with tilt, speed or off mode; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, and detects duplicate controllers. War Thunder controls editor: every button, axis and setting on a keyboard, mouse and controller diagram, a description of each action, a list of key overlaps, search and undo; it adds the gyro to your controls without changing the original file.
+**Features:** three independent axes with angle, speed or off mode; each axis can read any controller movement, relative to the controller or to the world; sensitivity, dead zone, response curve, smoothing and limit per axis; re-center and pause on any button or key; profiles; a status panel that shows what is wrong and how to fix it. Setup Wizard installs ViGEmBus, DS4Windows and HidHide, and detects duplicate controllers. War Thunder controls editor: every button, axis and setting on a keyboard, mouse and controller diagram, a description of each action, a list of key overlaps, search and undo; it adds the gyro to your controls without changing the original file.
 
 **Install**
 
@@ -91,7 +91,8 @@ Full guide and diagnostics: [README.txt](README.txt).
 
 **Гироскоп как три оси**
 - Крен, тангаж и рыскание работают одновременно и независимо.
-- Два режима для каждой оси. «Наклон»: отклонение держится, пока держите угол. «Скорость»: ось работает, только пока геймпад движется.
+- Каждая ось считывает любое движение: наклон вбок, наклон вперёд-назад или поворот, относительно самого геймпада или мира.
+- Два режима для каждой оси. «Угол»: отклонение держится, пока держите угол. «Скорость»: ось работает, только пока геймпад движется.
 - Настраиваются чувствительность, мёртвая зона, кривая отклика, плавность, предел и инверсия.
 - Сброс центра и пауза назначаются на любую кнопку. По умолчанию центр сбрасывается нажатием тачпада.
 - Стики остаются свободными, например для тяги и обзора.

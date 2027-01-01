@@ -58,12 +58,25 @@ English version below.
 Если ручка смещается, когда геймпад неподвижен, положите его на стол и нажмите «Рекалибровка
 гироскопа» под кнопкой «Сбросить в центр». Замер занимает две секунды без движения.
 
-РЕЖИМЫ ОСИ
-Наклон    отклонение соответствует углу наклона и сохраняется, пока геймпад наклонён.
+НАСТРОЙКА ОСИ
+На карточке каждой оси выбирается, что и как она считывает.
+
+Режим:
+Угол      отклонение соответствует углу геймпада и сохраняется, пока он удерживается.
 Скорость  отклонение соответствует скорости поворота геймпада.
 Выкл      ось не используется.
-Рыскание считается вокруг оси самого геймпада: оно работает и в крене, как поворот ручки
-джойстика. Отсчёт вокруг вертикали включается на карточке «Рыскание».
+
+Движение: наклон влево-вправо, наклон вперёд-назад или поворот. Любая ось может считывать
+любое движение, в том числе одно и то же.
+
+Относительно:
+Геймпада  наклон считается по сторонам геймпада, поворот вокруг его собственной оси, как у
+          ручки джойстика.
+Мира      наклон считается по направлениям, заданным при сбросе центра, поворот вокруг
+          вертикали.
+
+По умолчанию крен и тангаж считаются относительно мира, рыскание относительно геймпада: в
+крене поворот вокруг оси геймпада даёт только рыскание.
 
 СБРОС В ЦЕНТР
 По умолчанию: нажатие тачпада до щелчка. Изменяется на вкладке «Кнопки».
@@ -157,12 +170,24 @@ GYRO RECALIBRATION
 If the stick drifts while the controller is still, put the controller on a table and press
 "Recalibrate gyro" below "Re-center now". The measurement takes two seconds without movement.
 
-AXIS MODES
-Tilt    deflection follows the tilt angle and is held while the controller is tilted.
+AXIS SETUP
+Each axis card sets what the axis reads and how.
+
+Mode:
+Angle   deflection follows the controller angle and is held for as long as you hold it.
 Speed   deflection follows the rotation speed of the controller.
 Off     the axis is not used.
-Yaw is measured around the axis of the controller itself: it also works while rolled, like
-twisting a joystick handle. The Yaw card can switch it to the vertical.
+
+Movement: tilt left-right, tilt forward-back or turn. Any axis can read any movement, two
+axes can read the same one.
+
+Relative to:
+Controller  tilt along the controller's own sides, turn around its own axis, like a joystick
+            handle.
+World       tilt along the directions set at re-centering, turn around the vertical.
+
+By default roll and pitch are relative to the world and yaw to the controller: while rolled,
+twisting the controller around its axis gives yaw only.
 
 RE-CENTER
 Default: press the touchpad until it clicks. Change it on the Buttons tab.
