@@ -3487,6 +3487,14 @@ controls{
       keyboardKey:i=5
     }
 
+    camx_rangeSet{
+      joyButton:i=24
+    }
+
+    camy_rangeSet{
+      joyButton:i=24
+    }
+
     climb_rangeMax{
       keyboardKey:i=13
     }
@@ -4106,15 +4114,17 @@ controls{
     camx{
       mouseAxisId:i=0
       axisId:i=10
-      innerDeadzone:r=0
-      relative:b=no
+      innerDeadzone:r=0.1
+      relSens:r=0.75
+      relative:b=yes
     }
 
     camy{
       mouseAxisId:i=1
       axisId:i=11
-      innerDeadzone:r=0
-      relative:b=no
+      innerDeadzone:r=0.1
+      relSens:r=0.75
+      relative:b=yes
     }
 
     climb{
