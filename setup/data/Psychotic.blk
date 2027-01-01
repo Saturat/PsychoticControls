@@ -4147,7 +4147,7 @@ controls{
       mouseAxisId:i=0
       axisId:i=10
       innerDeadzone:r=0.02
-      relSens:r=0.75
+      relSens:r=1.125
       relative:b=yes
     }
 
@@ -4155,7 +4155,7 @@ controls{
       mouseAxisId:i=1
       axisId:i=11
       innerDeadzone:r=0.02
-      relSens:r=0.75
+      relSens:r=1.125
       relative:b=yes
       nonlinearity:r=1
       kMul:r=1
