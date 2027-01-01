@@ -3,6 +3,9 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.6**
+- Готовая раскладка: сглаживание камеры 10 %.
+
 **Изменено в 1.2.5**
 - Короче тексты в программе и установщике.
 - Готовая раскладка: осмотр стиком в самолёте в 1,5 раза быстрее, вертикальный обзор самолёта настроен как у вертолёта, мёртвая зона обзора меньше.
@@ -68,6 +71,9 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.6**
+- Ready-made layout: camera smoothing is 10%.
 
 **Changed in 1.2.5**
 - Shorter texts in the app and the installer.

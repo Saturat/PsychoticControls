@@ -4662,7 +4662,7 @@ settings{
   mouseZMultTank:r=0.5
   mouseZMultShip:r=0.5
   mouseZMultSubmarine:r=0.5
-  cameraSmooth:r=0.6
+  cameraSmooth:r=0.09
   cameraSpeed:r=1.325
   cameraMouseSpeed:r=0.95
   invertY:b=no
