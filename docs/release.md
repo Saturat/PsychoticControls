@@ -3,6 +3,16 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Новое в 1.2.0**
+- У каждой оси выбирается движение геймпада (наклон влево-вправо, наклон вперёд-назад или поворот) и отсчёт: относительно геймпада или мира, для поворота также относительно ручки джойстика.
+- Рыскание по умолчанию считается вокруг ручки джойстика и работает при наклонённом геймпаде.
+
+**Изменено в готовой раскладке War Thunder**
+- Стики поменялись ролями. Правый: движение танка, корабля и пехоты, осмотр в самолёте, шаг винта вертолёта. Левый: камера и прицел, в самолёте тяга.
+- Зум: нажатие правого стика.
+- Крестик с крестовиной: шасси, закрылки, огнетушитель, тепловизор, прицел командира, режим висения. Подробнее на вкладке War Thunder.
+- Чтобы получить новую раскладку, создайте файл управления заново и импортируйте его в игре. Уже загруженное управление само не меняется.
+
 **Изменено в 1.1.3**
 - В готовой раскладке War Thunder выключен инструктор. **Прицеливания мышью в аркадных и реалистичных боях с ней нет:** мышь осматривается, а самолёт и вертолёт управляются гироскопом и клавишами. Защиты от сваливания тоже нет. Чтобы сохранить прицеливание мышью, выберите «Добавить гироскоп» к своему управлению или включите инструктор в настройках игры.
 
@@ -27,6 +37,16 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**New in 1.2.0**
+- Each axis picks the controller movement it reads (left-right tilt, forward-back tilt or turn) and its frame: the controller or the world, and for the turn also the joystick handle.
+- Yaw is now measured around the joystick handle by default and works while the controller is tilted.
+
+**Changed in the ready-made War Thunder layout**
+- The sticks swapped roles. Right: tank, ship and infantry movement, looking around in a plane, helicopter collective. Left: camera and sight, throttle in a plane.
+- Zoom: right stick press.
+- Cross with the D-pad: gear, flaps, extinguisher, thermal sight, commander sight, hover mode. See the War Thunder tab for details.
+- To get the new layout, create the controls file again and import it in the game. Controls already loaded into the game do not change by themselves.
 
 **Changed in 1.1.3**
 - The instructor is off in the ready-made War Thunder layout. **It has no mouse aim in arcade and realistic battles:** the mouse looks around, the gyro and keys fly the plane and helicopter. There is no stall protection either. To keep mouse aim, choose "Add the gyro" for your own controls or turn the instructor on in the game settings.
