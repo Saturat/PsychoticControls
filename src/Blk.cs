@@ -147,7 +147,7 @@ public class Controls{
     // обзор возвращается на стик, который освободил полёт
     if(was[v]=="look"){var p=Gamepad(true);bool r=fly[v]>=0?fly[v]==1:!heavy,ds=p.Kind=="ds";for(int i=0;i<2;i++){Assign(View[v][i],StickAxis(p,r,i==1),i==1&&ds,true,.02,1,1);if(aim[v])Axis(Aim[v][i],"axisId",StickAxis(p,r,i==1).ToString());}}}
    else if(role[v]=="look"){int[] at={u.Tilt?0:4,1};bool r=look[v]>=0?look[v]==1:fly[v]>=0?fly[v]==1:!heavy;
-    for(int i=0;i<2;i++){Assign(View[v][i],g.Ax+at[i],false,u.Drift,u.Drift?.05:0,1,u.Drift?1:i==0?.65:.95);if(aim[v]){Axis(Aim[v][i],"axisId",(g.Ax+at[i]).ToString());}}
+    for(int i=0;i<2;i++){Assign(View[v][i],g.Ax+at[i],false,u.Drift,u.Drift?.05:0,0,u.Drift?1:i==0?.65:.95);if(aim[v]){Axis(Aim[v][i],"axisId",(g.Ax+at[i]).ToString());}}
     if(u.Sticks){var p=Gamepad(true);bool ds=p.Kind=="ds";Assign(Fly[v][0],StickAxis(p,r,false),false,false,.05,1,1);Assign(Fly[v][1],StickAxis(p,r,true),!ds,false,.05,1,1);
      // рыскание на соседнем стике рядом с тягой: мёртвая зона больше, чтобы тяга его не задевала
      int y=StickAxis(p,!r,false);if(!Power[v].Any(a=>(int)AxisNum(a,"axisId")==y))Assign(Fly[v][2],y,false,false,.15,1,1);}}}
