@@ -3,6 +3,10 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.8**
+- Исправлено: при переводе гироскопа на обзор клавиши W и S в самолёте и вертолёте меняли направление. Если это уже случилось, поменяйте местами «Нос вверх» и «Нос вниз» у оси «Тангаж» или соберите файл заново из исходного.
+- В готовой раскладке War Thunder включён режим Mouse Aim вместе с инструктором: самолёт летит за кругом прицеливания. Прежний режим: вкладка War Thunder → «Уровень помощи» → «Упрощённое управление».
+
 **Изменено в 1.2.7**
 - Гироскоп в War Thunder может управлять обзором: вкладка War Thunder → «Быстрая настройка» → «Гироскоп в игре». Полёт или обзор выбирается отдельно для самолёта и вертолёта, полёт при этом переходит на стики.
 - Взгляд повторяет геймпад или едет, пока тот наклонён; вбок поворотом или наклоном.
@@ -76,6 +80,10 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.8**
+- Fixed: switching the gyro to the view reversed the W and S keys in the plane and helicopter. If this has already happened, swap "Nose up" and "Nose down" on the Pitch axis or build the file again from the original.
+- The ready-made War Thunder layout uses Mouse Aim with the instructor: the plane follows the aiming circle. For the previous mode, open the War Thunder tab and set "Assistance level" to "Simplified".
 
 **Changed in 1.2.7**
 - The gyro can control the view in War Thunder: War Thunder tab → “Quick setup” → “Gyro in the game”. Flight or view is chosen separately for planes and helicopters, and flight moves to the sticks.

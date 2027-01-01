@@ -139,6 +139,7 @@ public class Controls{
  public void AddGyro(){AddGyro(new GyroUse());}
  /// Клавиши, кнопки и остальная техника не меняются
  public void AddGyro(GyroUse u){var g=Gyro??AddPad(GyroPad,"Wireless Controller",8,18);string[] role={u.Plane,u.Heli},was={GyroRole(0),GyroRole(1)};Func<int,string[]> group=v=>Fly[v].Concat(View[v]).Concat(Aim[v]).ToArray();
+  var turned=Enumerable.Range(0,2).SelectMany(group).ToDictionary(x=>x,x=>Axis(x,"inverse"));
   // где были стики, нужно знать до перестановки
   int[] look=new int[2],fly=new int[2];bool[] aim=new bool[2];for(int v=0;v<2;v++){look[v]=StickOf(View[v][0]);fly[v]=StickOf(Fly[v][0]);aim[v]=Aim[v].Any(a=>OnGyro(a)||StickOf(a)>=0);}
   var keep=Enumerable.Range(0,2).Where(v=>role[v]=="").SelectMany(group).Concat(Enumerable.Range(0,2).Where(v=>role[v]=="look"||was[v]=="look").SelectMany(v=>Aim[v])).ToList();foreach(var a in AxisNames.ToList())if(OnGyro(a)&&!keep.Contains(a))Axis(a,"axisId","-1");
@@ -151,6 +152,8 @@ public class Controls{
     if(u.Sticks){var p=Gamepad(true);bool ds=p.Kind=="ds";Assign(Fly[v][0],StickAxis(p,r,false),false,false,.05,1,1);Assign(Fly[v][1],StickAxis(p,r,true),!ds,false,.05,1,1);
      // рыскание на соседнем стике рядом с тягой: мёртвая зона больше, чтобы тяга его не задевала
      int y=StickAxis(p,!r,false);if(!Power[v].Any(a=>(int)AxisNum(a,"axisId")==y))Assign(Fly[v][2],y,false,false,.15,1,1);}}}
+  // инверсия оси в игре переворачивает и клавиши: чтобы W и S работали как раньше, они меняются местами
+  foreach(var t in turned)if(Axis(t.Key,"inverse")!=t.Value){string lo=t.Key+"_rangeMin",hi=t.Key+"_rangeMax";var k=Keys(lo).ToList();Keys(lo,Keys(hi).ToList());Keys(hi,k);}
   // без прицеливания мышью мышь только осматривается, иначе она спорит с гироскопом
   Param(NoAim,"i","3");Role(NoAim);}
  public bool HasGyro{get{return GyroRole(0)!=""||GyroRole(1)!="";}}
