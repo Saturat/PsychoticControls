@@ -3,6 +3,16 @@
 
 Windows может предупредить о неизвестном издателе: программа не имеет платной цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае».
 
+**Изменено в 1.2.3**
+Готовая раскладка War Thunder, вертолёт:
+- Крестовина: влево лазер, вправо стабилизация прицела. Воздушный тормоз и выбор типа ловушек остались на клавиатуре.
+- Квадрат с крестовиной: вниз баллистический вычислитель пушек, влево вычислитель ракет, вправо темп стрельбы.
+- Share с крестовиной: вверх ловушки по датчику ракет, вниз серия ловушек, влево цвета тепловизора, вправо режим системы стабилизации.
+- Крестик с нажатием левого стика: нашлемный прицел. Квадрат с L1: камера головки наведения. R1 с крестовиной вверх: отмена выбора оружия.
+- Стик мягче возле центра, управление ракетой медленнее: 25 %, при максимальном увеличении 15 %.
+
+Чтобы получить изменения, создайте файл управления заново и импортируйте его в игре.
+
 **Изменено в 1.2.2**
 Готовая раскладка War Thunder, вертолёт:
 - Стики работают как в самолёте. Правый: осмотр, прицел и наведение ракеты. Левый: шаг винта.
@@ -50,6 +60,16 @@ Windows может предупредить о неизвестном издат
 **PsychoticControls-portable.zip**: no installation, unpack and run.
 
 Windows may warn about an unknown publisher: the app has no paid code signature. Choose "More info" → "Run anyway".
+
+**Changed in 1.2.3**
+Ready-made War Thunder layout, helicopter:
+- D-pad: left laser, right sight stabilization. Air brake and countermeasure type selection remain on the keyboard.
+- Square with the D-pad: down gun ballistic computer, left rocket ballistic computer, right rate of fire.
+- Share with the D-pad: up flares by missile warning, down flare series, left thermal colors, right stability system mode.
+- Cross with left stick press: helmet-mounted sight. Square with L1: seeker camera. R1 with D-pad up: cancel weapon selection.
+- The stick is softer near the center, missile control is slower: 25 %, 15 % at maximum zoom.
+
+To get the changes, create the controls file again and import it in the game.
 
 **Changed in 1.2.2**
 Ready-made War Thunder layout, helicopter:

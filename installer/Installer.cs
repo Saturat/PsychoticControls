@@ -1,10 +1,10 @@
 using System;using System.Collections.Generic;using System.Diagnostics;using System.IO;using System.IO.Compression;using System.Linq;using System.Reflection;using System.Runtime.InteropServices;using System.Text;using System.Threading;using System.Threading.Tasks;using System.Windows;using System.Windows.Controls;using System.Windows.Markup;using System.Windows.Media;using Microsoft.Win32;
-[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls Setup")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyVersion("1.2.2.0")][assembly:AssemblyFileVersion("1.2.2.0")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.7.2")][assembly:AssemblyTitle("Psychotic Controls Setup")][assembly:AssemblyProduct("Psychotic Controls")][assembly:AssemblyVersion("1.2.3.0")][assembly:AssemblyFileVersion("1.2.3.0")]
 namespace Psychotic{
 /// Установка для текущего пользователя, без прав администратора. Файлы программы лежат внутри установщика (payload.zip).
 /// Удаление убирает только файлы из этого списка: посторонние файлы в папке остаются
 class Package{
- public const string Exe="PsychoticControls.exe",Un="Uninstall.exe",Version="1.2.2";
+ public const string Exe="PsychoticControls.exe",Un="Uninstall.exe",Version="1.2.3";
  public string Dir,Suffix="";public Action<string> Say=s=>{};public string Lang="ru";
  string T(string r,string e){return Lang=="ru"?r:e;}
  string Title{get{return"Psychotic Controls"+Suffix;}}string Key{get{return@"Software\Microsoft\Windows\CurrentVersion\Uninstall\PsychoticControls"+Suffix;}}
