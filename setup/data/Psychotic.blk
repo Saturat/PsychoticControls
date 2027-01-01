@@ -193,10 +193,6 @@ controls{
       keyboardKey:i=46
     }
 
-    ID_AIR_BRAKE_HELICOPTER{
-      joyButton:i=21
-    }
-
     ID_AIR_DROP{
       keyboardKey:i=56
       keyboardKey:i=11
@@ -334,6 +330,11 @@ controls{
       keyboardKey:i=47
     }
 
+    ID_CAMERA_SEEKER_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=26
+    }
+
     ID_CAMERA_SHELL_FPV{
       keyboardKey:i=53
     }
@@ -393,6 +394,11 @@ controls{
 
     ID_CHANGE_SHOT_FREQ_HELICOPTER{
       keyboardKey:i=9
+    }
+
+    ID_CHANGE_SHOT_FREQ_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=21
     }
 
     ID_CHUTE{
@@ -523,6 +529,11 @@ controls{
       keyboardKey:i=44
     }
 
+    ID_EXIT_SHOOTING_CYCLE_MODE_HELICOPTER{
+      joyButton:i=27
+      joyButton:i=18
+    }
+
     ID_FAST_VOICE_MESSAGE_1{
       keyboardKey:i=54
       keyboardKey:i=2
@@ -591,6 +602,11 @@ controls{
     ID_FBW_MODE_HELICOPTER{
       keyboardKey:i=34
       keyboardKey:i=21
+    }
+
+    ID_FBW_MODE_HELICOPTER{
+      joyButton:i=23
+      joyButton:i=21
     }
 
     ID_FIRE_ADDITIONAL_GUNS{
@@ -806,6 +822,11 @@ controls{
     ID_FLARES_SERIES_HELICOPTER{
       keyboardKey:i=56
       mouseButton:i=2
+    }
+
+    ID_FLARES_SERIES_HELICOPTER{
+      joyButton:i=23
+      joyButton:i=19
     }
 
     ID_FLIGHTMENU{
@@ -1278,8 +1299,7 @@ controls{
     }
 
     ID_LOCK_TARGETING_AT_POINT_HELICOPTER{
-      joyButton:i=32
-      joyButton:i=19
+      joyButton:i=21
     }
 
     ID_LOCK_TARGETING_AT_POINT_SHIP{
@@ -2764,10 +2784,6 @@ controls{
       keyboardKey:i=32
     }
 
-    ID_SWITCH_SHOOTING_CYCLE_COUNTER_MEASURE_HELICOPTER{
-      joyButton:i=20
-    }
-
     ID_SWITCH_SHOOTING_CYCLE_PRIMARY{
       keyboardKey:i=33
       keyboardKey:i=45
@@ -2883,6 +2899,11 @@ controls{
     ID_THERMAL_WHITE_IS_HOT_HELI{
       keyboardKey:i=19
       keyboardKey:i=49
+    }
+
+    ID_THERMAL_WHITE_IS_HOT_HELI{
+      joyButton:i=23
+      joyButton:i=20
     }
 
     ID_THRUST_VECTORING_MODE{
@@ -3023,6 +3044,11 @@ controls{
       keyboardKey:i=10
     }
 
+    ID_TOGGLE_CANNONS_AND_ROCKETS_BALLISTIC_COMPUTER_HELICOPTER{
+      joyButton:i=32
+      joyButton:i=19
+    }
+
     ID_TOGGLE_CHAT{
       keyboardKey:i=28
       keyboardKey:i=42
@@ -3151,6 +3177,11 @@ controls{
       keyboardKey:i=35
     }
 
+    ID_TOGGLE_HMD_HELI{
+      joyButton:i=30
+      joyButton:i=24
+    }
+
     ID_TOGGLE_INSTRUCTOR{
       keyboardKey:i=34
       keyboardKey:i=48
@@ -3175,8 +3206,7 @@ controls{
     }
 
     ID_TOGGLE_LASER_DESIGNATOR_HELICOPTER{
-      joyButton:i=32
-      joyButton:i=26
+      joyButton:i=20
     }
 
     ID_TOGGLE_LASER_DESIGNATOR_TANK{
@@ -3200,6 +3230,11 @@ controls{
 
     ID_TOGGLE_MLWS_FLARES_SLAVING_HELICOPTER{
       keyboardKey:i=8
+    }
+
+    ID_TOGGLE_MLWS_FLARES_SLAVING_HELICOPTER{
+      joyButton:i=23
+      joyButton:i=18
     }
 
     ID_TOGGLE_PERIODIC_FLARES{
