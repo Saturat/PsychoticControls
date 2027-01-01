@@ -4146,7 +4146,7 @@ controls{
     camx{
       mouseAxisId:i=0
       axisId:i=10
-      innerDeadzone:r=0.1
+      innerDeadzone:r=0.02
       relSens:r=0.75
       relative:b=yes
     }
@@ -4154,7 +4154,7 @@ controls{
     camy{
       mouseAxisId:i=1
       axisId:i=11
-      innerDeadzone:r=0.1
+      innerDeadzone:r=0.02
       relSens:r=0.75
       relative:b=yes
     }
@@ -4256,7 +4256,7 @@ controls{
     helicopter_camx{
       mouseAxisId:i=0
       axisId:i=10
-      innerDeadzone:r=0.1
+      innerDeadzone:r=0.02
       nonlinearity:r=1
       relSens:r=0.75
       relative:b=yes
@@ -4265,7 +4265,7 @@ controls{
     helicopter_camy{
       mouseAxisId:i=1
       axisId:i=11
-      innerDeadzone:r=0.1
+      innerDeadzone:r=0.02
       nonlinearity:r=1
       relSens:r=0.75
       relative:b=yes
