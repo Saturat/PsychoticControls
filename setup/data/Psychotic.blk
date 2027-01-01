@@ -4258,7 +4258,7 @@ controls{
       axisId:i=10
       innerDeadzone:r=0.1
       nonlinearity:r=1
-      relSens:r=0.25
+      relSens:r=0.75
       relative:b=yes
     }
 
@@ -4267,7 +4267,7 @@ controls{
       axisId:i=11
       innerDeadzone:r=0.1
       nonlinearity:r=1
-      relSens:r=0.25
+      relSens:r=0.75
       relative:b=yes
     }
 
@@ -4298,14 +4298,14 @@ controls{
       axisId:i=10
       innerDeadzone:r=0.01
       nonlinearity:r=1
-      kMul:r=0.35
+      kMul:r=1
     }
 
     helicopter_mouse_aim_y{
       axisId:i=11
       innerDeadzone:r=0.01
       nonlinearity:r=1
-      kMul:r=0.35
+      kMul:r=1
     }
 
     helicopter_pedals{
@@ -4620,8 +4620,8 @@ settings{
   mouseAimSens:r=0.5
   gunnerViewSens:r=0.5
   gunnerViewZoomSens:r=1
-  atgmAimSensHelicopter:r=0.35
-  atgmAimZoomSensHelicopter:r=0.25
+  atgmAimSensHelicopter:r=0.25
+  atgmAimZoomSensHelicopter:r=0.15
   mouseSmooth:b=no
   mouseJoystickDeadZone:r=0.1
   helicopterMouseJoystickDeadZone:r=0.1
